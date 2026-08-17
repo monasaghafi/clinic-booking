@@ -1,0 +1,82 @@
+from datetime import datetime, date, time, timedelta
+from typing import List, Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app import models, schemas
+
+router = APIRouter(prefix="/doctors", tags=["Doctors"])
+
+
+@router.get("", response_model=List[schemas.DoctorOut])
+def list_doctors(
+    specialty_id: Optional[int] = None, db: Session = Depends(get_db)
+):
+    query = db.query(models.Doctor)
+    if specialty_id:
+        query = query.filter(models.Doctor.specialty_id == specialty_id)
+    return query.all()
+
+
+@router.get("/{doctor_id}", response_model=schemas.DoctorOut)
+def get_doctor(doctor_id: int, db: Session = Depends(get_db)):
+    doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
+    if not doctor:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+    return doctor
+
+
+@router.get("/{doctor_id}/availability", response_model=List[schemas.AvailableSlot])
+def get_availability(
+    doctor_id: int,
+    target_date: date = Query(..., description="Date to check availability for, e.g. 2026-08-20"),
+    db: Session = Depends(get_db),
+):
+    """Computes free appointment slots for a doctor on a given date,
+    based on their weekly working hours minus any already-booked appointments."""
+
+    doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
+    if not doctor:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+
+    day_of_week = target_date.weekday()  # Monday=0 .. Sunday=6
+    schedules = (
+        db.query(models.DoctorSchedule)
+        .filter(
+            models.DoctorSchedule.doctor_id == doctor_id,
+            models.DoctorSchedule.day_of_week == day_of_week,
+        )
+        .all()
+    )
+    if not schedules:
+        return []
+
+    duration = timedelta(minutes=doctor.visit_duration_minutes)
+
+    # Existing appointments for that doctor on that date (excluding cancelled ones)
+    day_start = datetime.combine(target_date, time.min)
+    day_end = datetime.combine(target_date, time.max)
+    booked = (
+        db.query(models.Appointment)
+        .filter(
+            models.Appointment.doctor_id == doctor_id,
+            models.Appointment.scheduled_at >= day_start,
+            models.Appointment.scheduled_at <= day_end,
+            models.Appointment.status != models.AppointmentStatus.cancelled,
+        )
+        .all()
+    )
+    booked_starts = {b.scheduled_at for b in booked}
+
+    slots = []
+    for sched in schedules:
+        cursor = datetime.combine(target_date, sched.start_time)
+        block_end = datetime.combine(target_date, sched.end_time)
+        while cursor + duration <= block_end:
+            if cursor not in booked_starts:
+                slots.append(schemas.AvailableSlot(start=cursor, end=cursor + duration))
+            cursor += duration
+
+    return slots

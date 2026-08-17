@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Booking — Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E1D1A;
+    --pine:#17332E;
+    --pine-soft:#274A42;
+    --sage:#5C8578;
+    --bronze:#AD8A52;
+    --bone:#FAF6EF;
+    --parchment:#EFE7D6;
+    --line: rgba(23,51,46,0.14);
+    --line-strong: rgba(23,51,46,0.28);
+    --danger:#9A4B3E;
+    --radius:8px;
+    --shadow: 0 1px 2px rgba(30,29,26,0.04), 0 8px 24px rgba(30,29,26,0.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  button{ font-family:inherit; cursor:pointer; }
+  .screen{ display:none; min-height:100vh; animation: fadeIn .35s ease; }
+  .screen.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Demo notice ---------- */
+  .demo-banner{
+    background:var(--pine); color:var(--bone); font-size:13px;
+    padding:9px 20px; text-align:center; position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;
+  }
+  .demo-banner b{ color:var(--bronze); }
+  .demo-banner button{
+    background:transparent; border:1px solid rgba(250,246,239,0.4); color:var(--bone);
+    padding:4px 12px; border-radius:100px; font-size:12px;
+  }
+  .demo-banner button:hover{ background:rgba(250,246,239,0.12); }
+
+  /* ---------- Login ---------- */
+  #login{ display:flex; min-height:calc(100vh - 40px); }
+  .login-left{
+    flex:1.1; background:var(--pine); color:var(--bone);
+    padding:64px 56px; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .login-left::after{
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(circle at 80% 20%, rgba(173,138,82,0.16), transparent 45%),
+                radial-gradient(circle at 10% 85%, rgba(92,133,120,0.25), transparent 40%);
+  }
+  .brand{ position:relative; z-index:1; display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:34px; height:34px; border:1.5px solid var(--bronze); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:16px;
+  }
+  .login-left h1{ font-size:44px; line-height:1.15; position:relative; z-index:1; margin-top:40px; }
+  .login-left p.tag{ opacity:0.75; max-width:380px; margin-top:14px; position:relative; z-index:1; font-size:15px; }
+  .login-footnote{ font-size:12.5px; opacity:0.55; position:relative; z-index:1; }
+
+  .login-right{
+    flex:1; display:flex; align-items:center; justify-content:center; padding:40px;
+  }
+  .login-card{ width:100%; max-width:360px; }
+  .role-toggle{ display:flex; border:1px solid var(--line); border-radius:100px; padding:3px; margin-bottom:32px; }
+  .role-toggle button{
+    flex:1; border:none; background:transparent; padding:9px 0; border-radius:100px;
+    font-size:13.5px; font-weight:600; color:var(--ink); opacity:0.55;
+  }
+  .role-toggle button.active{ background:var(--pine); color:var(--bone); opacity:1; }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:12.5px; color:var(--sage); margin-bottom:6px; font-weight:600; }
+  .field input{
+    width:100%; padding:11px 14px; border:1px solid var(--line-strong); border-radius:6px;
+    font-size:14.5px; background:#fff; font-family:inherit; color:var(--ink);
+  }
+  .field input:focus{ outline:none; border-color:var(--pine); }
+  .btn-primary{
+    width:100%; background:var(--pine); color:var(--bone); border:none; padding:12px 0;
+    border-radius:6px; font-size:14.5px; font-weight:600; margin-top:8px;
+    border-bottom:2px solid var(--bronze); transition:transform .15s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); }
+  .login-hint{ font-size:12px; color:var(--sage); margin-top:16px; text-align:center; }
+
+  /* ---------- App shell ---------- */
+  .app{ display:flex; min-height:calc(100vh - 40px); }
+  .rail{
+    width:76px; background:var(--pine); display:flex; flex-direction:column;
+    align-items:center; padding:22px 0; gap:6px; flex-shrink:0;
+  }
+  .rail .brand-mark{ margin-bottom:24px; }
+  .rail button{
+    width:52px; height:52px; border:none; background:transparent; color:rgba(250,246,239,0.55);
+    border-radius:10px; font-size:11px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:4px;
+  }
+  .rail button svg{ width:19px; height:19px; }
+  .rail button.active{ background:rgba(250,246,239,0.12); color:var(--bone); }
+  .rail button:hover{ color:var(--bone); }
+  .rail .logout{ margin-top:auto; }
+
+  .main{ flex:1; padding:36px 44px; max-width:1180px; }
+  .topline{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+  .topline h2{ font-size:26px; }
+  .topline .sub{ color:var(--sage); font-size:13.5px; margin-top:4px; }
+
+  .pills{ display:flex; gap:8px; margin-bottom:26px; flex-wrap:wrap; }
+  .pill{
+    border:1px solid var(--line-strong); background:transparent; padding:7px 16px;
+    border-radius:100px; font-size:13px; color:var(--ink);
+  }
+  .pill.active{ background:var(--pine); color:var(--bone); border-color:var(--pine); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:16px; }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .doc-avatar{
+    width:46px; height:46px; border-radius:50%; background:var(--pine); color:var(--bone);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif;
+    font-size:16px; font-weight:600; margin-bottom:14px;
+  }
+  .doc-name{ font-size:15.5px; font-weight:600; }
+  .doc-spec{ font-size:12.5px; color:var(--sage); margin-top:2px; }
+  .doc-meta{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+  .doc-price{ font-size:13px; }
+  .btn-ghost{
+    background:transparent; border:1px solid var(--pine); color:var(--pine);
+    padding:7px 16px; border-radius:6px; font-size:12.5px; font-weight:600;
+  }
+  .btn-ghost:hover{ background:var(--pine); color:var(--bone); }
+
+  /* ---------- Booking ---------- */
+  .back-link{ background:none; border:none; color:var(--sage); font-size:13px; margin-bottom:18px; display:flex; align-items:center; gap:6px; padding:0;}
+  .booking-doc{ display:flex; align-items:center; gap:14px; margin-bottom:30px; }
+  .booking-doc .doc-avatar{ margin:0; width:52px; height:52px; font-size:18px;}
+
+  .date-strip{ display:flex; gap:10px; margin-bottom:26px; overflow-x:auto; padding-bottom:6px; }
+  .date-chip{
+    min-width:64px; border:1px solid var(--line-strong); border-radius:10px; background:#fff;
+    padding:12px 6px; text-align:center; flex-shrink:0;
+  }
+  .date-chip .dow{ font-size:11px; color:var(--sage); }
+  .date-chip .num{ font-family:'Fraunces',serif; font-size:19px; margin-top:2px; }
+  .date-chip.active{ background:var(--pine); border-color:var(--pine); color:var(--bone); }
+  .date-chip.active .dow{ color:rgba(250,246,239,0.7); }
+
+  .slots{ display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:10px; margin-bottom:28px; }
+  .slot{
+    border:1px solid var(--line-strong); background:#fff; border-radius:6px; padding:10px 0;
+    font-family:'IBM Plex Mono',monospace; font-size:13px; text-align:center;
+  }
+  .slot.selected{ background:var(--pine); color:var(--bone); border-color:var(--pine); }
+  .slot:hover:not(.selected){ border-color:var(--pine); }
+
+  .reason-box{ margin-bottom:22px; }
+  .reason-box textarea{
+    width:100%; border:1px solid var(--line-strong); border-radius:6px; padding:12px 14px;
+    font-family:inherit; font-size:14px; resize:vertical; min-height:70px;
+  }
+  .confirm-bar{ display:flex; justify-content:flex-end; gap:12px; }
+  .confirm-bar .btn-primary{ width:auto; padding:12px 28px; }
+
+  /* ---------- Ticket (signature element) ---------- */
+  .ticket-wrap{ display:flex; flex-direction:column; align-items:center; padding:40px 0 60px; }
+  .ticket-wrap .eyebrow{ color:var(--sage); font-size:12.5px; margin-bottom:14px; letter-spacing:0.04em; }
+  .ticket{
+    display:flex; background:#fff; border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); max-width:560px; width:100%; overflow:visible;
+  }
+  .ticket-main{ flex:1; padding:32px 30px; }
+  .ticket-main .t-label{ font-size:11.5px; color:var(--sage); font-weight:600; letter-spacing:0.04em; margin-bottom:2px; }
+  .ticket-main h3{ font-size:22px; margin-bottom:18px; }
+  .ticket-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  .ticket-row:last-child{ border-bottom:none; }
+  .ticket-stub{
+    width:150px; flex-shrink:0; border-right:2px dashed rgba(23,51,46,0.3);
+    background:var(--parchment); position:relative; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; padding:20px 10px;
+  }
+  .ticket-stub::before, .ticket-stub::after{
+    content:''; position:absolute; right:-11px; width:22px; height:22px; background:var(--bone);
+    border-radius:50%; border:1px solid var(--line);
+  }
+  .ticket-stub::before{ top:-11px; }
+  .ticket-stub::after{ bottom:-11px; }
+  .ticket-code{ font-size:15px; font-weight:600; }
+  .ticket-status{ font-size:11px; background:var(--sage); color:#fff; padding:4px 10px; border-radius:100px; }
+  .ticket-actions{ display:flex; gap:12px; margin-top:26px; }
+
+  /* ---------- Appointments list ---------- */
+  .appt-row{
+    display:flex; align-items:center; justify-content:space-between; background:#fff;
+    border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-bottom:12px;
+  }
+  .appt-left{ display:flex; align-items:center; gap:16px; }
+  .appt-date{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--sage); min-width:78px; }
+  .status-tag{ font-size:11.5px; padding:4px 11px; border-radius:100px; font-weight:600; }
+  .status-tag.pending{ background:#F0E6CC; color:#7A5B18; }
+  .status-tag.confirmed{ background:#DCEAE3; color:var(--pine); }
+  .status-tag.completed{ background:#E4E4E0; color:#55534C; }
+
+  /* ---------- Medical record ---------- */
+  .record-item{ display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .record-dot{ width:9px; height:9px; border-radius:50%; background:var(--pine); margin-top:6px; flex-shrink:0; }
+  .record-item h4{ font-size:15px; font-weight:600; margin-bottom:4px; }
+  .record-item .rx{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--bronze); margin-top:8px; }
+  .record-item .meta{ font-size:12px; color:var(--sage); margin-top:6px; }
+
+  /* ---------- Doctor dashboard ---------- */
+  .timeline-row{
+    display:flex; align-items:center; gap:18px; background:#fff; border:1px solid var(--line);
+    border-radius:8px; padding:14px 18px; margin-bottom:10px;
+  }
+  .timeline-time{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--pine); min-width:56px; font-weight:600;}
+  .timeline-name{ font-size:14.5px; font-weight:600; flex:1; }
+  .timeline-reason{ font-size:12.5px; color:var(--sage); }
+
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(30,29,26,0.35); display:none;
+    align-items:center; justify-content:center; z-index:100;
+  }
+  .modal-backdrop.active{ display:flex; }
+  .modal{ background:#fff; border-radius:12px; width:100%; max-width:420px; padding:28px; box-shadow:var(--shadow); }
+  .modal h3{ font-size:19px; margin-bottom:16px; }
+  .modal .close-modal{ background:none; border:none; color:var(--sage); font-size:13px; margin-top:18px; }
+
+  /* ---------- Top bar (layout completion) ---------- */
+  .app-topbar{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;
+  }
+  .app-topbar .crumb{ font-size:12.5px; color:var(--sage); }
+  .topbar-actions{ display:flex; align-items:center; gap:14px; position:relative; }
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:#fff;
+    display:flex; align-items:center; justify-content:center; position:relative; color:var(--pine);
+  }
+  .icon-btn svg{ width:17px; height:17px; }
+  .icon-btn .dot{
+    position:absolute; top:6px; right:7px; width:7px; height:7px; border-radius:50%; background:var(--bronze);
+  }
+  .topbar-avatar{
+    width:38px; height:38px; border-radius:50%; background:var(--pine); color:var(--bone);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:14px;
+    font-weight:600; border:none;
+  }
+  .notif-panel{
+    position:absolute; top:46px; left:0; width:300px; background:#fff; border:1px solid var(--line);
+    border-radius:10px; box-shadow:var(--shadow); padding:8px; display:none; z-index:60;
+  }
+  .notif-panel.open{ display:block; }
+  .notif-item{ padding:12px; border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.6; }
+  .notif-item:last-child{ border-bottom:none; }
+  .notif-item .n-time{ color:var(--sage); font-size:11px; display:block; margin-top:4px; }
+
+  /* ---------- Reminder banner (layout completion) ---------- */
+  .reminder-banner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:var(--pine); color:var(--bone); border-radius:10px; padding:18px 22px;
+    margin-bottom:26px; border-right:3px solid var(--bronze);
+  }
+  .reminder-banner .rb-label{ font-size:11.5px; opacity:0.65; margin-bottom:4px; }
+  .reminder-banner .rb-main{ font-size:15px; font-weight:600; }
+  .reminder-banner button{ background:rgba(250,246,239,0.14); border:1px solid rgba(250,246,239,0.35); color:var(--bone); padding:8px 16px; border-radius:6px; font-size:12.5px; flex-shrink:0; }
+  .reminder-banner button:hover{ background:rgba(250,246,239,0.24); }
+
+  /* ---------- Profile screen ---------- */
+  .profile-grid{ display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .profile-avatar-col{ text-align:center; width:150px; flex-shrink:0; }
+  .profile-avatar-big{
+    width:96px; height:96px; border-radius:50%; background:var(--pine); color:var(--bone);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif;
+    font-size:32px; font-weight:600; margin:0 auto 14px;
+  }
+  .profile-form{ flex:1; min-width:280px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:26px; box-shadow:var(--shadow); }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .form-row.single{ grid-template-columns:1fr; }
+  .form-row .field label{ display:block; font-size:12.5px; color:var(--sage); margin-bottom:6px; font-weight:600; }
+  .form-row .field input, .form-row .field select, .form-row .field textarea{
+    width:100%; padding:10px 13px; border:1px solid var(--line-strong); border-radius:6px;
+    font-size:13.5px; font-family:inherit; background:#fff; color:var(--ink);
+  }
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--pine); color:var(--bone); padding:12px 24px; border-radius:8px;
+    font-size:13px; opacity:0; transition:all .25s ease; z-index:200; pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- Payment screen ---------- */
+  .pay-options{ display:flex; gap:14px; margin-bottom:22px; flex-wrap:wrap; }
+  .pay-option{
+    flex:1; min-width:200px; border:1.5px solid var(--line-strong); border-radius:10px; padding:18px;
+    cursor:pointer; background:#fff;
+  }
+  .pay-option.selected{ border-color:var(--pine); background:var(--parchment); }
+  .pay-option .po-title{ font-size:14px; font-weight:600; margin-bottom:4px; }
+  .pay-option .po-sub{ font-size:12px; color:var(--sage); }
+  .pay-summary{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:22px; max-width:380px; }
+  .pay-summary .ps-row{ display:flex; justify-content:space-between; font-size:13.5px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .pay-summary .ps-row:last-child{ border-bottom:none; font-weight:600; }
+  .card-fields{ display:none; margin-bottom:20px; max-width:380px; }
+  .card-fields.show{ display:block; }
+
+  /* ---------- Video call screen ---------- */
+  .video-stage{ display:flex; gap:14px; margin-bottom:22px; flex-wrap:wrap; }
+  .video-tile{
+    flex:1; min-width:260px; aspect-ratio:4/3; background:var(--pine); border-radius:12px;
+    display:flex; align-items:center; justify-content:center; color:var(--bone); position:relative; overflow:hidden;
+  }
+  .video-tile .vt-label{ position:absolute; bottom:12px; right:14px; font-size:12px; background:rgba(0,0,0,0.35); padding:4px 10px; border-radius:100px; }
+  .video-tile .vt-avatar{ width:64px; height:64px; border-radius:50%; background:rgba(250,246,239,0.15); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:22px; }
+  .video-controls{ display:flex; justify-content:center; gap:14px; }
+  .video-controls button{
+    width:52px; height:52px; border-radius:50%; border:none; background:#fff; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; color:var(--pine);
+  }
+  .video-controls button.end-call{ background:var(--danger); color:#fff; }
+  .video-controls button svg{ width:20px; height:20px; }
+
+
+
+  @media (max-width: 760px){
+    #login{ flex-direction:column; }
+    .login-left{ padding:40px 28px; }
+    .login-left h1{ font-size:32px; margin-top:20px; }
+    .app{ flex-direction:column; }
+    .rail{ width:100%; flex-direction:row; justify-content:center; padding:10px; }
+    .rail .logout{ margin-top:0; margin-right:auto; }
+    .main{ padding:26px 20px; }
+    .ticket{ flex-direction:column; }
+    .ticket-stub{ width:100%; border-right:none; border-top:2px dashed rgba(23,51,46,0.3); }
+    .ticket-stub::before,.ticket-stub::after{ top:auto; right:auto; }
+    .ticket-stub::before{ top:-11px; left:20px; }
+    .ticket-stub::after{ top:-11px; right:20px; bottom:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <span>🎨 این یک <b>دموی طراحی</b> با داده نمونه است — بدون نیاز به سرور بک‌اند</span>
+  <button onclick="resetDemo()">شروع دوباره</button>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="screen active" id="login">
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <span style="font-size:14px; opacity:0.8;">Clinic Booking</span>
+    </div>
+    <div>
+      <h1>نوبت‌دهی آنلاین،<br>به سبک یک کلینیک بوتیک.</h1>
+      <p class="tag">رزرو نوبت، مشاهده پرونده پزشکی، و ارتباط با پزشک متخصص — همه در یک تجربه ساده و شیک.</p>
+    </div>
+    <div class="login-footnote">Design preview · نسخه نمایشی برای بررسی استایل</div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <div class="role-toggle">
+        <button class="active" id="tab-patient" onclick="setRole('patient')">بیمار</button>
+        <button id="tab-doctor" onclick="setRole('doctor')">پزشک</button>
+      </div>
+      <div class="field">
+        <label>ایمیل</label>
+        <input type="email" placeholder="example@mail.com" value="patient@demo.com" id="login-email">
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" value="••••••••">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">ورود</button>
+      <div class="login-hint">این یک فرم نمایشی است — هر ایمیل/رمزی وارد کنی، وارد می‌شوی</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATIENT APP ============ -->
+<div class="screen" id="patient-app">
+  <div class="app">
+    <div class="rail">
+      <div class="brand-mark" style="color:#fff;">C</div>
+      <button class="active" onclick="showPatientTab('doctors')" id="rail-doctors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        پزشکان
+      </button>
+      <button onclick="showPatientTab('appointments')" id="rail-appointments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        نوبت‌ها
+      </button>
+      <button onclick="showPatientTab('records')" id="rail-records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+        پرونده
+      </button>
+      <button onclick="showPatientTab('profile')" id="rail-profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 4-5 7-5s6 1.5 7 5"/></svg>
+        پروفایل
+      </button>
+      <button class="logout" onclick="resetDemo()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        خروج
+      </button>
+    </div>
+
+    <div class="main">
+      <div class="app-topbar">
+        <span class="crumb" id="topbar-crumb">کلینیک پارسیان</span>
+        <div class="topbar-actions">
+          <button class="icon-btn" onclick="toggleNotifPanel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 21a2 2 0 004 0"/></svg>
+            <span class="dot"></span>
+            <div class="notif-panel" id="notif-panel">
+              <div class="notif-item">نوبت شما با دکتر امیر حسینی رزرو شد.<span class="n-time">۲ دقیقه پیش</span></div>
+              <div class="notif-item">یادآوری: نوبت فردا ساعت ۱۰:۰۰ با دکتر رضایی<span class="n-time">۱ ساعت پیش</span></div>
+              <div class="notif-item">نتیجه پرداخت نوبت با موفقیت ثبت شد.<span class="n-time">دیروز</span></div>
+            </div>
+          </button>
+          <button class="topbar-avatar" onclick="showPatientTab('profile')" id="topbar-avatar">ب</button>
+        </div>
+      </div>
+
+      <!-- Doctors list -->
+      <div id="patient-doctors">
+        <div class="reminder-banner">
+          <div>
+            <div class="rb-label">نوبت پیش‌رو</div>
+            <div class="rb-main">دکتر امیر حسینی · پوست و مو · ۲۹ مرداد، ساعت ۱۶:۳۰</div>
+          </div>
+          <button onclick="showPatientTab('appointments')">مشاهده جزئیات</button>
+        </div>
+        <div class="topline">
+          <div><h2>پزشکان کلینیک</h2><div class="sub">یک تخصص را انتخاب و نوبت رزرو کن</div></div>
+        </div>
+        <div class="pills" id="specialty-pills"></div>
+        <div class="grid" id="doctors-grid"></div>
+      </div>
+
+      <!-- Booking flow -->
+      <div id="patient-booking" style="display:none;">
+        <button class="back-link" onclick="showPatientTab('doctors')">← بازگشت به لیست پزشکان</button>
+        <div class="booking-doc">
+          <div class="doc-avatar" id="booking-avatar"></div>
+          <div>
+            <div class="doc-name" id="booking-name"></div>
+            <div class="doc-spec" id="booking-spec"></div>
+          </div>
+        </div>
+        <h3 style="font-size:15px; margin-bottom:12px; font-family:'Work Sans'; font-weight:600;">تاریخ را انتخاب کن</h3>
+        <div class="date-strip" id="date-strip"></div>
+        <h3 style="font-size:15px; margin-bottom:12px; font-family:'Work Sans'; font-weight:600;">ساعت‌های خالی</h3>
+        <div class="slots" id="slots-grid"></div>
+        <div class="reason-box">
+          <label style="font-size:12.5px; color:var(--sage); font-weight:600; display:block; margin-bottom:6px;">علت مراجعه (اختیاری)</label>
+          <textarea placeholder="مثلاً: چکاپ دوره‌ای، درد قفسه سینه و..."></textarea>
+        </div>
+        <div class="confirm-bar">
+          <button class="btn-primary" style="background:none;color:var(--sage);border:1px solid var(--line-strong);" onclick="showPatientTab('doctors')">انصراف</button>
+          <button class="btn-primary" onclick="goToPayment()">ادامه و پرداخت</button>
+        </div>
+      </div>
+
+      <!-- Ticket confirmation -->
+      <div id="patient-ticket" style="display:none;">
+        <div class="ticket-wrap">
+          <div class="eyebrow">✓ نوبت شما با موفقیت رزرو شد</div>
+          <div class="ticket">
+            <div class="ticket-main">
+              <div class="t-label">نوبت ویزیت</div>
+              <h3 id="tk-doctor"></h3>
+              <div class="ticket-row"><span>تخصص</span><span id="tk-spec"></span></div>
+              <div class="ticket-row"><span>تاریخ</span><span id="tk-date" class="mono"></span></div>
+              <div class="ticket-row"><span>ساعت</span><span id="tk-time" class="mono"></span></div>
+              <div class="ticket-row"><span>هزینه ویزیت</span><span id="tk-price" class="mono"></span></div>
+            </div>
+            <div class="ticket-stub">
+              <span class="ticket-status">در انتظار تایید</span>
+              <div class="ticket-code mono" id="tk-code"></div>
+            </div>
+          </div>
+          <div class="ticket-actions">
+            <button class="btn-ghost" onclick="showPatientTab('doctors')">رزرو نوبت دیگر</button>
+            <button class="btn-primary" style="width:auto; padding:10px 24px;" onclick="showPatientTab('appointments')">مشاهده نوبت‌های من</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointments -->
+      <div id="patient-appointments" style="display:none;">
+        <div class="topline"><div><h2>نوبت‌های من</h2><div class="sub">تاریخچه و نوبت‌های پیش‌رو</div></div></div>
+        <div id="appointments-list"></div>
+      </div>
+
+      <!-- Medical records -->
+      <div id="patient-records" style="display:none;">
+        <div class="topline"><div><h2>پرونده پزشکی</h2><div class="sub">یادداشت‌ها و نسخه‌های پزشکان</div></div></div>
+        <div id="records-list"></div>
+      </div>
+
+      <!-- Profile -->
+      <div id="patient-profile" style="display:none;">
+        <div class="topline"><div><h2>پروفایل کاربری</h2><div class="sub">اطلاعات شخصی خود را تکمیل کن</div></div></div>
+        <div class="profile-grid">
+          <div class="profile-avatar-col">
+            <div class="profile-avatar-big" id="profile-avatar-big">ب</div>
+            <div style="font-size:12px; color:var(--sage);">تصویر بر اساس حروف اول نام</div>
+          </div>
+          <div class="profile-form">
+            <div class="form-row">
+              <div class="field"><label>نام کامل</label><input id="pf-name" value="بیمار تستی"></div>
+              <div class="field"><label>شماره موبایل</label><input id="pf-phone" value="۰۹۱۲۰۰۰۰۰۰۰"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>تاریخ تولد</label><input type="date" id="pf-dob" value="1990-05-15"></div>
+              <div class="field">
+                <label>جنسیت</label>
+                <select id="pf-gender">
+                  <option value="female">زن</option>
+                  <option value="male">مرد</option>
+                  <option value="prefer_not_to_say">ترجیح می‌دهم نگویم</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="field"><label>کد ملی</label><input id="pf-national" value=""></div>
+            </div>
+            <div class="form-row single">
+              <div class="field"><label>آدرس</label><textarea rows="3" id="pf-address" placeholder="شهر، خیابان، پلاک..."></textarea></div>
+            </div>
+            <button class="btn-primary" style="width:auto; padding:11px 26px;" onclick="saveProfile()">ذخیره تغییرات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div id="patient-payment" style="display:none;">
+        <button class="back-link" onclick="showPatientTab('booking')">← بازگشت</button>
+        <div class="topline"><div><h2>پرداخت هزینه ویزیت</h2><div class="sub">نحوه پرداخت را انتخاب کن</div></div></div>
+        <div class="pay-summary">
+          <div class="ps-row"><span>پزشک</span><span id="pay-doc-name"></span></div>
+          <div class="ps-row"><span>تاریخ و ساعت</span><span id="pay-datetime" class="mono"></span></div>
+          <div class="ps-row"><span>مبلغ قابل پرداخت</span><span id="pay-amount" class="mono"></span></div>
+        </div>
+        <div class="pay-options">
+          <div class="pay-option selected" id="pay-online-opt" onclick="selectPayOption('online')">
+            <div class="po-title">💳 پرداخت آنلاین</div>
+            <div class="po-sub">پرداخت امن از طریق درگاه بانکی</div>
+          </div>
+          <div class="pay-option" id="pay-clinic-opt" onclick="selectPayOption('clinic')">
+            <div class="po-title">🏥 پرداخت در محل</div>
+            <div class="po-sub">هزینه را هنگام مراجعه پرداخت کن</div>
+          </div>
+        </div>
+        <div class="card-fields show" id="card-fields">
+          <div class="form-row">
+            <div class="field" style="grid-column:1/-1;"><label>شماره کارت</label><input placeholder="•••• •••• •••• ••••" class="mono"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>تاریخ انقضا</label><input placeholder="MM/YY" class="mono"></div>
+            <div class="field"><label>CVV2</label><input placeholder="***" class="mono"></div>
+          </div>
+        </div>
+        <div class="confirm-bar">
+          <button class="btn-primary" style="width:auto; padding:12px 28px;" onclick="confirmBooking()" id="pay-submit-btn">پرداخت و تایید نهایی</button>
+        </div>
+      </div>
+
+      <!-- Video call (mock UI — real WebRTC connects via the backend's /ws/video signaling) -->
+      <div id="patient-video" style="display:none;">
+        <div class="topline"><div><h2>ویزیت آنلاین</h2><div class="sub">در حال اتصال به دکتر امیر حسینی…</div></div></div>
+        <div class="video-stage">
+          <div class="video-tile">
+            <div class="vt-avatar">اح</div>
+            <span class="vt-label">دکتر امیر حسینی</span>
+          </div>
+          <div class="video-tile" style="background:var(--sage);">
+            <div class="vt-avatar">ب</div>
+            <span class="vt-label">شما</span>
+          </div>
+        </div>
+        <div class="video-controls">
+          <button title="میکروفون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3"/></svg></button>
+          <button title="دوربین"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></button>
+          <button class="end-call" title="پایان تماس" onclick="endVideoCall()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15c-3 0-6-1-7-2-.6-.6-1-2-1-3 0-1 .5-1.5 1.2-1.8C6.5 7.5 9 7 12 7s5.5.5 6.8 1.2C19.5 8.5 20 9 20 10c0 1-.4 2.4-1 3-1 1-4 2-7 2z" transform="rotate(135 12 12)"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DOCTOR APP ============ -->
+<div class="screen" id="doctor-app">
+  <div class="app">
+    <div class="rail">
+      <div class="brand-mark" style="color:#fff;">C</div>
+      <button class="active" id="doc-rail-today" onclick="showDoctorTab('today')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        امروز
+      </button>
+      <button id="doc-rail-profile" onclick="showDoctorTab('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 4-5 7-5s6 1.5 7 5"/></svg>
+        پروفایل
+      </button>
+      <button class="logout" onclick="resetDemo()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        خروج
+      </button>
+    </div>
+    <div class="main">
+      <div class="app-topbar">
+        <span class="crumb" id="doc-topbar-crumb">داشبورد پزشک</span>
+        <div class="topbar-actions">
+          <button class="icon-btn" onclick="toggleNotifPanel('notif-panel-doc')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 21a2 2 0 004 0"/></svg>
+            <span class="dot"></span>
+            <div class="notif-panel" id="notif-panel-doc">
+              <div class="notif-item">بیمار جدید «رضا محمدی» نوبت گرفت.<span class="n-time">۱۰ دقیقه پیش</span></div>
+              <div class="notif-item">پرداخت نوبت ساعت ۱۱:۰۰ با موفقیت انجام شد.<span class="n-time">۴۵ دقیقه پیش</span></div>
+            </div>
+          </button>
+          <button class="topbar-avatar">سر</button>
+        </div>
+      </div>
+
+      <div id="doctor-today-tab">
+        <div class="topline">
+          <div><h2>برنامه امروز شما</h2><div class="sub">شنبه، ۲۴ مرداد — دکتر رضایی، متخصص قلب و عروق</div></div>
+        </div>
+        <div id="doctor-timeline"></div>
+      </div>
+
+      <div id="doctor-profile-tab" style="display:none;">
+        <div class="topline"><div><h2>پروفایل پزشک</h2><div class="sub">اطلاعات نمایش داده شده به بیماران</div></div></div>
+        <div class="profile-grid">
+          <div class="profile-avatar-col">
+            <div class="profile-avatar-big">سر</div>
+          </div>
+          <div class="profile-form">
+            <div class="form-row">
+              <div class="field"><label>نام و نام خانوادگی</label><input value="دکتر سارا رضایی"></div>
+              <div class="field"><label>تخصص</label><input value="قلب و عروق" disabled style="opacity:0.6;"></div>
+            </div>
+            <div class="form-row single">
+              <div class="field"><label>بیوگرافی کوتاه</label><textarea rows="3">فارغ‌التحصیل دانشگاه علوم پزشکی تهران، با ۱۲ سال سابقه در حوزه قلب و عروق.</textarea></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>مدت زمان هر ویزیت (دقیقه)</label><input value="30" class="mono"></div>
+              <div class="field"><label>هزینه ویزیت (تومان)</label><input value="500,000" class="mono"></div>
+            </div>
+            <button class="btn-primary" style="width:auto; padding:11px 26px;" onclick="showToast('✓ پروفایل پزشک ذخیره شد')">ذخیره تغییرات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Patient info modal (doctor view) -->
+<div class="modal-backdrop" id="patient-modal">
+  <div class="modal">
+    <h3 id="modal-patient-name"></h3>
+    <div class="record-item" style="border:none; padding-top:6px;">
+      <div class="record-dot"></div>
+      <div>
+        <h4>ویزیت قبلی — ۱۰ مرداد ۱۴۰۵</h4>
+        <div class="meta">تشخیص: فشار خون خفیف</div>
+        <div class="rx">℞ Amlodipine 5mg — روزی یک عدد</div>
+      </div>
+    </div>
+    <button class="close-modal" onclick="closeModal()">بستن ✕</button>
+  </div>
+</div>
+
+<script>
+  // ---------------- Mock data (mirrors the FastAPI backend schemas) ----------------
+  const specialties = ["همه", "قلب و عروق", "پوست و مو", "اطفال", "ارتوپدی"];
+  const doctors = [
+    { id:1, name:"دکتر سارا رضایی", spec:"قلب و عروق", price:"۵۰۰,۰۰۰", initials:"سر", duration:30 },
+    { id:2, name:"دکتر امیر حسینی", spec:"پوست و مو", price:"۳۸۰,۰۰۰", initials:"اح", duration:20 },
+    { id:3, name:"دکتر مریم احمدی", spec:"اطفال", price:"۴۲۰,۰۰۰", initials:"ما", duration:25 },
+    { id:4, name:"دکتر رضا کریمی", spec:"ارتوپدی", price:"۵۵۰,۰۰۰", initials:"رک", duration:30 },
+    { id:5, name:"دکتر نگار صادقی", spec:"قلب و عروق", price:"۴۸۰,۰۰۰", initials:"نص", duration:30 },
+  ];
+  const dateOptions = [
+    { dow:"شنبه", num:24 }, { dow:"یکشنبه", num:25 }, { dow:"دوشنبه", num:26 },
+    { dow:"سه‌شنبه", num:27 }, { dow:"چهارشنبه", num:28 },
+  ];
+  const timeSlots = ["۰۹:۰۰","۰۹:۳۰","۱۰:۰۰","۱۱:۰۰","۱۱:۳۰","۱۲:۰۰"];
+
+  let selectedDoctor = null, selectedDate = 0, selectedSlot = null;
+  let myAppointments = [
+    { doctor:"دکتر نگار صادقی", spec:"قلب و عروق", date:"۱۵ مرداد", time:"۱۰:۰۰", status:"completed" },
+    { doctor:"دکتر امیر حسینی", spec:"پوست و مو", date:"۲۹ مرداد", time:"۱۶:۳۰", status:"confirmed" },
+  ];
+  const myRecords = [
+    { title:"چکاپ فشار خون", date:"۱۵ مرداد ۱۴۰۵", doctor:"دکتر نگار صادقی", note:"فشار خون کمی بالا، پیگیری در ۳ ماه آینده توصیه شد.", rx:"Amlodipine 5mg — روزی یک عدد" },
+    { title:"مشاوره پوستی", date:"۲ تیر ۱۴۰۵", doctor:"دکتر امیر حسینی", note:"خشکی پوست فصلی، مرطوب‌کننده تجویز شد.", rx:"Cetaphil Lotion — روزی دو بار" },
+  ];
+  const doctorSchedule = [
+    { time:"۰۹:۰۰", name:"رضا محمدی", reason:"چکاپ دوره‌ای" },
+    { time:"۰۹:۳۰", name:"لیلا نوری", reason:"درد قفسه سینه" },
+    { time:"۱۰:۳۰", name:"حسین یزدانی", reason:"پیگیری نسخه" },
+    { time:"۱۱:۰۰", name:"فاطمه کاظمی", reason:"ویزیت اول" },
+  ];
+
+  function setRole(role){
+    document.getElementById('tab-patient').classList.toggle('active', role==='patient');
+    document.getElementById('tab-doctor').classList.toggle('active', role==='doctor');
+    document.getElementById('login-email').value = role==='patient' ? 'patient@demo.com' : 'doctor@demo.com';
+    window.pendingRole = role;
+  }
+
+  function switchScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function doLogin(){
+    const role = window.pendingRole || 'patient';
+    if(role === 'patient'){
+      renderSpecialtyPills(); renderDoctorsGrid('همه');
+      switchScreen('patient-app'); showPatientTab('doctors');
+    } else {
+      renderDoctorTimeline();
+      switchScreen('doctor-app');
+    }
+  }
+
+  function resetDemo(){ location.reload(); }
+
+  // ---------- Patient: doctors list ----------
+  function renderSpecialtyPills(){
+    const el = document.getElementById('specialty-pills');
+    el.innerHTML = specialties.map((s,i)=>
+      `<button class="pill ${i===0?'active':''}" onclick="filterSpecialty('${s}', this)">${s}</button>`
+    ).join('');
+  }
+  function filterSpecialty(spec, btn){
+    document.querySelectorAll('#specialty-pills .pill').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    renderDoctorsGrid(spec);
+  }
+  function renderDoctorsGrid(spec){
+    const list = spec==='همه' ? doctors : doctors.filter(d=>d.spec===spec);
+    document.getElementById('doctors-grid').innerHTML = list.map(d=>`
+      <div class="card">
+        <div class="doc-avatar">${d.initials}</div>
+        <div class="doc-name">${d.name}</div>
+        <div class="doc-spec">${d.spec}</div>
+        <div class="doc-meta">
+          <span class="doc-price mono">${d.price} تومان</span>
+          <button class="btn-ghost" onclick="startBooking(${d.id})">رزرو نوبت</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function showPatientTab(tab){
+    ['doctors','booking','payment','ticket','appointments','records','profile','video'].forEach(t=>{
+      const el = document.getElementById('patient-'+t);
+      if(el) el.style.display = (t===tab) ? 'block':'none';
+    });
+    ['doctors','appointments','records','profile'].forEach(t=>{
+      const railBtn = document.getElementById('rail-'+t);
+      if(railBtn) railBtn.classList.toggle('active', t===tab);
+    });
+    const crumbs = { doctors:'کلینیک پارسیان', booking:'رزرو نوبت', payment:'پرداخت', ticket:'تاییدیه نوبت', appointments:'نوبت‌های من', records:'پرونده پزشکی', profile:'پروفایل کاربری', video:'ویزیت آنلاین' };
+    document.getElementById('topbar-crumb').textContent = crumbs[tab] || 'کلینیک پارسیان';
+    if(tab==='appointments') renderAppointments();
+    if(tab==='records') renderRecords();
+  }
+
+  function toggleNotifPanel(id){
+    document.getElementById(id || 'notif-panel').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e){
+    ['notif-panel','notif-panel-doc'].forEach(id=>{
+      const panel = document.getElementById(id);
+      const bellBtn = e.target.closest('.icon-btn');
+      if(panel && panel.classList.contains('open') && !bellBtn){ panel.classList.remove('open'); }
+    });
+  });
+
+  function showDoctorTab(tab){
+    document.getElementById('doctor-today-tab').style.display = tab==='today' ? 'block':'none';
+    document.getElementById('doctor-profile-tab').style.display = tab==='profile' ? 'block':'none';
+    document.getElementById('doc-rail-today').classList.toggle('active', tab==='today');
+    document.getElementById('doc-rail-profile').classList.toggle('active', tab==='profile');
+    document.getElementById('doc-topbar-crumb').textContent = tab==='today' ? 'داشبورد پزشک' : 'پروفایل پزشک';
+  }
+
+  function showToast(msg){
+    let t = document.getElementById('toast');
+    if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  function saveProfile(){
+    const name = document.getElementById('pf-name').value.trim();
+    document.getElementById('profile-avatar-big').textContent = name ? name.trim().slice(0,2) : 'ب';
+    document.getElementById('topbar-avatar').textContent = name ? name.trim().slice(0,2) : 'ب';
+    showToast('✓ تغییرات پروفایل ذخیره شد');
+  }
+
+  // ---------- Booking flow ----------
+  function startBooking(id){
+    selectedDoctor = doctors.find(d=>d.id===id);
+    selectedDate = 0; selectedSlot = null;
+    document.getElementById('booking-avatar').textContent = selectedDoctor.initials;
+    document.getElementById('booking-name').textContent = selectedDoctor.name;
+    document.getElementById('booking-spec').textContent = selectedDoctor.spec + ' · ' + selectedDoctor.duration + ' دقیقه';
+    renderDateStrip(); renderSlots();
+    showPatientTab('booking');
+  }
+  function renderDateStrip(){
+    document.getElementById('date-strip').innerHTML = dateOptions.map((d,i)=>`
+      <div class="date-chip ${i===selectedDate?'active':''}" onclick="pickDate(${i})">
+        <div class="dow">${d.dow}</div><div class="num">${d.num}</div>
+      </div>`).join('');
+  }
+  function pickDate(i){ selectedDate=i; selectedSlot=null; renderDateStrip(); renderSlots(); }
+  function renderSlots(){
+    // simulate one slot already booked depending on date, like the real availability endpoint would return
+    const bookedIndex = selectedDate % timeSlots.length;
+    document.getElementById('slots-grid').innerHTML = timeSlots.map((t,i)=>{
+      if(i===bookedIndex) return `<div class="slot" style="opacity:0.3; text-decoration:line-through;">${t}</div>`;
+      return `<button class="slot ${selectedSlot===i?'selected':''}" onclick="pickSlot(${i})">${t}</button>`;
+    }).join('');
+  }
+  function pickSlot(i){ selectedSlot=i; renderSlots(); }
+
+  let selectedPayMethod = 'online';
+  function selectPayOption(method){
+    selectedPayMethod = method;
+    document.getElementById('pay-online-opt').classList.toggle('selected', method==='online');
+    document.getElementById('pay-clinic-opt').classList.toggle('selected', method==='clinic');
+    document.getElementById('card-fields').classList.toggle('show', method==='online');
+    document.getElementById('pay-submit-btn').textContent = method==='online' ? 'پرداخت و تایید نهایی' : 'ثبت نوبت (پرداخت در محل)';
+  }
+
+  function goToPayment(){
+    if(selectedSlot===null){ alert('لطفاً یک ساعت خالی انتخاب کن'); return; }
+    const d = dateOptions[selectedDate], t = timeSlots[selectedSlot];
+    document.getElementById('pay-doc-name').textContent = selectedDoctor.name;
+    document.getElementById('pay-datetime').textContent = d.dow+' '+d.num+' مرداد، '+t;
+    document.getElementById('pay-amount').textContent = selectedDoctor.price + ' تومان';
+    selectPayOption('online');
+    showPatientTab('payment');
+  }
+
+  function confirmBooking(){
+    const d = dateOptions[selectedDate];
+    const t = timeSlots[selectedSlot];
+    const isPaid = selectedPayMethod === 'online';
+    document.getElementById('tk-doctor').textContent = selectedDoctor.name;
+    document.getElementById('tk-spec').textContent = selectedDoctor.spec;
+    document.getElementById('tk-date').textContent = d.dow + ' ' + d.num + ' مرداد';
+    document.getElementById('tk-time').textContent = t;
+    document.getElementById('tk-price').textContent = selectedDoctor.price + ' تومان' + (isPaid ? ' (پرداخت شد)' : '');
+    document.getElementById('tk-code').textContent = 'APT-' + (2000+Math.floor(Math.random()*900));
+    document.querySelector('#patient-ticket .ticket-status').textContent = isPaid ? 'تایید شده' : 'در انتظار پرداخت در محل';
+    document.querySelector('#patient-ticket .eyebrow').textContent = isPaid ? '✓ پرداخت و رزرو با موفقیت انجام شد' : '✓ نوبت شما رزرو شد';
+    myAppointments.unshift({ doctor:selectedDoctor.name, spec:selectedDoctor.spec, date:d.dow+' '+d.num, time:t, status: isPaid ? 'confirmed' : 'pending' });
+    showPatientTab('ticket');
+  }
+
+  function renderAppointments(){
+    const labels = { pending:'در انتظار تایید', confirmed:'تایید شده', completed:'انجام‌شده' };
+    document.getElementById('appointments-list').innerHTML = myAppointments.map(a=>`
+      <div class="appt-row">
+        <div class="appt-left">
+          <div class="appt-date">${a.date}<br>${a.time}</div>
+          <div><div class="doc-name" style="font-size:14.5px;">${a.doctor}</div><div class="doc-spec">${a.spec}</div></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          ${a.status==='confirmed' ? '<button class="btn-ghost" onclick="showPatientTab(\'video\')">تماس تصویری</button>' : ''}
+          <span class="status-tag ${a.status}">${labels[a.status]}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderRecords(){
+    document.getElementById('records-list').innerHTML = myRecords.map(r=>`
+      <div class="record-item">
+        <div class="record-dot"></div>
+        <div>
+          <h4>${r.title}</h4>
+          <div class="meta">${r.date} · ${r.doctor}</div>
+          <div style="font-size:13.5px; margin-top:8px; line-height:1.7;">${r.note}</div>
+          <div class="rx">℞ ${r.rx}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  // ---------- Doctor dashboard ----------
+  function renderDoctorTimeline(){
+    document.getElementById('doctor-timeline').innerHTML = doctorSchedule.map(a=>`
+      <div class="timeline-row">
+        <div class="timeline-time">${a.time}</div>
+        <div class="timeline-name">${a.name}</div>
+        <div class="timeline-reason">${a.reason}</div>
+        <button class="btn-ghost" onclick="startDoctorVideoCall('${a.name}')">ویزیت آنلاین</button>
+        <button class="btn-ghost" onclick="openPatientModal('${a.name}')">پرونده بیمار</button>
+      </div>`).join('');
+  }
+  function startDoctorVideoCall(name){
+    document.querySelector('#patient-video .sub').textContent = 'در حال اتصال به ' + name + '…';
+    document.querySelector('#patient-video .vt-avatar').textContent = name.split(' ').map(w=>w[0]).slice(0,2).join('');
+    document.querySelector('#patient-video .vt-label').textContent = name;
+    switchScreen('patient-app');
+    showPatientTab('video');
+  }
+  function openPatientModal(name){
+    document.getElementById('modal-patient-name').textContent = name;
+    document.getElementById('patient-modal').classList.add('active');
+  }
+  function closeModal(){ document.getElementById('patient-modal').classList.remove('active'); }
+  function endVideoCall(){ showPatientTab('appointments'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+from datetime import datetime, time, date
+from typing import Optional, List
+
+from pydantic import BaseModel, EmailStr
+
+from app.models import (
+    UserRole,
+    AppointmentStatus,
+    RecordVisibility,
+    Gender,
+    NotificationChannel,
+    NotificationStatus,
+    PaymentStatus,
+    VideoSessionStatus,
+)
+
+
+# ---------- Auth ----------
+class UserRegister(BaseModel):
+    email: EmailStr
+    password: str
+    full_name: str
+    phone: Optional[str] = None
+    role: UserRole = UserRole.patient
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class UserOut(BaseModel):
+    id: int
+    email: EmailStr
+    full_name: str
+    phone: Optional[str] = None
+    role: UserRole
+    date_of_birth: Optional[date] = None
+    gender: Optional[Gender] = None
+    address: Optional[str] = None
+    national_id: Optional[str] = None
+    avatar_url: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Profile ----------
+class ProfileUpdate(BaseModel):
+    """All fields optional — the person only sends what they're changing."""
+
+    full_name: Optional[str] = None
+    phone: Optional[str] = None
+    date_of_birth: Optional[date] = None
+    gender: Optional[Gender] = None
+    address: Optional[str] = None
+    national_id: Optional[str] = None
+    avatar_url: Optional[str] = None
+
+
+# ---------- Specialty ----------
+class SpecialtyOut(BaseModel):
+    id: int
+    name: str
+    description: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class SpecialtyCreate(BaseModel):
+    name: str
+    description: Optional[str] = None
+
+
+# ---------- Doctor ----------
+class DoctorCreate(BaseModel):
+    email: EmailStr
+    password: str
+    full_name: str
+    phone: Optional[str] = None
+    specialty_id: int
+    bio: Optional[str] = None
+    visit_duration_minutes: int = 30
+    visit_price: int = 0
+
+
+class DoctorOut(BaseModel):
+    id: int
+    bio: Optional[str] = None
+    visit_duration_minutes: int
+    visit_price: int
+    user: UserOut
+    specialty: SpecialtyOut
+
+    class Config:
+        from_attributes = True
+
+
+class ScheduleCreate(BaseModel):
+    day_of_week: int  # 0=Monday .. 6=Sunday
+    start_time: time
+    end_time: time
+
+
+class ScheduleOut(ScheduleCreate):
+    id: int
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Appointment ----------
+class AppointmentCreate(BaseModel):
+    doctor_id: int
+    scheduled_at: datetime
+    reason: Optional[str] = None
+
+
+class AppointmentOut(BaseModel):
+    id: int
+    doctor_id: int
+    patient_id: int
+    scheduled_at: datetime
+    duration_minutes: int
+    status: AppointmentStatus
+    reason: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class AvailableSlot(BaseModel):
+    start: datetime
+    end: datetime
+
+
+# ---------- Medical Records ----------
+class MedicalRecordCreate(BaseModel):
+    patient_id: int
+    appointment_id: Optional[int] = None
+    diagnosis: Optional[str] = None
+    notes: Optional[str] = None
+    prescription: Optional[str] = None
+    visibility: RecordVisibility = RecordVisibility.visible_to_patient
+
+
+class MedicalRecordUpdate(BaseModel):
+    """All fields optional, so a doctor can patch just what changed."""
+
+    diagnosis: Optional[str] = None
+    notes: Optional[str] = None
+    prescription: Optional[str] = None
+    visibility: Optional[RecordVisibility] = None
+
+
+class MedicalRecordOut(BaseModel):
+    id: int
+    patient_id: int
+    doctor_id: int
+    appointment_id: Optional[int] = None
+    diagnosis: Optional[str] = None
+    notes: Optional[str] = None
+    prescription: Optional[str] = None
+    visibility: RecordVisibility
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Notifications (Phase 3) ----------
+class NotificationOut(BaseModel):
+    id: int
+    channel: NotificationChannel
+    message: str
+    status: NotificationStatus
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Payments (Phase 4) ----------
+class PaymentInitiate(BaseModel):
+    appointment_id: int
+
+
+class PaymentOut(BaseModel):
+    id: int
+    appointment_id: int
+    amount: int
+    status: PaymentStatus
+    provider: str
+    transaction_id: Optional[str] = None
+    created_at: datetime
+    paid_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Video Consultation (Phase 5) ----------
+class VideoSessionOut(BaseModel):
+    id: int
+    appointment_id: int
+    room_code: str
+    status: VideoSessionStatus
+    started_at: Optional[datetime] = None
+    ended_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True

@@ -1,0 +1,38 @@
+// ============================================================
+// Typography scale and utility classes
+// ============================================================
+@use 'variables' as *;
+
+@mixin display-font {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@mixin body-font {
+  font-family: $font-body;
+  font-weight: 400;
+}
+
+@mixin mono-font {
+  font-family: $font-mono;
+  letter-spacing: 0.02em;
+}
+
+// Utility classes — use sparingly, prefer component-level styles for anything
+// that isn't a one-off text treatment.
+.text-display {
+  @include display-font;
+}
+.text-mono {
+  @include mono-font;
+}
+.text-muted {
+  color: $color-sage;
+}
+.text-sm {
+  font-size: $fs-sm;
+}
+.text-xs {
+  font-size: $fs-xs;
+}

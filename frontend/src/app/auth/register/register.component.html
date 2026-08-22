@@ -1,0 +1,77 @@
+<div class="login">
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <span>Clinic Booking</span>
+    </div>
+    <h1>نوبت‌دهی آنلاین، بدون معطلی پشت خط تلفن</h1>
+    <p class="tag">همین حالا ثبت‌نام کنید و در کمتر از یک دقیقه اولین نوبتتان را رزرو کنید.</p>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <h2>ساخت حساب کاربری</h2>
+
+      <form (ngSubmit)="submit()">
+        <div class="field">
+          <label for="register-name">نام کامل</label>
+          <input
+            id="register-name"
+            type="text"
+            [ngModel]="fullName()"
+            (ngModelChange)="fullName.set($event)"
+            name="fullName"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="register-email">ایمیل</label>
+          <input
+            id="register-email"
+            type="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="register-phone">تلفن (اختیاری)</label>
+          <input
+            id="register-phone"
+            type="text"
+            [ngModel]="phone()"
+            (ngModelChange)="phone.set($event)"
+            name="phone"
+          />
+        </div>
+
+        <div class="field">
+          <label for="register-password">رمز عبور</label>
+          <input
+            id="register-password"
+            type="password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            name="password"
+            required
+          />
+        </div>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        <button type="submit" class="btn-primary" [disabled]="submitting()">
+          {{ submitting() ? 'در حال ساخت حساب...' : 'ثبت‌نام' }}
+        </button>
+      </form>
+
+      <p class="switch-link">
+        حساب کاربری دارید؟ <a routerLink="/login">وارد شوید</a>
+      </p>
+    </div>
+  </div>
+</div>

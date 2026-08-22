@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/login/login.component').then((m) => m.LoginComponent)
   },
   {
+    path: 'register',
+    loadComponent: () => import('./auth/register/register.component').then((m) => m.RegisterComponent)
+  },
+  {
     path: 'patient',
     canActivate: [authGuard, roleGuard('patient')],
     loadChildren: () => import('./patient/patient.routes').then((m) => m.patientRoutes)

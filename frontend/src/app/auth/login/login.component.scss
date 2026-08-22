@@ -97,3 +97,15 @@ button.btn-primary {
   @include btn-primary;
   width: 100%;
 }
+
+.switch-link {
+  margin-top: $space-5;
+  text-align: center;
+  font-size: $fs-sm;
+  color: $color-sage;
+
+  a {
+    color: $color-pine;
+    font-weight: 600;
+  }
+}

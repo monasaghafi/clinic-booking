@@ -1,4 +1,5 @@
 <div class="topline">
+  <span class="eyebrow">پنل پزشک</span>
   <h2>پروفایل پزشک</h2>
 </div>
 
@@ -55,6 +56,104 @@
 
       <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
         {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="schedule-card card">
+    <h3>برنامه‌ی کاری هفتگی</h3>
+
+    @if (loadingSchedules()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else {
+      @if (schedules().length > 0) {
+        <ul class="schedule-list">
+          @for (schedule of schedules(); track schedule.id) {
+            <li>
+              @if (editingScheduleId() === schedule.id) {
+                <div class="schedule-form">
+                  <div class="field">
+                    <label>روز هفته</label>
+                    <select [ngModel]="editScheduleDay()" (ngModelChange)="editScheduleDay.set($event)">
+                      @for (day of dayIndexes; track day) {
+                        <option [ngValue]="day">{{ dayLabels[day] }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>ساعت شروع</label>
+                    <input
+                      type="time"
+                      [ngModel]="editScheduleStart()"
+                      (ngModelChange)="editScheduleStart.set($event)"
+                    />
+                  </div>
+                  <div class="field">
+                    <label>ساعت پایان</label>
+                    <input
+                      type="time"
+                      [ngModel]="editScheduleEnd()"
+                      (ngModelChange)="editScheduleEnd.set($event)"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-primary btn-sm"
+                    [disabled]="savingScheduleEdit()"
+                    (click)="saveScheduleEdit(schedule.id)"
+                  >
+                    {{ savingScheduleEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditSchedule()">انصراف</button>
+                </div>
+              } @else {
+                <div class="schedule-row">
+                  <span class="text-mono">
+                    {{ dayLabels[schedule.day_of_week] }} — {{ schedule.start_time.slice(0, 5) }} تا
+                    {{ schedule.end_time.slice(0, 5) }}
+                  </span>
+                  <div class="row-actions">
+                    <button type="button" class="btn-ghost btn-sm" (click)="startEditSchedule(schedule)">
+                      ویرایش
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-ghost btn-sm btn-danger"
+                      [disabled]="deletingScheduleId() === schedule.id"
+                      (click)="deleteSchedule(schedule.id)"
+                    >
+                      حذف
+                    </button>
+                  </div>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-muted">هنوز برنامه کاری‌ای ثبت نشده.</p>
+      }
+    }
+
+    <div class="schedule-form">
+      <div class="field">
+        <label>روز هفته</label>
+        <select [ngModel]="scheduleDay()" (ngModelChange)="scheduleDay.set($event)">
+          @for (day of dayIndexes; track day) {
+            <option [ngValue]="day">{{ dayLabels[day] }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label>ساعت شروع</label>
+        <input type="time" [ngModel]="scheduleStart()" (ngModelChange)="scheduleStart.set($event)" />
+      </div>
+      <div class="field">
+        <label>ساعت پایان</label>
+        <input type="time" [ngModel]="scheduleEnd()" (ngModelChange)="scheduleEnd.set($event)" />
+      </div>
+      <button type="button" class="btn-primary btn-sm" [disabled]="savingSchedule()" (click)="addSchedule()">
+        {{ savingSchedule() ? 'در حال ثبت...' : 'افزودن برنامه' }}
       </button>
     </div>
   </div>

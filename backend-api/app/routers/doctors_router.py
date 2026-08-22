@@ -48,6 +48,100 @@ def update_my_doctor_profile(
     return doctor
 
 
+@router.get("/me/schedules", response_model=List[schemas.ScheduleOut])
+def list_my_schedules(
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = db.query(models.Doctor).filter(models.Doctor.user_id == current_user.id).first()
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+
+    return (
+        db.query(models.DoctorSchedule)
+        .filter(models.DoctorSchedule.doctor_id == doctor.id)
+        .order_by(models.DoctorSchedule.day_of_week)
+        .all()
+    )
+
+
+@router.post("/me/schedules", response_model=schemas.ScheduleOut)
+def add_my_schedule(
+    payload: schemas.ScheduleCreate,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = db.query(models.Doctor).filter(models.Doctor.user_id == current_user.id).first()
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+
+    schedule = models.DoctorSchedule(
+        doctor_id=doctor.id,
+        day_of_week=payload.day_of_week,
+        start_time=payload.start_time,
+        end_time=payload.end_time,
+    )
+    db.add(schedule)
+    db.commit()
+    db.refresh(schedule)
+    return schedule
+
+
+@router.patch("/me/schedules/{schedule_id}", response_model=schemas.ScheduleOut)
+def update_my_schedule(
+    schedule_id: int,
+    payload: schemas.ScheduleUpdate,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = db.query(models.Doctor).filter(models.Doctor.user_id == current_user.id).first()
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+
+    schedule = (
+        db.query(models.DoctorSchedule)
+        .filter(
+            models.DoctorSchedule.id == schedule_id,
+            models.DoctorSchedule.doctor_id == doctor.id,
+        )
+        .first()
+    )
+    if not schedule:
+        raise HTTPException(status_code=404, detail="Schedule not found")
+
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(schedule, field, value)
+
+    db.commit()
+    db.refresh(schedule)
+    return schedule
+
+
+@router.delete("/me/schedules/{schedule_id}", status_code=204)
+def delete_my_schedule(
+    schedule_id: int,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = db.query(models.Doctor).filter(models.Doctor.user_id == current_user.id).first()
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+
+    schedule = (
+        db.query(models.DoctorSchedule)
+        .filter(
+            models.DoctorSchedule.id == schedule_id,
+            models.DoctorSchedule.doctor_id == doctor.id,
+        )
+        .first()
+    )
+    if not schedule:
+        raise HTTPException(status_code=404, detail="Schedule not found")
+
+    db.delete(schedule)
+    db.commit()
+
+
 @router.get("/{doctor_id}", response_model=schemas.DoctorOut)
 def get_doctor(doctor_id: int, db: Session = Depends(get_db)):
     doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()

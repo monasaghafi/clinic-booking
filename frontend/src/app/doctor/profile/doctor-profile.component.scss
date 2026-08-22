@@ -3,7 +3,10 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
 
   h2 {
     @include display-font;
@@ -73,4 +76,78 @@
   @include btn-primary;
   align-self: flex-start;
   padding: 12px $space-6;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}
+
+.schedule-card {
+  @include card;
+  margin-top: $space-6;
+  max-width: 640px;
+}
+
+h3 {
+  font-size: $fs-lg;
+  font-weight: 600;
+  margin-bottom: $space-3;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  li {
+    padding: $space-2 0;
+    border-bottom: 1px solid $color-line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.schedule-form {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+  align-items: flex-end;
+
+  .field {
+    flex: 1 1 140px;
+  }
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: $fs-xs;
+  align-self: auto;
+}
+
+.btn-danger {
+  color: $color-danger;
+  border-color: $color-danger-bg;
+
+  &:hover:not(:disabled) {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: $color-white;
+  }
 }

@@ -1,0 +1,58 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.appt-row {
+  @include card;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.appt-left {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.appt-date {
+  color: $color-sage;
+  font-size: $fs-sm;
+  line-height: 1.5;
+}
+
+.doc-name {
+  @include display-font;
+  font-size: $fs-md;
+}
+
+.doc-spec {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.appt-right {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}

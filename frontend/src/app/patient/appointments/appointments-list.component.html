@@ -1,0 +1,29 @@
+<div class="topline">
+  <h2>نوبت‌های من</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (appointments().length === 0) {
+  <p class="text-muted">هنوز نوبتی رزرو نکرده‌اید.</p>
+} @else {
+  <div class="list">
+    @for (appointment of appointments(); track appointment.id) {
+      <div class="appt-row">
+        <div class="appt-left">
+          <div class="appt-date text-mono">{{ appointment.scheduled_at | date: 'yyyy/MM/dd' }}<br />{{ appointment.scheduled_at | date: 'HH:mm' }}</div>
+          <div>
+            <div class="doc-name">{{ doctorFor(appointment)?.user?.full_name }}</div>
+            <div class="doc-spec">{{ doctorFor(appointment)?.specialty?.name }}</div>
+          </div>
+        </div>
+        <div class="appt-right">
+          @if (appointment.status === 'confirmed') {
+            <button type="button" class="btn-ghost" (click)="startCall(appointment)">تماس تصویری</button>
+          }
+          <app-status-tag [status]="appointment.status" />
+        </div>
+      </div>
+    }
+  </div>
+}

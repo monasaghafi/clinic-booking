@@ -1,0 +1,27 @@
+<div class="topline">
+  <h2>پرونده پزشکی</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (records().length === 0) {
+  <p class="text-muted">هنوز رکوردی برای شما ثبت نشده است.</p>
+} @else {
+  <div class="list">
+    @for (record of records(); track record.id) {
+      <div class="record-item">
+        <span class="record-dot"></span>
+        <div class="record-body">
+          <h4>{{ record.diagnosis || 'یادداشت پزشک' }}</h4>
+          <div class="meta text-mono">{{ record.created_at | date: 'yyyy/MM/dd' }}</div>
+          @if (record.notes) {
+            <p>{{ record.notes }}</p>
+          }
+          @if (record.prescription) {
+            <p class="rx text-mono">℞ {{ record.prescription }}</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

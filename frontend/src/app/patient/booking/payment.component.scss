@@ -1,0 +1,102 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.back-link {
+  display: inline-block;
+  color: $color-sage;
+  font-size: $fs-sm;
+  cursor: pointer;
+  margin-bottom: $space-4;
+}
+
+h2 {
+  margin-bottom: $space-5;
+}
+
+.pay-summary {
+  @include card;
+  margin-bottom: $space-6;
+}
+
+.ps-row {
+  display: flex;
+  justify-content: space-between;
+  padding: $space-2 0;
+  border-bottom: 1px dashed $color-line;
+  color: $color-sage;
+
+  span:last-child {
+    color: $color-ink;
+  }
+
+  &.total {
+    border-bottom: none;
+    font-weight: 600;
+
+    span:last-child {
+      color: $color-bronze;
+    }
+  }
+}
+
+.pay-options {
+  display: flex;
+  gap: $space-4;
+  margin-bottom: $space-5;
+}
+
+.pay-option {
+  flex: 1;
+  text-align: right;
+  padding: $space-4;
+  border: 1px solid $color-line-strong;
+  border-radius: $radius-md;
+  background: $color-white;
+  cursor: pointer;
+
+  .po-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .po-sub {
+    font-size: $fs-sm;
+    color: $color-sage;
+  }
+
+  &.selected {
+    background: $color-parchment;
+    border-color: $color-pine;
+  }
+}
+
+.card-fields {
+  margin-bottom: $space-5;
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3;
+
+    &.single {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  input {
+    @include form-input;
+  }
+}
+
+.confirm-bar button {
+  @include btn-primary;
+  width: 100%;
+}

@@ -1,0 +1,69 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.back-link {
+  display: inline-block;
+  color: $color-sage;
+  font-size: $fs-sm;
+  cursor: pointer;
+  margin-bottom: $space-4;
+}
+
+.booking-doc {
+  @include card;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-6;
+}
+
+.doc-name {
+  @include display-font;
+  font-size: $fs-md;
+}
+
+.doc-spec {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+h3 {
+  font-size: $fs-md;
+  margin: $space-5 0 $space-3;
+}
+
+.reason-box {
+  margin-top: $space-5;
+
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  textarea {
+    @include form-input;
+    resize: vertical;
+  }
+}
+
+.confirm-bar {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-6;
+
+  button {
+    flex: 1;
+  }
+}
+
+.btn-outline-muted {
+  @include btn-outline-muted;
+}
+
+.btn-primary {
+  @include btn-primary;
+}

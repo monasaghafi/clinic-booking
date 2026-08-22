@@ -1,0 +1,63 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+
+  .sub {
+    color: $color-sage;
+    margin-top: $space-1;
+  }
+}
+
+app-pill-toggle {
+  display: block;
+  margin-bottom: $space-6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-4;
+  margin-top: $space-6;
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.doc-name {
+  @include display-font;
+  font-size: $fs-md;
+}
+
+.doc-spec {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.doc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: $space-3;
+}
+
+.doc-price {
+  color: $color-bronze;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}

@@ -1,0 +1,32 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.ticket-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  text-align: center;
+  color: $color-pine;
+  font-weight: 600;
+  margin-bottom: $space-5;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-6;
+
+  button {
+    flex: 1;
+  }
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}
+
+.btn-primary {
+  @include btn-primary;
+}

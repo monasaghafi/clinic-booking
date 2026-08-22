@@ -1,0 +1,64 @@
+<a class="back-link" (click)="router.navigate(['/patient','doctors', doctor().id])">← بازگشت</a>
+
+<h2 class="text-display">پرداخت هزینه ویزیت</h2>
+
+<div class="pay-summary card">
+  <div class="ps-row">
+    <span>پزشک</span>
+    <span>{{ doctor().user.full_name }}</span>
+  </div>
+  <div class="ps-row">
+    <span>زمان نوبت</span>
+    <span class="text-mono">{{ slot()?.start | date: 'yyyy/MM/dd HH:mm' }}</span>
+  </div>
+  <div class="ps-row total">
+    <span>مبلغ قابل پرداخت</span>
+    <span class="text-mono">{{ doctor().visit_price | number }} تومان</span>
+  </div>
+</div>
+
+<div class="pay-options">
+  <button
+    type="button"
+    class="pay-option"
+    [class.selected]="payMethod() === 'online'"
+    (click)="selectPayMethod('online')"
+  >
+    <div class="po-title">💳 پرداخت آنلاین</div>
+    <div class="po-sub">پرداخت با کارت بانکی و تایید فوری نوبت</div>
+  </button>
+  <button
+    type="button"
+    class="pay-option"
+    [class.selected]="payMethod() === 'clinic'"
+    (click)="selectPayMethod('clinic')"
+  >
+    <div class="po-title">🏥 پرداخت در محل</div>
+    <div class="po-sub">پرداخت هنگام حضور در کلینیک</div>
+  </button>
+</div>
+
+@if (payMethod() === 'online') {
+  <div class="card-fields">
+    <div class="form-row single">
+      <label>شماره کارت</label>
+      <input type="text" inputmode="numeric" placeholder="•••• •••• •••• ••••" class="text-mono" />
+    </div>
+    <div class="form-row">
+      <div>
+        <label>تاریخ انقضا</label>
+        <input type="text" placeholder="MM/YY" class="text-mono" />
+      </div>
+      <div>
+        <label>CVV2</label>
+        <input type="text" inputmode="numeric" placeholder="***" class="text-mono" />
+      </div>
+    </div>
+  </div>
+}
+
+<div class="confirm-bar">
+  <button type="button" class="btn-primary" [disabled]="submitting()" (click)="submit()">
+    {{ submitting() ? 'در حال ثبت...' : payMethod() === 'online' ? 'پرداخت و تایید نهایی' : 'ثبت نوبت (پرداخت در محل)' }}
+  </button>
+</div>

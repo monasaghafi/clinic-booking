@@ -5,7 +5,12 @@ export const adminRoutes: Routes = [
     path: '',
     loadComponent: () => import('./shell/admin-shell.component').then((m) => m.AdminShellComponent),
     children: [
-      { path: '', redirectTo: 'specialties', pathMatch: 'full' },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./dashboard/admin-dashboard.component').then((m) => m.AdminDashboardComponent)
+      },
       {
         path: 'specialties',
         loadComponent: () =>
@@ -15,6 +20,11 @@ export const adminRoutes: Routes = [
         path: 'doctors',
         loadComponent: () =>
           import('./doctors/admin-doctors.component').then((m) => m.AdminDoctorsComponent)
+      },
+      {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./appointments/admin-appointments.component').then((m) => m.AdminAppointmentsComponent)
       },
       {
         path: 'profile',

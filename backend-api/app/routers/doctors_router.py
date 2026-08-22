@@ -14,7 +14,10 @@ router = APIRouter(prefix="/doctors", tags=["Doctors"])
 def list_doctors(
     specialty_id: Optional[int] = None, db: Session = Depends(get_db)
 ):
-    query = db.query(models.Doctor)
+    # Deactivated doctors (admin-disabled accounts) shouldn't be bookable —
+    # admin's own doctor management list uses GET /admin/doctors instead,
+    # which returns everyone regardless of active status.
+    query = db.query(models.Doctor).join(models.User).filter(models.User.is_active.is_(True))
     if specialty_id:
         query = query.filter(models.Doctor.specialty_id == specialty_id)
     return query.all()

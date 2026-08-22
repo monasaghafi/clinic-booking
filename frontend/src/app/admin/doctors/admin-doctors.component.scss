@@ -128,10 +128,32 @@ li {
   font-size: $fs-sm;
 }
 
-.schedule-form {
+.schedule-panel {
   margin-top: $space-3;
   padding-top: $space-3;
   border-top: 1px dashed $color-line;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-3;
+
+  li {
+    padding: $space-2 0;
+    border-bottom: none;
+  }
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.schedule-form {
   display: flex;
   gap: $space-3;
   flex-wrap: wrap;
@@ -139,5 +161,47 @@ li {
 
   .field {
     flex: 1 1 140px;
+  }
+}
+
+.row-actions,
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.inactive-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-danger;
+  background: $color-danger-bg;
+  padding: 2px 9px;
+  border-radius: $radius-pill;
+  margin-top: 2px;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: $fs-xs;
+  align-self: auto;
+}
+
+.btn-danger {
+  color: $color-danger;
+  border-color: $color-danger-bg;
+
+  &:hover:not(:disabled) {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: $color-white;
   }
 }

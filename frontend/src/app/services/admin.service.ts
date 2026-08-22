@@ -1,14 +1,20 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   Specialty,
   SpecialtyCreatePayload,
+  SpecialtyUpdatePayload,
   Doctor,
   DoctorCreatePayload,
+  DoctorAdminUpdatePayload,
   Schedule,
-  ScheduleCreatePayload
+  ScheduleCreatePayload,
+  ScheduleUpdatePayload,
+  Appointment,
+  AppointmentStatus,
+  AdminStats
 } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
@@ -23,8 +29,33 @@ export class AdminService {
     return this.http.post<Specialty>(`${environment.apiUrl}/admin/specialties`, payload);
   }
 
+  updateSpecialty(specialtyId: number, payload: SpecialtyUpdatePayload): Observable<Specialty> {
+    return this.http.patch<Specialty>(
+      `${environment.apiUrl}/admin/specialties/${specialtyId}`,
+      payload
+    );
+  }
+
+  deleteSpecialty(specialtyId: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/admin/specialties/${specialtyId}`);
+  }
+
+  // Unlike DoctorsService.listDoctors() (public, active-only), this also
+  // returns deactivated doctors so the admin can reactivate them.
+  listDoctorsAdmin(): Observable<Doctor[]> {
+    return this.http.get<Doctor[]>(`${environment.apiUrl}/admin/doctors`);
+  }
+
   createDoctor(payload: DoctorCreatePayload): Observable<Doctor> {
     return this.http.post<Doctor>(`${environment.apiUrl}/admin/doctors`, payload);
+  }
+
+  updateDoctor(doctorId: number, payload: DoctorAdminUpdatePayload): Observable<Doctor> {
+    return this.http.patch<Doctor>(`${environment.apiUrl}/admin/doctors/${doctorId}`, payload);
+  }
+
+  listSchedules(doctorId: number): Observable<Schedule[]> {
+    return this.http.get<Schedule[]>(`${environment.apiUrl}/admin/doctors/${doctorId}/schedules`);
   }
 
   addSchedule(doctorId: number, payload: ScheduleCreatePayload): Observable<Schedule> {
@@ -32,5 +63,34 @@ export class AdminService {
       `${environment.apiUrl}/admin/doctors/${doctorId}/schedules`,
       payload
     );
+  }
+
+  updateSchedule(
+    doctorId: number,
+    scheduleId: number,
+    payload: ScheduleUpdatePayload
+  ): Observable<Schedule> {
+    return this.http.patch<Schedule>(
+      `${environment.apiUrl}/admin/doctors/${doctorId}/schedules/${scheduleId}`,
+      payload
+    );
+  }
+
+  deleteSchedule(doctorId: number, scheduleId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${environment.apiUrl}/admin/doctors/${doctorId}/schedules/${scheduleId}`
+    );
+  }
+
+  listAllAppointments(status?: AppointmentStatus): Observable<Appointment[]> {
+    let params = new HttpParams();
+    if (status) {
+      params = params.set('status', status);
+    }
+    return this.http.get<Appointment[]>(`${environment.apiUrl}/admin/appointments`, { params });
+  }
+
+  getStats(): Observable<AdminStats> {
+    return this.http.get<AdminStats>(`${environment.apiUrl}/admin/stats`);
   }
 }

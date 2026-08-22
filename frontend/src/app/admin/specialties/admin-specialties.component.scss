@@ -74,6 +74,10 @@ h3 {
   padding: 12px $space-6;
 }
 
+.btn-ghost {
+  @include btn-ghost;
+}
+
 ul {
   display: flex;
   flex-direction: column;
@@ -82,14 +86,24 @@ ul {
 }
 
 li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   padding: $space-3 0;
   border-bottom: 1px solid $color-line;
 
   &:last-child {
     border-bottom: none;
+  }
+}
+
+.specialty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
@@ -100,4 +114,49 @@ li {
 .specialty-desc {
   color: $color-sage;
   font-size: $fs-sm;
+}
+
+.row-actions,
+.edit-actions,
+.confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+}
+
+.confirm-text {
+  font-size: $fs-sm;
+  color: $color-danger;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  input,
+  textarea {
+    @include form-input;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: $fs-xs;
+}
+
+.btn-danger {
+  color: $color-danger;
+  border-color: $color-danger-bg;
+
+  &:hover:not(:disabled) {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: $color-white;
+  }
 }

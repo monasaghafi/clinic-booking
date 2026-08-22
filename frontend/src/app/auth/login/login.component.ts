@@ -8,7 +8,7 @@ import { AuthService } from '../../services/auth.service';
 const HOME_BY_ROLE: Record<string, string[]> = {
   patient: ['/patient', 'doctors'],
   doctor: ['/doctor', 'today'],
-  admin: ['/admin', 'specialties']
+  admin: ['/admin', 'dashboard']
 };
 
 @Component({

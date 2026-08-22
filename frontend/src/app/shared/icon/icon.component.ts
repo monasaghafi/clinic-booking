@@ -1,6 +1,13 @@
 import { Component, input } from '@angular/core';
 
-export type IconName = 'doctors' | 'appointments' | 'records' | 'profile' | 'logout' | 'bell';
+export type IconName =
+  | 'doctors'
+  | 'appointments'
+  | 'records'
+  | 'profile'
+  | 'logout'
+  | 'bell'
+  | 'chart';
 
 @Component({
   selector: 'app-icon',

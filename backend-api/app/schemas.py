@@ -40,6 +40,7 @@ class UserOut(BaseModel):
     full_name: str
     phone: Optional[str] = None
     role: UserRole
+    is_active: bool
     date_of_birth: Optional[date] = None
     gender: Optional[Gender] = None
     address: Optional[str] = None
@@ -75,6 +76,11 @@ class SpecialtyOut(BaseModel):
 
 class SpecialtyCreate(BaseModel):
     name: str
+    description: Optional[str] = None
+
+
+class SpecialtyUpdate(BaseModel):
+    name: Optional[str] = None
     description: Optional[str] = None
 
 
@@ -123,6 +129,35 @@ class ScheduleOut(ScheduleCreate):
 
     class Config:
         from_attributes = True
+
+
+class ScheduleUpdate(BaseModel):
+    day_of_week: Optional[int] = None
+    start_time: Optional[time] = None
+    end_time: Optional[time] = None
+
+
+class DoctorAdminUpdate(BaseModel):
+    """Admin-only doctor edit — unlike DoctorProfileUpdate (the doctor's own
+    self-service endpoint), this can reassign specialty and toggle the
+    underlying account's is_active flag (used instead of a hard delete,
+    since appointments/records/payments all reference the doctor by id)."""
+
+    specialty_id: Optional[int] = None
+    bio: Optional[str] = None
+    visit_duration_minutes: Optional[int] = None
+    visit_price: Optional[int] = None
+    is_active: Optional[bool] = None
+
+
+class AdminStats(BaseModel):
+    total_patients: int
+    total_doctors: int
+    total_specialties: int
+    appointments_today: int
+    pending_appointments: int
+    confirmed_appointments: int
+    total_revenue: int
 
 
 # ---------- Appointment ----------

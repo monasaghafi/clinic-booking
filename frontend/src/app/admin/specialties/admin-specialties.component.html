@@ -38,9 +38,53 @@
       <ul>
         @for (specialty of specialties(); track specialty.id) {
           <li>
-            <span class="specialty-name">{{ specialty.name }}</span>
-            @if (specialty.description) {
-              <span class="specialty-desc">{{ specialty.description }}</span>
+            @if (editingId() === specialty.id) {
+              <div class="edit-form">
+                <input type="text" [ngModel]="editName()" (ngModelChange)="editName.set($event)" />
+                <textarea rows="2" [ngModel]="editDescription()" (ngModelChange)="editDescription.set($event)"></textarea>
+                <div class="edit-actions">
+                  <button
+                    type="button"
+                    class="btn-primary btn-sm"
+                    [disabled]="savingEdit()"
+                    (click)="saveEdit(specialty.id)"
+                  >
+                    {{ savingEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEdit()">انصراف</button>
+                </div>
+              </div>
+            } @else {
+              <div class="specialty-row">
+                <div>
+                  <span class="specialty-name">{{ specialty.name }}</span>
+                  @if (specialty.description) {
+                    <span class="specialty-desc">{{ specialty.description }}</span>
+                  }
+                </div>
+
+                @if (confirmingDeleteId() === specialty.id) {
+                  <div class="confirm-actions">
+                    <span class="confirm-text">حذف شود؟</span>
+                    <button
+                      type="button"
+                      class="btn-danger btn-sm"
+                      [disabled]="deletingId() === specialty.id"
+                      (click)="deleteSpecialty(specialty.id)"
+                    >
+                      بله، حذف کن
+                    </button>
+                    <button type="button" class="btn-ghost btn-sm" (click)="cancelDelete()">انصراف</button>
+                  </div>
+                } @else {
+                  <div class="row-actions">
+                    <button type="button" class="btn-ghost btn-sm" (click)="startEdit(specialty)">ویرایش</button>
+                    <button type="button" class="btn-ghost btn-sm btn-danger" (click)="confirmDelete(specialty.id)">
+                      حذف
+                    </button>
+                  </div>
+                }
+              </div>
             }
           </li>
         }

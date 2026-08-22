@@ -1,0 +1,59 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+app-pill-toggle {
+  display: block;
+  margin-bottom: $space-5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.card {
+  @include card;
+}
+
+.appt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.appt-left {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.appt-date {
+  color: $color-sage;
+  font-size: $fs-sm;
+  line-height: 1.5;
+}
+
+.patient-name {
+  @include display-font;
+  font-size: $fs-md;
+}
+
+.doctor-name {
+  color: $color-sage;
+  font-size: $fs-sm;
+}

@@ -1,0 +1,77 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.card {
+  @include card;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+  margin-bottom: $space-4;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.stat-value {
+  font-size: $fs-3xl;
+  color: $color-pine;
+}
+
+.stat-label {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.revenue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-6;
+  background: $color-pine;
+  color: $color-bone;
+  border: none;
+}
+
+.revenue-label {
+  font-size: $fs-md;
+}
+
+.revenue-value {
+  font-size: $fs-2xl;
+  color: $color-bronze;
+}
+
+.quick-links {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+  text-decoration: none;
+  display: inline-block;
+}

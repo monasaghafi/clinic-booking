@@ -10,6 +10,7 @@ export interface User {
   full_name: string;
   phone?: string | null;
   role: UserRole;
+  is_active: boolean;
   date_of_birth?: string | null;
   gender?: 'male' | 'female' | 'prefer_not_to_say' | null;
   address?: string | null;
@@ -49,6 +50,29 @@ export interface SpecialtyCreatePayload {
   description?: string;
 }
 
+export interface SpecialtyUpdatePayload {
+  name?: string;
+  description?: string;
+}
+
+export interface DoctorAdminUpdatePayload {
+  specialty_id?: number;
+  bio?: string;
+  visit_duration_minutes?: number;
+  visit_price?: number;
+  is_active?: boolean;
+}
+
+export interface AdminStats {
+  total_patients: number;
+  total_doctors: number;
+  total_specialties: number;
+  appointments_today: number;
+  pending_appointments: number;
+  confirmed_appointments: number;
+  total_revenue: number;
+}
+
 export interface DoctorCreatePayload {
   email: string;
   password: string;
@@ -66,6 +90,12 @@ export interface ScheduleCreatePayload {
   day_of_week: number;
   start_time: string;
   end_time: string;
+}
+
+export interface ScheduleUpdatePayload {
+  day_of_week?: number;
+  start_time?: string;
+  end_time?: string;
 }
 
 export interface Schedule extends ScheduleCreatePayload {

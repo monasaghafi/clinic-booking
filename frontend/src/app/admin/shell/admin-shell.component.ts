@@ -8,8 +8,10 @@ import { RailNavComponent, RailNavItem } from '../../shared/rail-nav/rail-nav.co
 import { TopbarComponent } from '../../shared/topbar/topbar.component';
 
 const CRUMB_BY_SEGMENT: Record<string, string> = {
+  dashboard: 'داشبورد',
   specialties: 'تخصص‌ها',
   doctors: 'پزشکان',
+  appointments: 'همه‌ی نوبت‌ها',
   profile: 'پروفایل ادمین',
   notifications: 'اعلان‌ها'
 };
@@ -26,8 +28,10 @@ export class AdminShellComponent {
   private readonly router = inject(Router);
 
   readonly navItems: RailNavItem[] = [
+    { label: 'داشبورد', icon: 'chart', route: ['/admin', 'dashboard'] },
     { label: 'تخصص‌ها', icon: 'records', route: ['/admin', 'specialties'] },
     { label: 'پزشکان', icon: 'doctors', route: ['/admin', 'doctors'] },
+    { label: 'نوبت‌ها', icon: 'appointments', route: ['/admin', 'appointments'] },
     { label: 'پروفایل', icon: 'profile', route: ['/admin', 'profile'] }
   ];
 
@@ -48,7 +52,7 @@ export class AdminShellComponent {
   }
 
   private crumbForUrl(url: string): string {
-    const segment = url.split('?')[0].split('/')[2] ?? 'specialties';
+    const segment = url.split('?')[0].split('/')[2] ?? 'dashboard';
     return CRUMB_BY_SEGMENT[segment] ?? 'پنل ادمین';
   }
 }

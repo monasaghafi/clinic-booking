@@ -1,6 +1,8 @@
-from typing import List
+from datetime import date
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -28,6 +30,46 @@ def create_specialty(payload: schemas.SpecialtyCreate, db: Session = Depends(get
 @router.get("/specialties", response_model=List[schemas.SpecialtyOut])
 def list_specialties(db: Session = Depends(get_db)):
     return db.query(models.Specialty).all()
+
+
+@router.patch("/specialties/{specialty_id}", response_model=schemas.SpecialtyOut)
+def update_specialty(
+    specialty_id: int, payload: schemas.SpecialtyUpdate, db: Session = Depends(get_db)
+):
+    specialty = db.query(models.Specialty).filter(models.Specialty.id == specialty_id).first()
+    if not specialty:
+        raise HTTPException(status_code=404, detail="Specialty not found")
+
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(specialty, field, value)
+
+    db.commit()
+    db.refresh(specialty)
+    return specialty
+
+
+@router.delete("/specialties/{specialty_id}", status_code=204)
+def delete_specialty(specialty_id: int, db: Session = Depends(get_db)):
+    specialty = db.query(models.Specialty).filter(models.Specialty.id == specialty_id).first()
+    if not specialty:
+        raise HTTPException(status_code=404, detail="Specialty not found")
+
+    in_use = db.query(models.Doctor).filter(models.Doctor.specialty_id == specialty_id).first()
+    if in_use:
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot delete a specialty that still has doctors assigned to it",
+        )
+
+    db.delete(specialty)
+    db.commit()
+
+
+@router.get("/doctors", response_model=List[schemas.DoctorOut])
+def list_doctors_admin(db: Session = Depends(get_db)):
+    # Unlike the public GET /doctors (which hides deactivated doctors from
+    # patients), admin needs to see everyone to be able to reactivate them.
+    return db.query(models.Doctor).all()
 
 
 @router.post("/doctors", response_model=schemas.DoctorOut)
@@ -65,6 +107,38 @@ def create_doctor(payload: schemas.DoctorCreate, db: Session = Depends(get_db)):
     return doctor
 
 
+@router.patch("/doctors/{doctor_id}", response_model=schemas.DoctorOut)
+def update_doctor_admin(
+    doctor_id: int, payload: schemas.DoctorAdminUpdate, db: Session = Depends(get_db)
+):
+    doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
+    if not doctor:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+
+    data = payload.model_dump(exclude_unset=True)
+    is_active = data.pop("is_active", None)
+
+    if "specialty_id" in data:
+        specialty = (
+            db.query(models.Specialty).filter(models.Specialty.id == data["specialty_id"]).first()
+        )
+        if not specialty:
+            raise HTTPException(status_code=404, detail="Specialty not found")
+
+    for field, value in data.items():
+        setattr(doctor, field, value)
+
+    # Deactivating stands in for "delete" here — appointments, medical
+    # records, and payments all reference this doctor by id, so removing
+    # the row would break that history. Login itself also checks is_active.
+    if is_active is not None:
+        doctor.user.is_active = is_active
+
+    db.commit()
+    db.refresh(doctor)
+    return doctor
+
+
 @router.post("/doctors/{doctor_id}/schedules", response_model=schemas.ScheduleOut)
 def add_schedule(
     doctor_id: int, payload: schemas.ScheduleCreate, db: Session = Depends(get_db)
@@ -83,3 +157,110 @@ def add_schedule(
     db.commit()
     db.refresh(schedule)
     return schedule
+
+
+@router.get("/doctors/{doctor_id}/schedules", response_model=List[schemas.ScheduleOut])
+def list_schedules(doctor_id: int, db: Session = Depends(get_db)):
+    doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
+    if not doctor:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+
+    return (
+        db.query(models.DoctorSchedule)
+        .filter(models.DoctorSchedule.doctor_id == doctor_id)
+        .order_by(models.DoctorSchedule.day_of_week)
+        .all()
+    )
+
+
+@router.patch("/doctors/{doctor_id}/schedules/{schedule_id}", response_model=schemas.ScheduleOut)
+def update_schedule(
+    doctor_id: int,
+    schedule_id: int,
+    payload: schemas.ScheduleUpdate,
+    db: Session = Depends(get_db),
+):
+    schedule = (
+        db.query(models.DoctorSchedule)
+        .filter(
+            models.DoctorSchedule.id == schedule_id,
+            models.DoctorSchedule.doctor_id == doctor_id,
+        )
+        .first()
+    )
+    if not schedule:
+        raise HTTPException(status_code=404, detail="Schedule not found")
+
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(schedule, field, value)
+
+    db.commit()
+    db.refresh(schedule)
+    return schedule
+
+
+@router.delete("/doctors/{doctor_id}/schedules/{schedule_id}", status_code=204)
+def delete_schedule(doctor_id: int, schedule_id: int, db: Session = Depends(get_db)):
+    schedule = (
+        db.query(models.DoctorSchedule)
+        .filter(
+            models.DoctorSchedule.id == schedule_id,
+            models.DoctorSchedule.doctor_id == doctor_id,
+        )
+        .first()
+    )
+    if not schedule:
+        raise HTTPException(status_code=404, detail="Schedule not found")
+
+    db.delete(schedule)
+    db.commit()
+
+
+@router.get("/appointments", response_model=List[schemas.AppointmentOut])
+def list_all_appointments(
+    status: Optional[models.AppointmentStatus] = Query(None),
+    db: Session = Depends(get_db),
+):
+    query = db.query(models.Appointment)
+    if status:
+        query = query.filter(models.Appointment.status == status)
+    return query.order_by(models.Appointment.scheduled_at.desc()).all()
+
+
+@router.get("/stats", response_model=schemas.AdminStats)
+def get_stats(db: Session = Depends(get_db)):
+    total_patients = (
+        db.query(models.User).filter(models.User.role == models.UserRole.patient).count()
+    )
+    total_doctors = db.query(models.Doctor).count()
+    total_specialties = db.query(models.Specialty).count()
+    appointments_today = (
+        db.query(models.Appointment)
+        .filter(func.date(models.Appointment.scheduled_at) == date.today())
+        .count()
+    )
+    pending_appointments = (
+        db.query(models.Appointment)
+        .filter(models.Appointment.status == models.AppointmentStatus.pending)
+        .count()
+    )
+    confirmed_appointments = (
+        db.query(models.Appointment)
+        .filter(models.Appointment.status == models.AppointmentStatus.confirmed)
+        .count()
+    )
+    total_revenue = (
+        db.query(func.coalesce(func.sum(models.Payment.amount), 0))
+        .filter(models.Payment.status == models.PaymentStatus.paid)
+        .scalar()
+    )
+
+    return schemas.AdminStats(
+        total_patients=total_patients,
+        total_doctors=total_doctors,
+        total_specialties=total_specialties,
+        appointments_today=appointments_today,
+        pending_appointments=pending_appointments,
+        confirmed_appointments=confirmed_appointments,
+        total_revenue=total_revenue,
+    )

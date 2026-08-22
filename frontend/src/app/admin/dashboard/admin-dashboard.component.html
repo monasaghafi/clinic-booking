@@ -1,0 +1,28 @@
+<div class="topline">
+  <span class="eyebrow">مدیریت کلینیک</span>
+  <h2>داشبورد</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else {
+  <div class="stat-grid">
+    @for (card of cards(); track card.label) {
+      <div class="stat-card card">
+        <div class="stat-value text-mono">{{ card.value | number }}</div>
+        <div class="stat-label">{{ card.label }}</div>
+      </div>
+    }
+  </div>
+
+  <div class="revenue-card card">
+    <div class="revenue-label">درآمد کل (پرداخت‌های موفق)</div>
+    <div class="revenue-value text-mono">{{ stats()!.total_revenue | number }} تومان</div>
+  </div>
+
+  <div class="quick-links">
+    <a routerLink="/admin/appointments" class="btn-ghost">مشاهده همه‌ی نوبت‌ها</a>
+    <a routerLink="/admin/doctors" class="btn-ghost">مدیریت پزشکان</a>
+    <a routerLink="/admin/specialties" class="btn-ghost">مدیریت تخصص‌ها</a>
+  </div>
+}

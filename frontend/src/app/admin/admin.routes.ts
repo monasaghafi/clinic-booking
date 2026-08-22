@@ -1,0 +1,21 @@
+import { Routes } from '@angular/router';
+
+export const adminRoutes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./shell/admin-shell.component').then((m) => m.AdminShellComponent),
+    children: [
+      { path: '', redirectTo: 'specialties', pathMatch: 'full' },
+      {
+        path: 'specialties',
+        loadComponent: () =>
+          import('./specialties/admin-specialties.component').then((m) => m.AdminSpecialtiesComponent)
+      },
+      {
+        path: 'doctors',
+        loadComponent: () =>
+          import('./doctors/admin-doctors.component').then((m) => m.AdminDoctorsComponent)
+      }
+    ]
+  }
+];

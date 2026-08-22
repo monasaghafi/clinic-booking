@@ -1,0 +1,125 @@
+<div class="topline">
+  <h2>پزشکان</h2>
+</div>
+
+<div class="admin-grid">
+  <div class="card form-card">
+    <h3>ساخت حساب پزشک جدید</h3>
+
+    <div class="form-row">
+      <div class="field">
+        <label>نام کامل</label>
+        <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+      </div>
+      <div class="field">
+        <label>تلفن</label>
+        <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>ایمیل</label>
+        <input type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" [ngModel]="password()" (ngModelChange)="password.set($event)" />
+      </div>
+    </div>
+
+    <div class="field single">
+      <label>تخصص</label>
+      <select [ngModel]="specialtyId()" (ngModelChange)="specialtyId.set($event)">
+        @for (specialty of specialties(); track specialty.id) {
+          <option [ngValue]="specialty.id">{{ specialty.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field single">
+      <label>بیوگرافی</label>
+      <textarea rows="2" [ngModel]="bio()" (ngModelChange)="bio.set($event)"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>مدت ویزیت (دقیقه)</label>
+        <input
+          type="number"
+          class="text-mono"
+          [ngModel]="visitDurationMinutes()"
+          (ngModelChange)="visitDurationMinutes.set($event)"
+        />
+      </div>
+      <div class="field">
+        <label>هزینه ویزیت (تومان)</label>
+        <input
+          type="number"
+          class="text-mono"
+          [ngModel]="visitPrice()"
+          (ngModelChange)="visitPrice.set($event)"
+        />
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" [disabled]="saving()" (click)="createDoctor()">
+      {{ saving() ? 'در حال ساخت...' : 'ساخت حساب پزشک' }}
+    </button>
+  </div>
+
+  <div class="card list-card">
+    <h3>پزشکان ثبت‌شده</h3>
+
+    @if (loading()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else if (doctors().length === 0) {
+      <p class="text-muted">هنوز پزشکی ثبت نشده.</p>
+    } @else {
+      <ul>
+        @for (doctor of doctors(); track doctor.id) {
+          <li>
+            <div class="doctor-row">
+              <div>
+                <span class="doctor-name">{{ doctor.user.full_name }}</span>
+                <span class="doctor-specialty">{{ doctor.specialty.name }}</span>
+              </div>
+              <button type="button" class="btn-ghost" (click)="toggleScheduleForm(doctor.id)">
+                {{ scheduleDoctorId() === doctor.id ? 'بستن' : 'افزودن برنامه کاری' }}
+              </button>
+            </div>
+
+            @if (scheduleDoctorId() === doctor.id) {
+              <div class="schedule-form">
+                <div class="field">
+                  <label>روز هفته</label>
+                  <select [ngModel]="scheduleDay()" (ngModelChange)="scheduleDay.set($event)">
+                    @for (day of dayIndexes; track day) {
+                      <option [ngValue]="day">{{ dayLabels[day] }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ساعت شروع</label>
+                  <input type="time" [ngModel]="scheduleStart()" (ngModelChange)="scheduleStart.set($event)" />
+                </div>
+                <div class="field">
+                  <label>ساعت پایان</label>
+                  <input type="time" [ngModel]="scheduleEnd()" (ngModelChange)="scheduleEnd.set($event)" />
+                </div>
+                <button
+                  type="button"
+                  class="btn-primary"
+                  [disabled]="savingSchedule()"
+                  (click)="addSchedule(doctor.id)"
+                >
+                  {{ savingSchedule() ? 'در حال ثبت...' : 'ثبت برنامه' }}
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

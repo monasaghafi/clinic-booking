@@ -1,0 +1,140 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.admin-grid {
+  display: flex;
+  gap: $space-6;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.card {
+  @include card;
+}
+
+.form-card {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include mobile {
+    flex: 1 1 auto;
+  }
+}
+
+.list-card {
+  flex: 1;
+  min-width: 280px;
+}
+
+h3 {
+  font-size: $fs-lg;
+  font-weight: 600;
+  margin-bottom: $space-2;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  input,
+  select,
+  textarea {
+    @include form-input;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+  padding: 12px $space-6;
+  align-self: flex-start;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-top: $space-3;
+}
+
+li {
+  padding: $space-3 0;
+  border-bottom: 1px solid $color-line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.doctor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.doctor-name {
+  font-weight: 600;
+}
+
+.doctor-specialty {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.schedule-form {
+  margin-top: $space-3;
+  padding-top: $space-3;
+  border-top: 1px dashed $color-line;
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+  align-items: flex-end;
+
+  .field {
+    flex: 1 1 140px;
+  }
+}

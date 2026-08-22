@@ -1,0 +1,10 @@
+<div class="app-shell">
+  <app-rail-nav [items]="navItems" (logout)="onLogout()" />
+
+  <div class="main">
+    <app-topbar [crumb]="crumb()" [profileRoute]="['/admin', 'specialties']" />
+    <div class="content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

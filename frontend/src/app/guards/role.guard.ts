@@ -7,7 +7,7 @@ import { UserRole } from '../models/models';
 const HOME_BY_ROLE: Record<UserRole, string> = {
   patient: '/patient/doctors',
   doctor: '/doctor/today',
-  admin: '/login'
+  admin: '/admin/specialties'
 };
 
 export function roleGuard(...roles: UserRole[]): CanActivateFn {

@@ -20,6 +20,11 @@ export const routes: Routes = [
     loadChildren: () => import('./doctor/doctor.routes').then((m) => m.doctorRoutes)
   },
   {
+    path: 'admin',
+    canActivate: [authGuard, roleGuard('admin')],
+    loadChildren: () => import('./admin/admin.routes').then((m) => m.adminRoutes)
+  },
+  {
     path: 'call/:appointmentId',
     canActivate: [authGuard],
     loadComponent: () => import('./shared/video-call/video-call.component').then((m) => m.VideoCallComponent)

@@ -7,7 +7,8 @@ import { AuthService } from '../../services/auth.service';
 
 const HOME_BY_ROLE: Record<string, string[]> = {
   patient: ['/patient', 'doctors'],
-  doctor: ['/doctor', 'today']
+  doctor: ['/doctor', 'today'],
+  admin: ['/admin', 'specialties']
 };
 
 @Component({
@@ -50,6 +51,7 @@ export class LoginComponent {
       .pipe(switchMap(() => this.authService.fetchCurrentUser()))
       .subscribe({
         next: (user) => {
+          this.submitting.set(false);
           const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
           this.router.navigate(returnUrl ? [returnUrl] : HOME_BY_ROLE[user.role] ?? ['/login']);
         },

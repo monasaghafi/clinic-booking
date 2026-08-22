@@ -44,6 +44,34 @@ export interface Doctor {
   specialty: Specialty;
 }
 
+export interface SpecialtyCreatePayload {
+  name: string;
+  description?: string;
+}
+
+export interface DoctorCreatePayload {
+  email: string;
+  password: string;
+  full_name: string;
+  phone?: string;
+  specialty_id: number;
+  bio?: string;
+  visit_duration_minutes?: number;
+  visit_price?: number;
+}
+
+// day_of_week: 0=Monday .. 6=Sunday (matches the backend's Python weekday() convention).
+// start_time/end_time are 'HH:MM' or 'HH:MM:SS' strings.
+export interface ScheduleCreatePayload {
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+}
+
+export interface Schedule extends ScheduleCreatePayload {
+  id: number;
+}
+
 export interface AvailableSlot {
   start: string; // ISO datetime string
   end: string;

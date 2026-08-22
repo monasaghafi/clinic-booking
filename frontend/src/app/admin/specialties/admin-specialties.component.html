@@ -1,0 +1,49 @@
+<div class="topline">
+  <h2>تخصص‌ها</h2>
+</div>
+
+<div class="admin-grid">
+  <div class="card form-card">
+    <h3>افزودن تخصص جدید</h3>
+
+    <div class="field">
+      <label>نام تخصص</label>
+      <input
+        type="text"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        placeholder="مثلاً قلب و عروق"
+      />
+    </div>
+
+    <div class="field">
+      <label>توضیحات</label>
+      <textarea rows="2" [ngModel]="description()" (ngModelChange)="description.set($event)"></textarea>
+    </div>
+
+    <button type="button" class="btn-primary" [disabled]="saving()" (click)="create()">
+      {{ saving() ? 'در حال ثبت...' : 'ثبت تخصص' }}
+    </button>
+  </div>
+
+  <div class="card list-card">
+    <h3>تخصص‌های موجود</h3>
+
+    @if (loading()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else if (specialties().length === 0) {
+      <p class="text-muted">هنوز تخصصی ثبت نشده.</p>
+    } @else {
+      <ul>
+        @for (specialty of specialties(); track specialty.id) {
+          <li>
+            <span class="specialty-name">{{ specialty.name }}</span>
+            @if (specialty.description) {
+              <span class="specialty-desc">{{ specialty.description }}</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

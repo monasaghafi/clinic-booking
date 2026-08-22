@@ -9,7 +9,8 @@ import { TopbarComponent } from '../../shared/topbar/topbar.component';
 
 const CRUMB_BY_SEGMENT: Record<string, string> = {
   specialties: 'تخصص‌ها',
-  doctors: 'پزشکان'
+  doctors: 'پزشکان',
+  profile: 'پروفایل ادمین'
 };
 
 @Component({
@@ -25,7 +26,8 @@ export class AdminShellComponent {
 
   readonly navItems: RailNavItem[] = [
     { label: 'تخصص‌ها', icon: 'records', route: ['/admin', 'specialties'] },
-    { label: 'پزشکان', icon: 'doctors', route: ['/admin', 'doctors'] }
+    { label: 'پزشکان', icon: 'doctors', route: ['/admin', 'doctors'] },
+    { label: 'پروفایل', icon: 'profile', route: ['/admin', 'profile'] }
   ];
 
   readonly crumb = signal(this.crumbForUrl(this.router.url));

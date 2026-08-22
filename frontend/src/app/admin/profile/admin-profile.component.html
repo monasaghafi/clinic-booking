@@ -1,0 +1,37 @@
+<div class="topline">
+  <span class="eyebrow">مدیریت کلینیک</span>
+  <h2>پروفایل ادمین</h2>
+</div>
+
+<div class="profile-grid">
+  <div class="profile-avatar-col">
+    <app-avatar-circle [name]="fullName()" [size]="96" />
+  </div>
+
+  <div class="profile-form card">
+    <div class="form-row">
+      <div class="field">
+        <label>نام کامل</label>
+        <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+      </div>
+      <div class="field">
+        <label>تلفن</label>
+        <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+      </div>
+    </div>
+
+    <div class="field single">
+      <label>ایمیل</label>
+      <input type="email" [value]="email" disabled />
+    </div>
+
+    <div class="field single">
+      <label>نقش</label>
+      <input type="text" value="ادمین" disabled />
+    </div>
+
+    <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
+      {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+    </button>
+  </div>
+</div>

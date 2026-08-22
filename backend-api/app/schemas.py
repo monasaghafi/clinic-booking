@@ -102,6 +102,16 @@ class DoctorOut(BaseModel):
         from_attributes = True
 
 
+class DoctorProfileUpdate(BaseModel):
+    """Lets a doctor edit their own clinical profile. All fields optional,
+    so the client only sends what changed. Specialty reassignment is
+    intentionally not exposed here — that stays an admin-only action."""
+
+    bio: Optional[str] = None
+    visit_duration_minutes: Optional[int] = None
+    visit_price: Optional[int] = None
+
+
 class ScheduleCreate(BaseModel):
     day_of_week: int  # 0=Monday .. 6=Sunday
     start_time: time

@@ -20,24 +20,30 @@
   border-radius: $radius-sm;
   font-size: $fs-base;
   font-weight: 600;
+  letter-spacing: 0.01em;
   font-family: $font-body;
-  transition: transform 0.15s ease;
+  box-shadow: 0 1px 2px rgba(23, 51, 46, 0.08);
+  transition: transform 0.18s $ease-standard, box-shadow 0.18s $ease-standard,
+    background 0.18s $ease-standard;
   cursor: pointer;
 
   &:hover {
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
+    background: $color-pine-soft;
+    box-shadow: 0 8px 20px -8px rgba(23, 51, 46, 0.45);
   }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
   }
 }
 
 @mixin btn-ghost {
   background: transparent;
-  border: 1px solid $color-pine;
+  border: 1px solid $color-line-strong;
   color: $color-pine;
   padding: 7px 16px;
   border-radius: $radius-sm;
@@ -45,10 +51,12 @@
   font-weight: 600;
   font-family: $font-body;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.18s $ease-standard, border-color 0.18s $ease-standard,
+    color 0.18s $ease-standard;
 
   &:hover {
     background: $color-pine;
+    border-color: $color-pine;
     color: $color-bone;
   }
 }
@@ -70,7 +78,7 @@
   border: 1px solid $color-line;
   border-radius: $radius-md;
   box-shadow: $shadow-card;
-  padding: $space-5;
+  padding: $space-6;
 }
 
 @mixin pill {
@@ -82,6 +90,8 @@
   font-family: $font-body;
   color: $color-ink;
   cursor: pointer;
+  transition: background 0.15s $ease-standard, color 0.15s $ease-standard,
+    border-color 0.15s $ease-standard;
 
   &.active {
     background: $color-pine;
@@ -110,10 +120,16 @@
   background: $color-white;
   font-family: $font-body;
   color: $color-ink;
+  transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
+
+  &::placeholder {
+    color: rgba($color-sage, 0.7);
+  }
 
   &:focus {
     outline: none;
     border-color: $color-pine;
+    box-shadow: 0 0 0 3px $color-bronze-soft;
   }
 }
 

@@ -5,11 +5,18 @@
   align-items: center;
   justify-content: space-between;
   padding: $space-4 $space-6;
+  background: $color-white;
   border-bottom: 1px solid $color-line;
+  box-shadow: 0 1px 0 rgba(23, 51, 46, 0.02), 0 6px 16px -12px rgba(23, 51, 46, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .crumb {
   font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: $fs-lg;
   color: $color-ink;
 }

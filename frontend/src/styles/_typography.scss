@@ -6,7 +6,17 @@
 @mixin display-font {
   font-family: $font-display;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+@mixin eyebrow {
+  font-family: $font-body;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-bronze;
 }
 
 @mixin body-font {
@@ -23,6 +33,9 @@
 // that isn't a one-off text treatment.
 .text-display {
   @include display-font;
+}
+.eyebrow {
+  @include eyebrow;
 }
 .text-mono {
   @include mono-font;

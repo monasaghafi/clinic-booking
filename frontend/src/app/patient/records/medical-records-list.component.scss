@@ -1,0 +1,60 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-item {
+  display: flex;
+  gap: $space-3;
+  padding: $space-4 0;
+  border-bottom: 1px solid $color-line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.record-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-pine;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.record-body {
+  flex: 1;
+
+  h4 {
+    @include display-font;
+    font-size: $fs-md;
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin-top: $space-2;
+  }
+}
+
+.meta {
+  color: $color-sage;
+  font-size: $fs-xs;
+}
+
+.rx {
+  color: $color-bronze;
+}

@@ -51,7 +51,15 @@ clinic-booking/
 │           ├── notifications_router.py    ← notification history (Phase 3)
 │           ├── payments_router.py         ← payment initiate/confirm (Phase 4)
 │           └── video_router.py            ← video sessions + WebRTC signaling (Phase 5)
-└── frontend-integration/          ← Angular files to copy into your `ng new` project
+├── frontend/                       ← the real Angular 18 app (standalone components, lazy routes)
+│   └── src/app/
+│       ├── auth/login/                     ← login screen
+│       ├── guards/                         ← authGuard, roleGuard
+│       ├── core/session-restore.ts         ← APP_INITIALIZER that restores the session on refresh
+│       ├── patient/                        ← doctors list, booking → payment → ticket, appointments, records, profile
+│       ├── doctor/                         ← today's schedule, patient record modal, profile
+│       └── shared/                         ← rail-nav, topbar, notification bell, toast, modal, video-call, icon, etc.
+└── frontend-integration/          ← original reference copy of services/models/styles (source of truth for frontend/)
     └── src/
         ├── styles.scss                     ← global stylesheet entry point
         ├── styles/
@@ -144,36 +152,22 @@ uvicorn app.main:app --reload
 ```
 API docs available at `http://localhost:8000/docs`.
 
-### 3. Set up the frontend
-```bash
-cd ..
-ng new frontend --routing --style=scss --ssr=false
-```
-Then copy the files from `frontend-integration/src/` into the matching paths inside `frontend/src/` (see the file-by-file mapping table below), and merge the `provideHttpClient` line from `app.config.example.ts` into your real `app.config.ts`.
-
+### 3. Start the frontend
+The real Angular app lives in `frontend/` (already scaffolded from `frontend-integration/`,
+which remains as the original reference copy of the services/models/styles). CORS on the
+backend allows `http://localhost:4200` and `http://localhost:4300`.
 ```bash
 cd frontend
+npm install
 ng serve
 ```
+Open `http://localhost:4200` (or whichever port `ng serve` picks).
 
-### File mapping (frontend-integration → your Angular project)
-
-| Source | Destination |
-|---|---|
-| `environments/environment.ts` | `src/environments/environment.ts` (replace) |
-| `app/models/models.ts` | `src/app/models/models.ts` (new folder) |
-| `app/services/auth.service.ts` | `src/app/services/auth.service.ts` |
-| `app/services/doctors.service.ts` | `src/app/services/doctors.service.ts` |
-| `app/services/appointments.service.ts` | `src/app/services/appointments.service.ts` |
-| `app/services/medical-records.service.ts` | `src/app/services/medical-records.service.ts` |
-| `app/services/notifications.service.ts` | `src/app/services/notifications.service.ts` |
-| `app/services/payments.service.ts` | `src/app/services/payments.service.ts` |
-| `app/services/video.service.ts` | `src/app/services/video.service.ts` |
-| `app/interceptors/auth.interceptor.ts` | `src/app/interceptors/auth.interceptor.ts` |
-| `styles.scss` | `src/styles.scss` (replace) |
-| `styles/_variables.scss` | `src/styles/_variables.scss` (new folder) |
-| `styles/_mixins.scss` | `src/styles/_mixins.scss` |
-| `styles/_typography.scss` | `src/styles/_typography.scss` |
+### Seeding data for local development
+The public `/auth/register` endpoint only creates patients. To get a doctor/admin/specialty set
+up for testing, create an admin user directly in the database, log in as them, then use
+`POST /admin/specialties`, `POST /admin/doctors`, and `POST /admin/doctors/{id}/schedules`
+(see the Manual Testing Walkthrough below).
 
 ## API Overview
 
@@ -184,6 +178,7 @@ ng serve
 | GET | `/auth/me` | Authenticated | Current user info |
 | GET | `/doctors` | Public | List doctors (optional `specialty_id` filter) |
 | GET | `/doctors/{id}/availability` | Public | Free slots for a doctor on a given date |
+| PATCH | `/doctors/me` | Doctor | Edit own clinical profile (bio, visit duration/price) |
 | POST | `/appointments` | Patient | Book an appointment |
 | GET | `/appointments/me` | Patient | My appointments |
 | GET | `/appointments/doctor-view` | Doctor | Appointments for the logged-in doctor |

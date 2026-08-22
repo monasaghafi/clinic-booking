@@ -1,0 +1,14 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.pills {
+  display: flex;
+  gap: $space-2;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pill {
+  @include pill;
+  white-space: nowrap;
+}

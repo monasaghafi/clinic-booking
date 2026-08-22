@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-4 $space-6;
+  border-bottom: 1px solid $color-line;
+}
+
+.crumb {
+  font-family: $font-display;
+  font-size: $fs-lg;
+  color: $color-ink;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.topbar-avatar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+}

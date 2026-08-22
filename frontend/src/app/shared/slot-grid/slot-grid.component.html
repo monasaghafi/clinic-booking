@@ -1,0 +1,16 @@
+@if (slots().length === 0) {
+  <p class="text-muted">در این تاریخ نوبت خالی وجود ندارد.</p>
+} @else {
+  <div class="slots">
+    @for (slot of slots(); track slot.start) {
+      <button
+        type="button"
+        class="slot text-mono"
+        [class.selected]="slot.start === selected()?.start"
+        (click)="selectedChange.emit(slot)"
+      >
+        {{ timeLabel(slot.start) }}
+      </button>
+    }
+  </div>
+}

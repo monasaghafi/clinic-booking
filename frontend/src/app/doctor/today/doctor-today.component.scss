@@ -1,0 +1,16 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.timeline {
+  @include card;
+}

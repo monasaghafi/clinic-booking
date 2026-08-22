@@ -1,0 +1,10 @@
+<div class="topbar">
+  <span class="crumb">{{ crumb() }}</span>
+
+  <div class="topbar-actions">
+    <app-notification-bell />
+    <button type="button" class="topbar-avatar" (click)="goToProfile()">
+      <app-avatar-circle [name]="authService.currentUser()?.full_name ?? ''" [size]="38" />
+    </button>
+  </div>
+</div>

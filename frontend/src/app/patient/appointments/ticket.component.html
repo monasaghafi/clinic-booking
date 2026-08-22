@@ -1,0 +1,25 @@
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (!appointment() || !doctor()) {
+  <p class="text-muted">این نوبت پیدا نشد.</p>
+} @else {
+  <div class="ticket-wrap">
+    <p class="eyebrow">
+      {{ payment()?.status === 'paid' ? 'پرداخت با موفقیت انجام شد!' : 'نوبت شما با موفقیت ثبت شد!' }}
+    </p>
+
+    <app-ticket-card
+      [doctorName]="doctor()!.user.full_name"
+      [specialtyName]="doctor()!.specialty.name"
+      [scheduledAt]="appointment()!.scheduled_at"
+      [price]="doctor()!.visit_price"
+      [paid]="payment()?.status === 'paid'"
+      [code]="'APT-' + appointment()!.id"
+    />
+
+    <div class="ticket-actions">
+      <button type="button" class="btn-ghost" (click)="bookAnother()">رزرو نوبت دیگر</button>
+      <button type="button" class="btn-primary" (click)="viewAppointments()">مشاهده نوبت‌های من</button>
+    </div>
+  </div>
+}

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app import models, schemas
+from app import auth, models, schemas
 
 router = APIRouter(prefix="/doctors", tags=["Doctors"])
 
@@ -18,6 +18,31 @@ def list_doctors(
     if specialty_id:
         query = query.filter(models.Doctor.specialty_id == specialty_id)
     return query.all()
+
+
+@router.patch("/me", response_model=schemas.DoctorOut)
+def update_my_doctor_profile(
+    payload: schemas.DoctorProfileUpdate,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    """A doctor editing their own clinical profile (bio, visit duration/price).
+    Specialty is not editable here — that stays an admin-only action."""
+
+    doctor = (
+        db.query(models.Doctor)
+        .filter(models.Doctor.user_id == current_user.id)
+        .first()
+    )
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(doctor, field, value)
+
+    db.commit()
+    db.refresh(doctor)
+    return doctor
 
 
 @router.get("/{doctor_id}", response_model=schemas.DoctorOut)

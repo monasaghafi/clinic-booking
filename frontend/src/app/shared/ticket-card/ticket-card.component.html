@@ -1,0 +1,28 @@
+<div class="ticket">
+  <div class="ticket-main">
+    <div class="t-label">نوبت ویزیت</div>
+    <h3>{{ doctorName() }}</h3>
+
+    <div class="ticket-row">
+      <span>تخصص</span>
+      <span>{{ specialtyName() }}</span>
+    </div>
+    <div class="ticket-row">
+      <span>تاریخ</span>
+      <span class="text-mono">{{ scheduledAt() | date: 'yyyy/MM/dd' }}</span>
+    </div>
+    <div class="ticket-row">
+      <span>ساعت</span>
+      <span class="text-mono">{{ scheduledAt() | date: 'HH:mm' }}</span>
+    </div>
+    <div class="ticket-row">
+      <span>هزینه</span>
+      <span class="text-mono">{{ price() | number }} تومان</span>
+    </div>
+  </div>
+
+  <div class="ticket-stub">
+    <span class="ticket-status" [class.paid]="paid()">{{ paid() ? 'تایید شده' : 'در انتظار پرداخت در محل' }}</span>
+    <span class="ticket-code text-mono">{{ code() }}</span>
+  </div>
+</div>

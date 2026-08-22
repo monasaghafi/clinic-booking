@@ -1,0 +1,36 @@
+<a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+
+<div class="booking-doc card">
+  <app-avatar-circle [name]="doctor().user.full_name" [size]="52" />
+  <div>
+    <div class="doc-name">{{ doctor().user.full_name }}</div>
+    <div class="doc-spec">{{ doctor().specialty.name }} · {{ doctor().visit_duration_minutes }} دقیقه</div>
+  </div>
+</div>
+
+<h3>تاریخ را انتخاب کنید</h3>
+<app-date-chip-strip [dates]="dates" [selected]="selectedDate()" (selectedChange)="pickDate($event)" />
+
+<h3>ساعت را انتخاب کنید</h3>
+@if (loadingSlots()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else {
+  <app-slot-grid [slots]="slots()" [selected]="selectedSlot()" (selectedChange)="pickSlot($event)" />
+}
+
+<div class="reason-box">
+  <label for="reason">علت مراجعه (اختیاری)</label>
+  <textarea
+    id="reason"
+    rows="3"
+    [value]="reason()"
+    (input)="onReasonInput($event)"
+  ></textarea>
+</div>
+
+<div class="confirm-bar">
+  <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
+  <button type="button" class="btn-primary" [disabled]="!selectedSlot()" (click)="goToPayment()">
+    ادامه و پرداخت
+  </button>
+</div>

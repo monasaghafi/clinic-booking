@@ -1,0 +1,52 @@
+<div class="topline">
+  <h2>پروفایل کاربری</h2>
+</div>
+
+<div class="profile-grid">
+  <div class="profile-avatar-col">
+    <app-avatar-circle [name]="fullName()" [size]="96" />
+  </div>
+
+  <div class="profile-form card">
+    <div class="form-row">
+      <div class="field">
+        <label>نام کامل</label>
+        <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+      </div>
+      <div class="field">
+        <label>تلفن</label>
+        <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>تاریخ تولد</label>
+        <input type="date" [ngModel]="dateOfBirth()" (ngModelChange)="dateOfBirth.set($event)" />
+      </div>
+      <div class="field">
+        <label>جنسیت</label>
+        <select [ngModel]="gender()" (ngModelChange)="gender.set($event)">
+          <option value="">انتخاب کنید</option>
+          <option value="female">زن</option>
+          <option value="male">مرد</option>
+          <option value="prefer_not_to_say">ترجیح می‌دهم نگویم</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field single">
+      <label>کد ملی</label>
+      <input type="text" [ngModel]="nationalId()" (ngModelChange)="nationalId.set($event)" />
+    </div>
+
+    <div class="field single">
+      <label>آدرس</label>
+      <textarea rows="3" [ngModel]="address()" (ngModelChange)="address.set($event)"></textarea>
+    </div>
+
+    <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
+      {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+    </button>
+  </div>
+</div>

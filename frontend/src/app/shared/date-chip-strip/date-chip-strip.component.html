@@ -1,0 +1,13 @@
+<div class="date-strip">
+  @for (date of dates(); track date.iso) {
+    <button
+      type="button"
+      class="date-chip"
+      [class.active]="date.iso === selected()"
+      (click)="selectedChange.emit(date.iso)"
+    >
+      <span class="dow">{{ date.dow }}</span>
+      <span class="num text-mono">{{ date.day }}</span>
+    </button>
+  }
+</div>

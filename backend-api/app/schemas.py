@@ -136,6 +136,7 @@ class AppointmentOut(BaseModel):
     id: int
     doctor_id: int
     patient_id: int
+    patient: UserOut
     scheduled_at: datetime
     duration_minutes: int
     status: AppointmentStatus

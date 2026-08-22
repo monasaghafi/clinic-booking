@@ -1,0 +1,9 @@
+<div class="modal-backdrop" (click)="closed.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ title() }}</h3>
+      <button type="button" class="close-modal" (click)="closed.emit()">بستن ✕</button>
+    </div>
+    <ng-content></ng-content>
+  </div>
+</div>

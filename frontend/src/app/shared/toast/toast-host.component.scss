@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+:host {
+  position: fixed;
+  bottom: $space-6;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  align-items: center;
+}
+
+.toast {
+  background: $color-pine;
+  color: $color-bone;
+  padding: $space-3 $space-5;
+  border-radius: $radius-md;
+  box-shadow: $shadow-modal;
+  font-size: $fs-sm;
+
+  &.error {
+    background: $color-danger;
+  }
+}

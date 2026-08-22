@@ -1,0 +1,22 @@
+<div class="rail">
+  <div class="brand-mark">C</div>
+
+  <nav class="rail-nav">
+    @for (item of items(); track item.label) {
+      <button
+        type="button"
+        class="rail-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        <app-icon [name]="item.icon" />
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+
+  <button type="button" class="rail-item logout" (click)="logout.emit()">
+    <app-icon name="logout" />
+    <span>خروج</span>
+  </button>
+</div>

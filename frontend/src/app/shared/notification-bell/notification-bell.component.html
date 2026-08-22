@@ -1,0 +1,25 @@
+<div class="bell-wrap">
+  <button type="button" class="icon-btn" (click)="toggle()">
+    <app-icon name="bell" [size]="18" />
+    @if (notifications().length > 0) {
+      <span class="dot"></span>
+    }
+  </button>
+
+  @if (open()) {
+    <div class="notif-panel">
+      @if (!loaded()) {
+        <div class="notif-item text-muted">در حال بارگذاری...</div>
+      } @else if (notifications().length === 0) {
+        <div class="notif-item text-muted">اعلانی وجود ندارد.</div>
+      } @else {
+        @for (n of notifications(); track n.id) {
+          <div class="notif-item">
+            <div>{{ n.message }}</div>
+            <div class="n-time text-mono">{{ n.created_at | date: 'short' }}</div>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

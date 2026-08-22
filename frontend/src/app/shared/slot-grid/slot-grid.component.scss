@@ -1,0 +1,22 @@
+@use 'variables' as *;
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: $space-2;
+}
+
+.slot {
+  padding: $space-3 0;
+  border: 1px solid $color-line-strong;
+  border-radius: $radius-sm;
+  background: $color-white;
+  font-size: $fs-base;
+  cursor: pointer;
+
+  &.selected {
+    background: $color-pine;
+    border-color: $color-pine;
+    color: $color-bone;
+  }
+}

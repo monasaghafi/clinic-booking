@@ -1,0 +1,20 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.status-tag {
+  &.success {
+    @include status-tag($color-success-bg, $color-success);
+  }
+
+  &.pending {
+    @include status-tag($color-pending-bg, $color-pending);
+  }
+
+  &.neutral {
+    @include status-tag($color-neutral-bg, $color-ink);
+  }
+
+  &.danger {
+    @include status-tag($color-danger-bg, $color-danger);
+  }
+}

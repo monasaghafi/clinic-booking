@@ -1,0 +1,12 @@
+<div class="pills">
+  @for (option of options(); track option.label) {
+    <button
+      type="button"
+      class="pill"
+      [class.active]="option.value === selected()"
+      (click)="selectedChange.emit(option.value)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>

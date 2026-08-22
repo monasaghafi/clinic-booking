@@ -1,0 +1,27 @@
+import { Component, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+
+import { NotificationsService } from '../../services/notifications.service';
+import { Notification } from '../../models/models';
+import { StatusTagComponent } from '../status-tag/status-tag.component';
+
+@Component({
+  selector: 'app-notifications-page',
+  standalone: true,
+  imports: [DatePipe, StatusTagComponent],
+  templateUrl: './notifications-page.component.html',
+  styleUrl: './notifications-page.component.scss'
+})
+export class NotificationsPageComponent {
+  private readonly notificationsService = inject(NotificationsService);
+
+  readonly loading = signal(true);
+  readonly notifications = signal<Notification[]>([]);
+
+  constructor() {
+    this.notificationsService.myNotifications().subscribe((notifications) => {
+      this.notifications.set(notifications);
+      this.loading.set(false);
+    });
+  }
+}

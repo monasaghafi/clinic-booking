@@ -7,6 +7,7 @@ import { AppointmentsService } from '../../services/appointments.service';
 import { DoctorsService } from '../../services/doctors.service';
 import { Appointment, Doctor } from '../../models/models';
 import { StatusTagComponent } from '../../shared/status-tag/status-tag.component';
+import { ToastService } from '../../shared/toast/toast.service';
 
 @Component({
   selector: 'app-appointments-list',
@@ -18,13 +19,19 @@ import { StatusTagComponent } from '../../shared/status-tag/status-tag.component
 export class AppointmentsListComponent {
   private readonly appointmentsService = inject(AppointmentsService);
   private readonly doctorsService = inject(DoctorsService);
+  private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
 
   readonly loading = signal(true);
+  readonly cancellingId = signal<number | null>(null);
   readonly appointments = signal<Appointment[]>([]);
   readonly doctorsById = signal<Map<number, Doctor>>(new Map());
 
   constructor() {
+    this.load();
+  }
+
+  private load(): void {
     forkJoin({
       appointments: this.appointmentsService.myAppointments(),
       doctors: this.doctorsService.listDoctors()
@@ -41,5 +48,20 @@ export class AppointmentsListComponent {
 
   startCall(appointment: Appointment): void {
     this.router.navigate(['/call', appointment.id], { state: { appointment } });
+  }
+
+  cancel(appointment: Appointment): void {
+    this.cancellingId.set(appointment.id);
+    this.appointmentsService.cancelAppointment(appointment.id).subscribe({
+      next: () => {
+        this.cancellingId.set(null);
+        this.toastService.show('نوبت لغو شد.');
+        this.load();
+      },
+      error: (err) => {
+        this.cancellingId.set(null);
+        this.toastService.show(err?.error?.detail ?? 'لغو نوبت با خطا مواجه شد.', 'error');
+      }
+    });
   }
 }

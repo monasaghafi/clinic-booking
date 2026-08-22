@@ -11,7 +11,8 @@ const CRUMB_BY_SEGMENT: Record<string, string> = {
   doctors: 'پزشکان کلینیک',
   appointments: 'نوبت‌های من',
   records: 'پرونده پزشکی',
-  profile: 'پروفایل کاربری'
+  profile: 'پروفایل کاربری',
+  notifications: 'اعلان‌ها'
 };
 
 @Component({

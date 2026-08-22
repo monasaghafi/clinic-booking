@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { NotificationsService } from '../../services/notifications.service';
 import { Notification } from '../../models/models';
@@ -15,6 +16,7 @@ import { IconComponent } from '../icon/icon.component';
 export class NotificationBellComponent {
   private readonly notificationsService = inject(NotificationsService);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly router = inject(Router);
 
   readonly open = signal(false);
   readonly notifications = signal<Notification[]>([]);
@@ -28,6 +30,14 @@ export class NotificationBellComponent {
         this.loaded.set(true);
       });
     }
+  }
+
+  viewAll(): void {
+    this.open.set(false);
+    // The first URL segment is the role (patient/doctor/admin) — each has
+    // its own 'notifications' route pointing at the same shared page.
+    const roleBase = this.router.url.split('/')[1];
+    this.router.navigate(['/', roleBase, 'notifications']);
   }
 
   @HostListener('document:click', ['$event'])

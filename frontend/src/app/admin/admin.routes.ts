@@ -20,6 +20,13 @@ export const adminRoutes: Routes = [
         path: 'profile',
         loadComponent: () =>
           import('./profile/admin-profile.component').then((m) => m.AdminProfileComponent)
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('../shared/notifications-page/notifications-page.component').then(
+            (m) => m.NotificationsPageComponent
+          )
       }
     ]
   }

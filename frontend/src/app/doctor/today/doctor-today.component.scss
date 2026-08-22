@@ -3,7 +3,10 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
 
   h2 {
     @include display-font;

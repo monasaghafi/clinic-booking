@@ -3,7 +3,10 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
 
   h2 {
     @include display-font;
@@ -55,4 +58,15 @@
 
 .btn-ghost {
   @include btn-ghost;
+}
+
+.btn-danger {
+  color: $color-danger;
+  border-color: $color-danger-bg;
+
+  &:hover:not(:disabled) {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: $color-white;
+  }
 }

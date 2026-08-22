@@ -70,6 +70,17 @@ export class DoctorTodayComponent {
     });
   }
 
+  cancel(appointment: Appointment): void {
+    this.appointmentsService.cancelAppointment(appointment.id).subscribe({
+      next: () => {
+        this.toastService.show('نوبت لغو شد.');
+        this.load();
+      },
+      error: (err) =>
+        this.toastService.show(err?.error?.detail ?? 'لغو نوبت با خطا مواجه شد.', 'error')
+    });
+  }
+
   startCall(appointment: Appointment): void {
     this.router.navigate(['/call', appointment.id], { state: { appointment } });
   }

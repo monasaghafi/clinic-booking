@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
-import { AppointmentStatus, PaymentStatus } from '../../models/models';
+import { AppointmentStatus, PaymentStatus, NotificationStatus } from '../../models/models';
 
-type AnyStatus = AppointmentStatus | PaymentStatus;
+type AnyStatus = AppointmentStatus | PaymentStatus | NotificationStatus;
 
 const LABELS: Record<AnyStatus, string> = {
   pending: 'در انتظار',
@@ -11,7 +11,8 @@ const LABELS: Record<AnyStatus, string> = {
   cancelled: 'لغو شده',
   paid: 'پرداخت شده',
   failed: 'ناموفق',
-  refunded: 'بازگشت وجه'
+  refunded: 'بازگشت وجه',
+  sent: 'ارسال شد'
 };
 
 const VARIANTS: Record<AnyStatus, 'success' | 'pending' | 'neutral' | 'danger'> = {
@@ -21,7 +22,8 @@ const VARIANTS: Record<AnyStatus, 'success' | 'pending' | 'neutral' | 'danger'> 
   cancelled: 'danger',
   paid: 'success',
   failed: 'danger',
-  refunded: 'neutral'
+  refunded: 'neutral',
+  sent: 'success'
 };
 
 @Component({

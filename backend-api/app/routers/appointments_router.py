@@ -86,6 +86,35 @@ def doctor_appointments(
     )
 
 
+@router.post("/{appointment_id}/cancel", response_model=schemas.AppointmentOut)
+def cancel_appointment(
+    appointment_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user),
+):
+    appointment = (
+        db.query(models.Appointment).filter(models.Appointment.id == appointment_id).first()
+    )
+    if not appointment:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+
+    if current_user.role == models.UserRole.patient:
+        if appointment.patient_id != current_user.id:
+            raise HTTPException(status_code=403, detail="Not your appointment")
+    elif current_user.role == models.UserRole.doctor:
+        if not current_user.doctor_profile or current_user.doctor_profile.id != appointment.doctor_id:
+            raise HTTPException(status_code=403, detail="Not your appointment")
+    # Admins can cancel any appointment — no ownership check needed.
+
+    if appointment.status in (models.AppointmentStatus.completed, models.AppointmentStatus.cancelled):
+        raise HTTPException(status_code=400, detail="This appointment can no longer be cancelled")
+
+    appointment.status = models.AppointmentStatus.cancelled
+    db.commit()
+    db.refresh(appointment)
+    return appointment
+
+
 @router.patch("/{appointment_id}/status", response_model=schemas.AppointmentOut)
 def update_status(
     appointment_id: int,

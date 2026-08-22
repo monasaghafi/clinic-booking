@@ -40,3 +40,14 @@
 .btn-ghost {
   @include btn-ghost;
 }
+
+.btn-danger {
+  color: $color-danger;
+  border-color: $color-danger-bg;
+
+  &:hover {
+    background: $color-danger;
+    border-color: $color-danger;
+    color: $color-white;
+  }
+}

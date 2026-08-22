@@ -10,7 +10,8 @@ import { TopbarComponent } from '../../shared/topbar/topbar.component';
 const CRUMB_BY_SEGMENT: Record<string, string> = {
   specialties: 'تخصص‌ها',
   doctors: 'پزشکان',
-  profile: 'پروفایل ادمین'
+  profile: 'پروفایل ادمین',
+  notifications: 'اعلان‌ها'
 };
 
 @Component({

@@ -1,0 +1,22 @@
+<div class="topline">
+  <span class="eyebrow">اعلان‌ها</span>
+  <h2>تاریخچه‌ی اعلان‌ها</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (notifications().length === 0) {
+  <p class="text-muted">هنوز اعلانی برای شما ثبت نشده است.</p>
+} @else {
+  <div class="list card">
+    @for (n of notifications(); track n.id) {
+      <div class="notif-row">
+        <div class="notif-message">{{ n.message }}</div>
+        <div class="notif-meta">
+          <span class="notif-time text-mono">{{ n.created_at | date: 'yyyy/MM/dd HH:mm' }}</span>
+          <app-status-tag [status]="n.status" />
+        </div>
+      </div>
+    }
+  </div>
+}

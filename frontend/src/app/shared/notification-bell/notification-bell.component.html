@@ -8,18 +8,21 @@
 
   @if (open()) {
     <div class="notif-panel">
-      @if (!loaded()) {
-        <div class="notif-item text-muted">در حال بارگذاری...</div>
-      } @else if (notifications().length === 0) {
-        <div class="notif-item text-muted">اعلانی وجود ندارد.</div>
-      } @else {
-        @for (n of notifications(); track n.id) {
-          <div class="notif-item">
-            <div>{{ n.message }}</div>
-            <div class="n-time text-mono">{{ n.created_at | date: 'short' }}</div>
-          </div>
+      <div class="notif-scroll">
+        @if (!loaded()) {
+          <div class="notif-item text-muted">در حال بارگذاری...</div>
+        } @else if (notifications().length === 0) {
+          <div class="notif-item text-muted">اعلانی وجود ندارد.</div>
+        } @else {
+          @for (n of notifications(); track n.id) {
+            <div class="notif-item">
+              <div>{{ n.message }}</div>
+              <div class="n-time text-mono">{{ n.created_at | date: 'short' }}</div>
+            </div>
+          }
         }
-      }
+      </div>
+      <button type="button" class="notif-view-all" (click)="viewAll()">مشاهده همه اعلان‌ها</button>
     </div>
   }
 </div>

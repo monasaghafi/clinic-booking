@@ -1,4 +1,5 @@
 <div class="topline">
+  <span class="eyebrow">پنل پزشک</span>
   <h2>برنامه امروز شما</h2>
 </div>
 
@@ -13,6 +14,7 @@
         [appointment]="appointment"
         (confirm)="confirm(appointment)"
         (complete)="complete(appointment)"
+        (cancel)="cancel(appointment)"
         (startCall)="startCall(appointment)"
         (openRecord)="openRecord(appointment)"
       />

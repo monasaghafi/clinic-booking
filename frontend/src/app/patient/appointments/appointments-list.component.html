@@ -1,4 +1,5 @@
 <div class="topline">
+  <span class="eyebrow">پنل بیمار</span>
   <h2>نوبت‌های من</h2>
 </div>
 
@@ -20,6 +21,16 @@
         <div class="appt-right">
           @if (appointment.status === 'confirmed') {
             <button type="button" class="btn-ghost" (click)="startCall(appointment)">تماس تصویری</button>
+          }
+          @if (appointment.status === 'pending' || appointment.status === 'confirmed') {
+            <button
+              type="button"
+              class="btn-ghost btn-danger"
+              [disabled]="cancellingId() === appointment.id"
+              (click)="cancel(appointment)"
+            >
+              {{ cancellingId() === appointment.id ? 'در حال لغو...' : 'لغو نوبت' }}
+            </button>
           }
           <app-status-tag [status]="appointment.status" />
         </div>

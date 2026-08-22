@@ -11,8 +11,20 @@ export const doctorRoutes: Routes = [
         loadComponent: () => import('./today/doctor-today.component').then((m) => m.DoctorTodayComponent)
       },
       {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./appointments/doctor-appointments.component').then((m) => m.DoctorAppointmentsComponent)
+      },
+      {
         path: 'profile',
         loadComponent: () => import('./profile/doctor-profile.component').then((m) => m.DoctorProfileComponent)
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('../shared/notifications-page/notifications-page.component').then(
+            (m) => m.NotificationsPageComponent
+          )
       }
     ]
   }

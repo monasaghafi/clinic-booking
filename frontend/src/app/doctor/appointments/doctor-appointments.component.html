@@ -1,0 +1,32 @@
+<div class="topline">
+  <span class="eyebrow">پنل پزشک</span>
+  <h2>همه‌ی نوبت‌ها</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (appointments().length === 0) {
+  <p class="text-muted">هنوز نوبتی برای شما ثبت نشده است.</p>
+} @else {
+  <div class="timeline card">
+    @for (appointment of appointments(); track appointment.id) {
+      <app-doctor-appointment-row
+        [appointment]="appointment"
+        (confirm)="confirm(appointment)"
+        (complete)="complete(appointment)"
+        (cancel)="cancel(appointment)"
+        (startCall)="startCall(appointment)"
+        (openRecord)="openRecord(appointment)"
+      />
+    }
+  </div>
+}
+
+@if (selectedPatient()) {
+  <app-patient-record-modal
+    [patientId]="selectedPatient()!.patientId"
+    [patientName]="selectedPatient()!.patientName"
+    [appointmentId]="selectedPatient()!.appointmentId"
+    (closed)="closeRecord()"
+  />
+}

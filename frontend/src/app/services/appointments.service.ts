@@ -29,4 +29,13 @@ export class AppointmentsService {
       { params }
     );
   }
+
+  // Open to patient (own appointment) or doctor (own appointment); the
+  // backend also blocks cancelling an already-completed/cancelled one.
+  cancelAppointment(appointmentId: number): Observable<Appointment> {
+    return this.http.post<Appointment>(
+      `${environment.apiUrl}/appointments/${appointmentId}/cancel`,
+      {}
+    );
+  }
 }

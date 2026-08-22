@@ -39,6 +39,13 @@ export const patientRoutes: Routes = [
       {
         path: 'profile',
         loadComponent: () => import('./profile/patient-profile.component').then((m) => m.PatientProfileComponent)
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('../shared/notifications-page/notifications-page.component').then(
+            (m) => m.NotificationsPageComponent
+          )
       }
     ]
   }

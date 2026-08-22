@@ -18,4 +18,5 @@ export class DoctorAppointmentRowComponent {
   readonly openRecord = output<void>();
   readonly confirm = output<void>();
   readonly complete = output<void>();
+  readonly cancel = output<void>();
 }

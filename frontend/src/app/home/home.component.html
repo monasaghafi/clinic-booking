@@ -1,0 +1,50 @@
+<div class="nav">
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <span>Clinic Booking</span>
+  </div>
+  <div class="nav-actions">
+    <a routerLink="/login" class="btn-ghost">ورود</a>
+    <a routerLink="/register" class="btn-primary">ثبت‌نام</a>
+  </div>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">نوبت‌دهی آنلاین کلینیک</span>
+  <h1>ویزیت پزشک، بدون معطلی پشت خط تلفن</h1>
+  <p class="tag">پزشک مورد نظرتان را پیدا کنید، نوبت آزاد را انتخاب کنید و آنلاین پرداخت کنید.</p>
+  <a routerLink="/register" class="btn-hero">همین حالا ثبت‌نام کنید</a>
+</div>
+
+<div class="section">
+  <div class="topline">
+    <span class="eyebrow">پزشکان کلینیک</span>
+    <h2>پزشک مورد نظر خود را پیدا کنید</h2>
+  </div>
+
+  <app-pill-toggle
+    [options]="specialtyOptions()"
+    [selected]="selectedSpecialty()"
+    (selectedChange)="selectedSpecialty.set($event)"
+  />
+
+  @if (loading()) {
+    <p class="text-muted">در حال بارگذاری...</p>
+  } @else if (filteredDoctors().length === 0) {
+    <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
+  } @else {
+    <div class="grid">
+      @for (doctor of filteredDoctors(); track doctor.id) {
+        <div class="card">
+          <app-avatar-circle [name]="doctor.user.full_name" [size]="52" />
+          <div class="doc-name">{{ doctor.user.full_name }}</div>
+          <div class="doc-spec">{{ doctor.specialty.name }}</div>
+          <div class="doc-meta">
+            <span class="doc-price text-mono">{{ doctor.visit_price | number }} تومان</span>
+            <button type="button" class="btn-ghost" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

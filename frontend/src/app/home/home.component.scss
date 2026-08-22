@@ -1,0 +1,164 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: $color-bone;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-5 $space-8;
+  background: $color-pine;
+  color: $color-bone;
+
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-family: $font-display;
+  font-size: $fs-lg;
+
+  .brand-mark {
+    @include avatar-circle(38px);
+    background: $color-bone;
+    color: $color-pine;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+  border-color: rgba($color-bone, 0.4);
+  color: $color-bone;
+  text-decoration: none;
+
+  &:hover {
+    background: rgba($color-bone, 0.12);
+    color: $color-bone;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+  text-decoration: none;
+  padding: 9px 20px;
+}
+
+.hero {
+  background: $color-pine;
+  color: $color-bone;
+  padding: $space-9 $space-8 $space-10;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  align-items: flex-start;
+
+  @include mobile {
+    padding: $space-7 $space-4;
+  }
+
+  h1 {
+    @include display-font;
+    font-size: $fs-4xl;
+    line-height: 1.25;
+    max-width: 560px;
+
+    @include mobile {
+      font-size: $fs-3xl;
+    }
+  }
+
+  .tag {
+    color: rgba($color-bone, 0.75);
+    font-size: $fs-md;
+    max-width: 460px;
+  }
+}
+
+.btn-hero {
+  @include btn-primary;
+  background: $color-bronze;
+  border-bottom-color: $color-bone;
+  color: $color-ink;
+  text-decoration: none;
+  padding: 13px 28px;
+  margin-top: $space-2;
+}
+
+.section {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $space-8;
+
+  @include mobile {
+    padding: $space-5;
+  }
+}
+
+.topline {
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+app-pill-toggle {
+  display: block;
+  margin-bottom: $space-6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-4;
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.doc-name {
+  @include display-font;
+  font-size: $fs-md;
+}
+
+.doc-spec {
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.doc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: $space-3;
+}
+
+.doc-price {
+  color: $color-bronze;
+}

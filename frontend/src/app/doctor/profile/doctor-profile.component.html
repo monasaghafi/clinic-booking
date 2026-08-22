@@ -1,0 +1,61 @@
+<div class="topline">
+  <h2>پروفایل پزشک</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else {
+  <div class="profile-grid">
+    <div class="profile-avatar-col">
+      <app-avatar-circle [name]="fullName()" [size]="96" />
+    </div>
+
+    <div class="profile-form card">
+      <div class="form-row">
+        <div class="field">
+          <label>نام کامل</label>
+          <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+        </div>
+        <div class="field">
+          <label>تلفن</label>
+          <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+        </div>
+      </div>
+
+      <div class="field single">
+        <label>تخصص</label>
+        <input type="text" [value]="doctor()?.specialty?.name" disabled />
+      </div>
+
+      <div class="field single">
+        <label>بیوگرافی</label>
+        <textarea rows="3" [ngModel]="bio()" (ngModelChange)="bio.set($event)"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>مدت ویزیت (دقیقه)</label>
+          <input
+            type="number"
+            class="text-mono"
+            [ngModel]="visitDurationMinutes()"
+            (ngModelChange)="visitDurationMinutes.set($event)"
+          />
+        </div>
+        <div class="field">
+          <label>هزینه ویزیت (تومان)</label>
+          <input
+            type="number"
+            class="text-mono"
+            [ngModel]="visitPrice()"
+            (ngModelChange)="visitPrice.set($event)"
+          />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
+        {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+      </button>
+    </div>
+  </div>
+}

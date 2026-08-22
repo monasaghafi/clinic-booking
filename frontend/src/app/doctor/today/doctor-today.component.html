@@ -1,0 +1,30 @@
+<div class="topline">
+  <h2>برنامه امروز شما</h2>
+</div>
+
+@if (loading()) {
+  <p class="text-muted">در حال بارگذاری...</p>
+} @else if (todaysAppointments().length === 0) {
+  <p class="text-muted">امروز نوبتی ثبت نشده است.</p>
+} @else {
+  <div class="timeline card">
+    @for (appointment of todaysAppointments(); track appointment.id) {
+      <app-doctor-appointment-row
+        [appointment]="appointment"
+        (confirm)="confirm(appointment)"
+        (complete)="complete(appointment)"
+        (startCall)="startCall(appointment)"
+        (openRecord)="openRecord(appointment)"
+      />
+    }
+  </div>
+}
+
+@if (selectedPatient()) {
+  <app-patient-record-modal
+    [patientId]="selectedPatient()!.patientId"
+    [patientName]="selectedPatient()!.patientName"
+    [appointmentId]="selectedPatient()!.appointmentId"
+    (closed)="closeRecord()"
+  />
+}

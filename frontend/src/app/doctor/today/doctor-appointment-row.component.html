@@ -1,0 +1,20 @@
+<div class="timeline-row">
+  <div class="timeline-time text-mono">{{ appointment().scheduled_at | date: 'HH:mm' }}</div>
+  <div class="timeline-name">
+    {{ appointment().patient.full_name }}
+    @if (appointment().reason) {
+      <div class="timeline-reason">{{ appointment().reason }}</div>
+    }
+  </div>
+  <div class="timeline-actions">
+    @if (appointment().status === 'pending') {
+      <button type="button" class="btn-ghost" (click)="confirm.emit()">تایید نوبت</button>
+    }
+    @if (appointment().status === 'confirmed') {
+      <button type="button" class="btn-ghost" (click)="startCall.emit()">ویزیت آنلاین</button>
+      <button type="button" class="btn-ghost" (click)="complete.emit()">پایان ویزیت</button>
+    }
+    <button type="button" class="btn-ghost" (click)="openRecord.emit()">پرونده بیمار</button>
+    <app-status-tag [status]="appointment().status" />
+  </div>
+</div>

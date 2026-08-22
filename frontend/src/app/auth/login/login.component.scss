@@ -1,0 +1,99 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login {
+  display: flex;
+  min-height: 100vh;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.login-left {
+  flex: 1.1;
+  background: $color-pine;
+  color: $color-bone;
+  padding: $space-9 $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  justify-content: center;
+
+  h1 {
+    font-size: $fs-4xl;
+    line-height: 1.25;
+    max-width: 480px;
+  }
+
+  .tag {
+    color: rgba($color-bone, 0.75);
+    font-size: $fs-md;
+    max-width: 420px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-family: $font-display;
+  font-size: $fs-lg;
+
+  .brand-mark {
+    @include avatar-circle(40px);
+    background: $color-bone;
+    color: $color-pine;
+  }
+}
+
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-7;
+  background: $color-bone;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+
+  h2 {
+    font-size: $fs-xl;
+    margin-bottom: $space-6;
+  }
+}
+
+.field {
+  margin-bottom: $space-4;
+
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  input {
+    @include form-input;
+  }
+}
+
+.error {
+  color: $color-danger;
+  font-size: $fs-sm;
+  margin-bottom: $space-4;
+}
+
+button.btn-primary {
+  @include btn-primary;
+  width: 100%;
+}

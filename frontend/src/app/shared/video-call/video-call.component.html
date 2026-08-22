@@ -1,0 +1,33 @@
+@if (!appointment()) {
+  <p class="text-muted">این نوبت پیدا نشد.</p>
+} @else {
+  <div class="topline">
+    <h2>ویزیت آنلاین</h2>
+    <p class="sub">
+      {{ mediaError() ?? (connecting() ? 'در حال اتصال...' : remoteConnected() ? 'متصل شد' : 'در انتظار اتصال طرف مقابل...') }}
+    </p>
+  </div>
+
+  <div class="video-stage">
+    <div class="video-tile">
+      <video #remoteVideo autoplay playsinline></video>
+      @if (!remoteConnected()) {
+        <div class="vt-avatar">
+          <app-avatar-circle [name]="otherPartyName()" [size]="72" />
+        </div>
+      }
+      <span class="vt-label">{{ otherPartyName() }}</span>
+    </div>
+
+    <div class="video-tile local">
+      <video #localVideo autoplay playsinline muted></video>
+      <span class="vt-label">شما</span>
+    </div>
+  </div>
+
+  <div class="video-controls">
+    <button type="button" class="ctrl-btn" [class.off]="!micOn()" (click)="toggleMic()">🎙</button>
+    <button type="button" class="ctrl-btn" [class.off]="!cameraOn()" (click)="toggleCamera()">📷</button>
+    <button type="button" class="ctrl-btn end-call" (click)="endCall()">☎</button>
+  </div>
+}

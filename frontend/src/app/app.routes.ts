@@ -1,0 +1,28 @@
+import { Routes } from '@angular/router';
+
+import { authGuard } from './guards/auth.guard';
+import { roleGuard } from './guards/role.guard';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  {
+    path: 'login',
+    loadComponent: () => import('./auth/login/login.component').then((m) => m.LoginComponent)
+  },
+  {
+    path: 'patient',
+    canActivate: [authGuard, roleGuard('patient')],
+    loadChildren: () => import('./patient/patient.routes').then((m) => m.patientRoutes)
+  },
+  {
+    path: 'doctor',
+    canActivate: [authGuard, roleGuard('doctor')],
+    loadChildren: () => import('./doctor/doctor.routes').then((m) => m.doctorRoutes)
+  },
+  {
+    path: 'call/:appointmentId',
+    canActivate: [authGuard],
+    loadComponent: () => import('./shared/video-call/video-call.component').then((m) => m.VideoCallComponent)
+  },
+  { path: '**', redirectTo: 'login' }
+];

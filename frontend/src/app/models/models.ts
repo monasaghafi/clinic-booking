@@ -184,6 +184,14 @@ export interface Payment {
   transaction_id?: string | null;
   created_at: string;
   paid_at?: string | null;
+  // Only in the /payments/initiate response, when the gateway has a payment
+  // page to send the patient to (null for the mock gateway).
+  redirect_url?: string | null;
+}
+
+export interface PaymentVerifyPayload {
+  authority: string;
+  status: string;
 }
 
 // ---------- Video Consultation (Phase 5) ----------

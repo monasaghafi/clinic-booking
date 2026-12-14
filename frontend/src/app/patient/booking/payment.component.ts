@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { map, of, switchMap } from 'rxjs';
 
 import { AppointmentsService } from '../../services/appointments.service';
 import { PaymentsService } from '../../services/payments.service';
@@ -57,18 +57,29 @@ export class PaymentComponent implements OnInit {
       .pipe(
         switchMap((appointment) => {
           if (payMethod === 'clinic') {
-            return [{ appointment, payment: null as Payment | null }];
+            return of({ appointment, payment: null as Payment | null });
           }
-          return this.paymentsService
-            .initiatePayment({ appointment_id: appointment.id })
-            .pipe(
-              switchMap((payment) => this.paymentsService.confirmPayment(payment.id)),
-              switchMap((payment) => [{ appointment, payment }])
-            );
+          return this.paymentsService.initiatePayment({ appointment_id: appointment.id }).pipe(
+            switchMap((payment) =>
+              // A real gateway (ZarinPal) returns a payment page to send the
+              // patient to; it sends them back to /patient/payment/callback.
+              // The mock gateway has no page, so confirm right away.
+              payment.redirect_url
+                ? of({ appointment, payment })
+                : this.paymentsService
+                    .confirmPayment(payment.id)
+                    .pipe(map((confirmed) => ({ appointment, payment: confirmed as Payment | null })))
+            )
+          );
         })
       )
       .subscribe({
         next: ({ appointment, payment }) => {
+          if (payment?.redirect_url) {
+            this.bookingFlow.reset();
+            this.redirectTo(payment.redirect_url);
+            return;
+          }
           const doctor = this.doctor();
           this.bookingFlow.reset();
           this.router.navigate(['/patient', 'appointments', appointment.id, 'ticket'], {
@@ -80,5 +91,10 @@ export class PaymentComponent implements OnInit {
           this.toastService.show('ثبت نوبت با خطا مواجه شد. دوباره تلاش کنید.', 'error');
         }
       });
+  }
+
+  /** Full page navigation to the payment gateway (overridable in tests). */
+  redirectTo(url: string): void {
+    window.location.assign(url);
   }
 }

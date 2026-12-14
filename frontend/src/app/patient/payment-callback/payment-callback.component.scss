@@ -1,0 +1,37 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.callback {
+  @include card;
+  max-width: 520px;
+  margin: $space-6 auto;
+  text-align: center;
+}
+
+.title {
+  font-weight: 600;
+  color: $color-pine;
+  margin-bottom: $space-3;
+
+  &.error {
+    color: $color-danger;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-5;
+
+  button {
+    flex: 1;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+}
+
+.btn-ghost {
+  @include btn-ghost;
+}

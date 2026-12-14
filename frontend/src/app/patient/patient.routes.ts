@@ -23,6 +23,11 @@ export const patientRoutes: Routes = [
         loadComponent: () => import('./booking/payment.component').then((m) => m.PaymentComponent)
       },
       {
+        path: 'payment/callback',
+        loadComponent: () =>
+          import('./payment-callback/payment-callback.component').then((m) => m.PaymentCallbackComponent)
+      },
+      {
         path: 'appointments',
         loadComponent: () =>
           import('./appointments/appointments-list.component').then((m) => m.AppointmentsListComponent)

@@ -39,22 +39,10 @@
 </div>
 
 @if (payMethod() === 'online') {
-  <div class="card-fields">
-    <div class="form-row single">
-      <label>شماره کارت</label>
-      <input type="text" inputmode="numeric" placeholder="•••• •••• •••• ••••" class="text-mono" />
-    </div>
-    <div class="form-row">
-      <div>
-        <label>تاریخ انقضا</label>
-        <input type="text" placeholder="MM/YY" class="text-mono" />
-      </div>
-      <div>
-        <label>CVV2</label>
-        <input type="text" inputmode="numeric" placeholder="***" class="text-mono" />
-      </div>
-    </div>
-  </div>
+  <p class="gateway-note">
+    پس از تایید، به درگاه امن پرداخت منتقل می‌شوید و بعد از پرداخت به همین سایت برمی‌گردید.
+    اطلاعات کارت فقط در صفحه درگاه وارد می‌شود.
+  </p>
 }
 
 <div class="confirm-bar">

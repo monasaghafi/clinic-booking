@@ -99,3 +99,15 @@ button {
   background: none !important;
   box-shadow: none !important;
 }
+
+// Scroll-reveal (see shared/reveal/reveal.directive.ts)
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}

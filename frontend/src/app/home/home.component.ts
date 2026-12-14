@@ -9,6 +9,8 @@ import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-togg
 import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
 import { IconComponent } from '../shared/icon/icon.component';
 import { ClinicSettingsService } from '../services/clinic-settings.service';
+import { RevealDirective } from '../shared/reveal/reveal.directive';
+import { ServiceIconComponent } from '../shared/service-icon/service-icon.component';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
@@ -24,7 +26,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
+  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, RevealDirective, ServiceIconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -39,6 +41,33 @@ export class HomeComponent {
   readonly doctors = signal<Doctor[]>([]);
   readonly selectedSpecialty = signal<number>(ALL_SPECIALTIES);
   readonly specialtyCount = computed(() => this.specialtyOptions().length - 1);
+
+  /** One tile per specialty, with how many doctors practise it. */
+  readonly specialties = computed(() => {
+    const counts = new Map<number, { specialty: Specialty; doctors: number }>();
+    for (const doctor of this.doctors()) {
+      const entry = counts.get(doctor.specialty.id) ?? { specialty: doctor.specialty, doctors: 0 };
+      entry.doctors++;
+      counts.set(doctor.specialty.id, entry);
+    }
+    return [...counts.values()];
+  });
+
+  /** Up to three portraits for the hero collage. */
+  readonly heroDoctors = computed(() => this.doctors().slice(0, 3));
+  readonly mainAvatar = computed(() => (this.heroDoctors() as Array<{ user?: { avatar_url?: string | null } }>)[0]?.user?.avatar_url || 'images/doctors/doctor-1.svg');
+
+  readonly faqs = [
+    { q: 'چطور نوبت بگیرم؟', a: 'پزشک یا خدمت مورد نظر را انتخاب کنید، از بین ساعت‌های خالی یکی را بزنید و رزرو را تایید کنید. کل کار چند دقیقه بیشتر طول نمی‌کشد.' },
+    { q: 'پرداخت چطور انجام می‌شود؟', a: 'می‌توانید آنلاین از درگاه امن بانکی پرداخت کنید تا نوبت فوری تایید شود، یا پرداخت را به زمان حضور در کلینیک بسپارید.' },
+    { q: 'اگر نتوانستم بیایم، نوبت را لغو کنم؟', a: 'بله. از بخش «نوبت‌های من» هر زمان که بخواهید نوبت را لغو می‌کنید و ساعت آن برای دیگران آزاد می‌شود.' },
+    { q: 'آیا قبل از نوبت یادآوری می‌گیرم؟', a: 'بله، پیش از زمان نوبت یک پیامک یادآوری برایتان ارسال می‌شود.' },
+    { q: 'پرونده و نسخه‌هایم کجا هستند؟', a: 'بعد از ویزیت، توصیه‌ها و نسخه پزشک در بخش «پرونده پزشکی» حساب شما ذخیره می‌شود و همیشه در دسترس است.' }
+  ];
+
+  scrollTo(id: string): void {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   readonly steps = [
     { title: 'پزشک را انتخاب کنید', text: 'بر اساس تخصص جست‌وجو کنید و هزینه ویزیت را از قبل ببینید.' },

@@ -19,6 +19,7 @@
 </header>
 
 <section class="hero">
+  <img class="hero-bg" src="images/illustrations/hero-pattern.svg" alt="" />
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="badge">{{ doctor().specialty.name }}</span>
@@ -40,6 +41,7 @@
     </div>
 
     <aside class="profile-card">
+      <span class="ring"></span>
       <div class="portrait">
         <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="120" />
       </div>
@@ -57,6 +59,7 @@
       <button type="button" class="btn-profile" (click)="book()">انتخاب زمان نوبت</button>
     </aside>
   </div>
+  <img class="wave" src="images/illustrations/wave.svg" alt="" />
 </section>
 
 @if (about()) {
@@ -74,7 +77,7 @@
 
 <section class="section services" id="services">
   <div class="wrap">
-    <div class="topline">
+    <div class="topline" appReveal>
       <span class="eyebrow">خدمات مطب</span>
       <h2>خدمت مورد نظرتان را انتخاب کنید</h2>
       <p class="text-muted">مدت و هزینه هر خدمت مشخص است؛ نوبت را مستقیم برای همان خدمت رزرو کنید.</p>
@@ -94,8 +97,8 @@
       </article>
     } @else {
       <div class="grid">
-        @for (service of services(); track service.id) {
-          <article class="service-card">
+        @for (service of services(); track service.id; let i = $index) {
+          <article class="service-card" [appReveal]="i * 70">
             <app-service-icon [name]="service.name" [size]="48" />
             <h3>{{ service.name }}</h3>
             @if (service.description) {
@@ -116,7 +119,7 @@
 <section class="highlights">
   <div class="wrap highlights-inner">
     @for (item of highlights; track item.title) {
-      <div class="highlight">
+      <div class="highlight" appReveal>
         <span class="tick"><app-icon name="check" [size]="18" /></span>
         <div>
           <h3>{{ item.title }}</h3>
@@ -150,6 +153,23 @@
     </div>
   </section>
 }
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-inner">
+    <div class="topline" appReveal>
+      <span class="eyebrow">سوالات متداول</span>
+      <h2>جواب سوال‌های رایج</h2>
+    </div>
+    <div class="faq-list">
+      @for (item of faqs; track item.q; let i = $index) {
+        <details class="faq-item" [appReveal]="i * 70">
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="wrap footer-inner">

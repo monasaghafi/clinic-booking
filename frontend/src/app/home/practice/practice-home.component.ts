@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/reveal/reveal.directive';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -15,7 +16,7 @@ import { ServiceIconComponent } from '../../shared/service-icon/service-icon.com
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [AvatarCircleComponent, IconComponent, ServiceIconComponent, DecimalPipe, RouterLink],
+  imports: [AvatarCircleComponent, IconComponent, ServiceIconComponent, DecimalPipe, RouterLink, RevealDirective],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })
@@ -36,6 +37,13 @@ export class PracticeHomeComponent implements OnInit {
     { title: 'پرداخت امن', text: 'پرداخت از درگاه بانکی و تایید فوری نوبت.' },
     { title: 'یادآوری خودکار', text: 'پیش از نوبت، پیامک یادآوری برایتان ارسال می‌شود.' },
     { title: 'پرونده پزشکی آنلاین', text: 'نسخه و توصیه‌های پزشک همیشه در دسترس شماست.' }
+  ];
+
+  readonly faqs = [
+    { q: 'چطور نوبت بگیرم؟', a: 'خدمت مورد نظر را انتخاب کنید، روز و ساعت خالی را بزنید و نوبت را ثبت کنید.' },
+    { q: 'آیا می‌توانم نوبت را لغو کنم؟', a: 'بله، از بخش «نوبت‌های من» در پنل بیمار می‌توانید نوبت را لغو کنید.' },
+    { q: 'پرداخت چگونه انجام می‌شود؟', a: 'پرداخت از طریق درگاه امن بانکی انجام می‌شود و رسید آن در پرونده شما می‌ماند.' },
+    { q: 'آیا یادآوری نوبت دریافت می‌کنم؟', a: 'بله، پیش از زمان نوبت یادآوری خودکار برایتان ارسال می‌شود.' }
   ];
 
   ngOnInit(): void {

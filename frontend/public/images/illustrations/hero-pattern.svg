@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".16"/>
+    </pattern>
+    <radialGradient id="glowA" cx="80%" cy="10%" r="60%">
+      <stop offset="0" stop-color="#2EC4D0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2EC4D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="8%" cy="95%" r="50%">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="dotmask"><rect width="1440" height="720" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1440" height="720" fill="url(#glowA)"/>
+  <rect width="1440" height="720" fill="url(#glowB)"/>
+  <rect width="1440" height="720" fill="url(#dots)" mask="url(#dotmask)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2">
+    <circle cx="1180" cy="190" r="170"/>
+    <circle cx="1180" cy="190" r="250"/>
+    <circle cx="1180" cy="190" r="340"/>
+    <circle cx="140" cy="620" r="120"/>
+    <circle cx="140" cy="620" r="190"/>
+  </g>
+  <g fill="#fff" fill-opacity=".14">
+    <g transform="translate(120 130)"><rect x="-4" y="-14" width="8" height="28" rx="3"/><rect x="-14" y="-4" width="28" height="8" rx="3"/></g>
+    <g transform="translate(640 80) scale(.7)"><rect x="-4" y="-14" width="8" height="28" rx="3"/><rect x="-14" y="-4" width="28" height="8" rx="3"/></g>
+    <g transform="translate(1320 470)"><rect x="-4" y="-14" width="8" height="28" rx="3"/><rect x="-14" y="-4" width="28" height="8" rx="3"/></g>
+    <g transform="translate(470 610) scale(1.3)"><rect x="-4" y="-14" width="8" height="28" rx="3"/><rect x="-14" y="-4" width="28" height="8" rx="3"/></g>
+    <g transform="translate(980 40) scale(.9)"><rect x="-4" y="-14" width="8" height="28" rx="3"/><rect x="-14" y="-4" width="28" height="8" rx="3"/></g>
+  </g>
+  <path d="M0 560 H260 l36-64 54 130 46-96 30 30 H640 l30-52 44 108 38-70 22 14 H1060 l34-58 48 118 40-76 H1440"
+        fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

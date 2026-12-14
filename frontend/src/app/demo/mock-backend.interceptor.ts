@@ -22,7 +22,9 @@ interface DUser {
 interface DSpecialty { id: number; name: string; description: string | null }
 interface DDoctor { id: number; user_id: number; specialty_id: number; bio: string | null; visit_duration_minutes: number; visit_price: number }
 interface DSchedule { id: number; doctor_id: number; day_of_week: number; start_time: string; end_time: string }
-interface DAppointment { id: number; patient_id: number; doctor_id: number; scheduled_at: string; duration_minutes: number; status: string; reason: string | null }
+interface DAppointment { id: number; patient_id: number; doctor_id: number; scheduled_at: string; duration_minutes: number; status: string; reason: string | null; service_id: number | null; price: number | null }
+interface DService { id: number; doctor_id: number; name: string; description: string | null; duration_minutes: number | null; price: number | null; is_active: boolean; sort_order: number }
+interface DSettings { mode: 'multi_doctor' | 'single_doctor'; clinic_name: string; tagline: string | null; about: string | null; address: string | null; phone: string | null; primary_doctor_id: number | null }
 interface DRecord { id: number; patient_id: number; doctor_id: number; appointment_id: number | null; diagnosis: string | null; notes: string | null; prescription: string | null; visibility: string; created_at: string; updated_at: string }
 interface DPayment { id: number; appointment_id: number; amount: number; status: string; provider: string; transaction_id: string; created_at: string; paid_at: string | null }
 interface DNotification { id: number; user_id: number; channel: string; message: string; status: string; created_at: string }
@@ -70,7 +72,12 @@ const db = {
   records: [] as DRecord[],
   payments: [] as DPayment[],
   notifications: [] as DNotification[],
-  videos: [] as DVideo[]
+  videos: [] as DVideo[],
+  services: [] as DService[],
+  settings: {
+    mode: 'multi_doctor', clinic_name: 'کلینیک آنلاین', tagline: null, about: null,
+    address: null, phone: null, primary_doctor_id: null
+  } as DSettings
 };
 
 function user(email: string, full_name: string, role: Role, password: string, phone: string | null = null): DUser {
@@ -114,6 +121,30 @@ function seed(): void {
     }
   }
 
+  const services: [number, string, string, number | null, number | null][] = [
+    [0, 'ویزیت تخصصی قلب', 'معاینه، بررسی سوابق و تجویز درمان', null, null],
+    [0, 'اکوکاردیوگرافی', 'بررسی ساختار و عملکرد قلب با سونوگرافی', 45, 1200000],
+    [0, 'نوار قلب (ECG)', 'ثبت فعالیت الکتریکی قلب، همراه با تفسیر', 15, 250000],
+    [0, 'تست ورزش', 'بررسی عملکرد قلب هنگام فعالیت بدنی', 60, 1500000],
+    [0, 'هولتر مانیتورینگ', 'ثبت ۲۴ ساعته ریتم قلب', 30, 900000],
+    [1, 'ویزیت پوست و مو', 'معاینه و مشاوره درمانی', null, null],
+    [1, 'لیزر موهای زائد', 'هر جلسه، بسته به ناحیه', 40, 900000],
+    [1, 'تزریق بوتاکس', 'رفع چین و چروک صورت', 30, 3500000],
+    [1, 'مزوتراپی مو', 'تقویت و جلوگیری از ریزش مو', 30, 1800000]
+  ];
+  services.forEach(([doc, name, description, mins, price], order) => {
+    db.services.push({
+      id: id(), doctor_id: db.doctors[doc].id, name, description, duration_minutes: mins, price,
+      is_active: true, sort_order: order
+    });
+  });
+  db.settings.tagline = 'مراقبت تخصصی از قلب شما، با حوصله و دقت';
+  db.settings.about =
+    'دکتر سارا احمدی، متخصص بیماری‌های قلب و عروق، بیش از ۱۲ سال سابقه درمان و پیگیری بیماران قلبی دارد.\n' +
+    'در این مطب، علاوه بر ویزیت تخصصی، خدمات تشخیصی مثل اکوکاردیوگرافی، نوار قلب، تست ورزش و هولتر انجام می‌شود تا بیمار برای همه‌ی بررسی‌ها به یک‌جا مراجعه کند.';
+  db.settings.address = 'تهران، خیابان ولیعصر، بالاتر از میدان ونک، ساختمان پزشکان سینا، طبقه ۳';
+  db.settings.phone = '021-8800 0000';
+
   // A few appointments so every panel has something to show.
   const today = new Date();
   const at = (dayOffset: number, h: number, m = 0) => {
@@ -128,7 +159,7 @@ function seed(): void {
   ];
   const ahmadi = db.doctors[0];
   const book = (p: DUser, d: DDoctor, when: string, status: string, reason: string | null) => {
-    const a: DAppointment = { id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: when, duration_minutes: d.visit_duration_minutes, status, reason };
+    const a: DAppointment = { id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: when, duration_minutes: d.visit_duration_minutes, status, reason, service_id: null, price: d.visit_price };
     db.appointments.push(a);
     return a;
   };
@@ -182,12 +213,63 @@ const doctorOut = (d: DDoctor) => ({
   user: userOut(userById(d.user_id)),
   specialty: specialtyOut(db.specialties.find((s) => s.id === d.specialty_id)!)
 });
-const appointmentOut = (a: DAppointment) => ({ ...a, patient: userOut(userById(a.patient_id)) });
+const serviceOut = (sv: DService) => {
+  const d = doctorById(sv.doctor_id);
+  return {
+    ...sv,
+    effective_duration: sv.duration_minutes || d.visit_duration_minutes || 30,
+    effective_price: sv.price ?? d.visit_price ?? 0
+  };
+};
+const sortedServices = (doctorId: number) =>
+  db.services.filter((sv) => sv.doctor_id === doctorId).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+const appointmentOut = (a: DAppointment) => {
+  const sv = db.services.find((x) => x.id === a.service_id);
+  return { ...a, patient: userOut(userById(a.patient_id)), service: sv ? { id: sv.id, name: sv.name } : null };
+};
+function primaryDoctor(): DDoctor | null {
+  const active = (d?: DDoctor) => (d && userById(d.user_id).is_active ? d : undefined);
+  return active(db.doctors.find((d) => d.id === db.settings.primary_doctor_id)) ?? db.doctors.find((d) => active(d)) ?? null;
+}
+function settingsOut() {
+  const d = db.settings.mode === 'single_doctor' ? primaryDoctor() : null;
+  return { ...db.settings, primary_doctor: d ? doctorOut(d) : null };
+}
+function bookableService(d: DDoctor, serviceId: unknown): DService | null {
+  if (serviceId === undefined || serviceId === null || serviceId === '') return null;
+  const sv = db.services.find((x) => x.id === Number(serviceId));
+  if (!sv || sv.doctor_id !== d.id || !sv.is_active) fail(404, 'Service not found for this doctor');
+  return sv!;
+}
+function addService(doctorId: number, body: any) {
+  if (!body.name?.trim()) fail(422, 'name is required');
+  const sv: DService = {
+    id: id(), doctor_id: doctorId, name: body.name, description: body.description ?? null,
+    duration_minutes: body.duration_minutes ?? null, price: body.price ?? null,
+    is_active: body.is_active ?? true, sort_order: body.sort_order ?? 0
+  };
+  db.services.push(sv);
+  return serviceOut(sv);
+}
+function editService(sv: DService, body: any) {
+  Object.assign(sv, body);
+  return serviceOut(sv);
+}
+function removeService(sv: DService) {
+  if (db.appointments.some((a) => a.service_id === sv.id)) sv.is_active = false;
+  else db.services = db.services.filter((x) => x.id !== sv.id);
+  return null;
+}
+const myService = (d: DDoctor, sid: number) => {
+  const sv = db.services.find((x) => x.id === sid);
+  if (!sv || sv.doctor_id !== d.id) fail(404, 'Service not found');
+  return sv!;
+};
 const scheduleOut = (s: DSchedule) => ({ id: s.id, day_of_week: s.day_of_week, start_time: s.start_time, end_time: s.end_time });
 
-function freeSlots(d: DDoctor, target: Date): { start: string; end: string }[] {
+function freeSlots(d: DDoctor, target: Date, duration?: number): { start: string; end: string }[] {
   const now = new Date();
-  const dur = d.visit_duration_minutes;
+  const dur = duration || d.visit_duration_minutes;
   const blocks = db.schedules
     .filter((s) => s.doctor_id === d.id && s.day_of_week === weekday(target))
     .sort((a, b) => a.start_time.localeCompare(b.start_time));
@@ -263,20 +345,45 @@ const routes: [string, RegExp, Handler][] = [
   ['POST', /^\/doctors\/me\/schedules$/, (req) => addSchedule(doctorOfUser(role(req, 'doctor')).id, req.body)],
   ['PATCH', /^\/doctors\/me\/schedules\/(\d+)$/, (req, m) => editSchedule(doctorOfUser(role(req, 'doctor')).id, +m[1], req.body)],
   ['DELETE', /^\/doctors\/me\/schedules\/(\d+)$/, (req, m) => removeSchedule(doctorOfUser(role(req, 'doctor')).id, +m[1])],
+  ['GET', /^\/doctors\/me\/services$/, (req) => sortedServices(doctorOfUser(role(req, 'doctor')).id).map(serviceOut)],
+  ['POST', /^\/doctors\/me\/services$/, (req) => addService(doctorOfUser(role(req, 'doctor')).id, req.body)],
+  ['PATCH', /^\/doctors\/me\/services\/(\d+)$/, (req, m) => editService(myService(doctorOfUser(role(req, 'doctor')), +m[1]), req.body)],
+  ['DELETE', /^\/doctors\/me\/services\/(\d+)$/, (req, m) => removeService(myService(doctorOfUser(role(req, 'doctor')), +m[1]))],
   ['GET', /^\/doctors\/(\d+)$/, (_r, m) => doctorOut(doctorById(+m[1]))],
-  ['GET', /^\/doctors\/(\d+)\/availability$/, (req, m) =>
-    freeSlots(doctorById(+m[1]), parse(req.params.get('target_date') ?? dateOnly(new Date())))],
+  ['GET', /^\/doctors\/(\d+)\/services$/, (_r, m) =>
+    sortedServices(doctorById(+m[1]).id).filter((sv) => sv.is_active).map(serviceOut)],
+  ['GET', /^\/doctors\/(\d+)\/availability$/, (req, m) => {
+    const d = doctorById(+m[1]);
+    const sv = bookableService(d, req.params.get('service_id'));
+    return freeSlots(d, parse(req.params.get('target_date') ?? dateOnly(new Date())), sv ? serviceOut(sv).effective_duration : undefined);
+  }],
+
+  // ---- clinic settings ----
+  ['GET', /^\/settings$/, () => settingsOut()],
+  ['PUT', /^\/admin\/settings$/, (req) => {
+    role(req, 'admin');
+    const before = { ...db.settings };
+    Object.assign(db.settings, req.body);
+    if (db.settings.mode === 'single_doctor' && !primaryDoctor()) {
+      db.settings = before;
+      fail(400, 'Single-doctor mode needs at least one active doctor');
+    }
+    return settingsOut();
+  }],
 
   // ---- appointments ----
   ['POST', /^\/appointments$/, (req) => {
     const p = role(req, 'patient');
     const d = doctorById(req.body.doctor_id);
+    const sv = bookableService(d, req.body.service_id);
+    const duration = sv ? serviceOut(sv).effective_duration : d.visit_duration_minutes;
     const start = iso(parse(req.body.scheduled_at));
     if (parse(start) <= new Date()) fail(400, 'Cannot book a time in the past');
-    if (!freeSlots(d, parse(start)).some((s) => s.start === start)) fail(409, 'This time slot is already booked');
+    if (!freeSlots(d, parse(start), duration).some((s) => s.start === start)) fail(409, 'This time slot is already booked');
     const a: DAppointment = {
       id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: start,
-      duration_minutes: d.visit_duration_minutes, status: 'pending', reason: req.body.reason ?? null
+      duration_minutes: duration, status: 'pending', reason: req.body.reason ?? null,
+      service_id: sv ? sv.id : null, price: sv ? serviceOut(sv).effective_price : d.visit_price
     };
     db.appointments.push(a);
     notify(p.id, `نوبت شما با ${userById(d.user_id).full_name} برای ${when(start)} ثبت شد.`);
@@ -314,7 +421,7 @@ const routes: [string, RegExp, Handler][] = [
     if (a.patient_id !== p.id) fail(403, 'Not your appointment');
     if (db.payments.some((x) => x.appointment_id === a.id && x.status === 'paid')) fail(400, 'This appointment is already paid');
     const pay: DPayment = {
-      id: id(), appointment_id: a.id, amount: doctorById(a.doctor_id).visit_price, status: 'pending',
+      id: id(), appointment_id: a.id, amount: a.price ?? doctorById(a.doctor_id).visit_price, status: 'pending',
       provider: 'mock', transaction_id: `MOCK-${Date.now()}`, created_at: iso(new Date()), paid_at: null
     };
     db.payments.push(pay);
@@ -433,6 +540,23 @@ const routes: [string, RegExp, Handler][] = [
   ['POST', /^\/admin\/doctors\/(\d+)\/schedules$/, (req, m) => (role(req, 'admin'), addSchedule(+m[1], req.body))],
   ['PATCH', /^\/admin\/doctors\/(\d+)\/schedules\/(\d+)$/, (req, m) => (role(req, 'admin'), editSchedule(+m[1], +m[2], req.body))],
   ['DELETE', /^\/admin\/doctors\/(\d+)\/schedules\/(\d+)$/, (req, m) => (role(req, 'admin'), removeSchedule(+m[1], +m[2]))],
+  ['GET', /^\/admin\/services$/, (req) => {
+    role(req, 'admin');
+    const doctorId = Number(req.params.get('doctor_id'));
+    return db.services
+      .filter((sv) => !doctorId || sv.doctor_id === doctorId)
+      .sort((a, b) => a.doctor_id - b.doctor_id || a.sort_order - b.sort_order || a.id - b.id)
+      .map(serviceOut);
+  }],
+  ['POST', /^\/admin\/services$/, (req) => (role(req, 'admin'), addService(doctorById(req.body.doctor_id).id, req.body))],
+  ['PATCH', /^\/admin\/services\/(\d+)$/, (req, m) => {
+    role(req, 'admin');
+    return editService(db.services.find((x) => x.id === +m[1]) ?? fail(404, 'Service not found'), req.body);
+  }],
+  ['DELETE', /^\/admin\/services\/(\d+)$/, (req, m) => {
+    role(req, 'admin');
+    return removeService(db.services.find((x) => x.id === +m[1]) ?? fail(404, 'Service not found'));
+  }],
   ['GET', /^\/admin\/appointments$/, (req) => {
     role(req, 'admin');
     const status = req.params.get('status');
@@ -480,6 +604,18 @@ function removeSchedule(doctorId: number, scheduleId: number) {
 }
 
 seed();
+
+/** Demo only: switch the site type without logging in as admin. */
+export function setDemoClinicMode(mode: DSettings['mode']): void {
+  db.settings.mode = mode;
+  if (mode === 'single_doctor' && db.settings.primary_doctor_id === null) {
+    db.settings.primary_doctor_id = db.doctors[0].id;
+    db.settings.clinic_name = 'مطب دکتر سارا احمدی';
+  }
+  if (mode === 'multi_doctor' && db.settings.clinic_name === 'مطب دکتر سارا احمدی') {
+    db.settings.clinic_name = 'کلینیک آنلاین';
+  }
+}
 
 export const mockBackendInterceptor: HttpInterceptorFn = (req, next): Observable<HttpEvent<unknown>> => {
   if (!req.url.startsWith(environment.apiUrl)) {

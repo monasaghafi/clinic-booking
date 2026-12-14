@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 const HOME_BY_ROLE: Record<string, string[]> = {
   patient: ['/patient', 'doctors'],
@@ -22,6 +23,7 @@ const HOME_BY_ROLE: Record<string, string[]> = {
 })
 export class LoginComponent {
   private readonly authService = inject(AuthService);
+  readonly clinic = inject(ClinicSettingsService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -69,7 +71,11 @@ export class LoginComponent {
         next: (user) => {
           this.submitting.set(false);
           const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-          this.router.navigate(returnUrl ? [returnUrl] : HOME_BY_ROLE[user.role] ?? ['/login']);
+          if (returnUrl?.startsWith('/')) {
+            this.router.navigateByUrl(returnUrl);
+          } else {
+            this.router.navigate(HOME_BY_ROLE[user.role] ?? ['/login']);
+          }
         },
         error: () => {
           this.submitting.set(false);

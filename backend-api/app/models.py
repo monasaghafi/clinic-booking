@@ -110,6 +110,37 @@ class Specialty(Base):
     doctors = relationship("Doctor", back_populates="specialty")
 
 
+class ClinicMode(str, enum.Enum):
+    """How the public site and booking flow are presented.
+    multi_doctor: a clinic with several doctors (pick a doctor, then a time).
+    single_doctor: one doctor's own practice (pick a service, then a time)."""
+
+    multi_doctor = "multi_doctor"
+    single_doctor = "single_doctor"
+
+
+class ClinicSettings(Base):
+    """Site-wide settings, edited by the admin. Always a single row (id=1),
+    created on first read with the defaults below."""
+
+    __tablename__ = "clinic_settings"
+
+    id = Column(Integer, primary_key=True)
+    # Plain string (not a DB enum) so new modes don't need an enum migration;
+    # the API only accepts ClinicMode values.
+    mode = Column(String, nullable=False, default=ClinicMode.multi_doctor.value)
+    clinic_name = Column(String, nullable=False, default="کلینیک آنلاین")
+    tagline = Column(String, nullable=True)
+    about = Column(Text, nullable=True)
+    address = Column(Text, nullable=True)
+    phone = Column(String, nullable=True)
+    # The doctor the site is about in single_doctor mode.
+    primary_doctor_id = Column(Integer, ForeignKey("doctors.id"), nullable=True)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    primary_doctor = relationship("Doctor")
+
+
 class Doctor(Base):
     """Extra profile info for users with role=doctor."""
 
@@ -126,6 +157,36 @@ class Doctor(Base):
     specialty = relationship("Specialty", back_populates="doctors")
     schedules = relationship("DoctorSchedule", back_populates="doctor")
     appointments = relationship("Appointment", back_populates="doctor")
+    services = relationship(
+        "Service", back_populates="doctor", order_by="[Service.sort_order, Service.id]"
+    )
+
+
+class Service(Base):
+    """Something a doctor offers that can be booked on its own (e.g. a regular
+    visit, an echocardiogram, a laser session). Duration and price are
+    optional: when left empty the doctor's own visit duration/price apply."""
+
+    __tablename__ = "services"
+
+    id = Column(Integer, primary_key=True, index=True)
+    doctor_id = Column(Integer, ForeignKey("doctors.id"), nullable=False, index=True)
+    name = Column(String, nullable=False)
+    description = Column(Text, nullable=True)
+    duration_minutes = Column(Integer, nullable=True)
+    price = Column(Integer, nullable=True)  # smallest currency unit (Toman)
+    is_active = Column(Boolean, nullable=False, default=True)
+    sort_order = Column(Integer, nullable=False, default=0)
+
+    doctor = relationship("Doctor", back_populates="services")
+
+    @property
+    def effective_duration(self) -> int:
+        return self.duration_minutes or self.doctor.visit_duration_minutes or 30
+
+    @property
+    def effective_price(self) -> int:
+        return self.price if self.price is not None else (self.doctor.visit_price or 0)
 
 
 class DoctorSchedule(Base):
@@ -157,11 +218,16 @@ class Appointment(Base):
     # Set once the "your appointment is coming up" reminder has gone out
     # (see app/reminders.py), so it is never sent twice.
     reminder_sent_at = Column(DateTime, nullable=True)
+    # The booked service (null for a plain visit) and the price at booking
+    # time, so later price changes don't alter what this patient pays.
+    service_id = Column(Integer, ForeignKey("services.id"), nullable=True)
+    price = Column(Integer, nullable=True)
 
     patient = relationship(
         "User", back_populates="appointments_as_patient", foreign_keys=[patient_id]
     )
     doctor = relationship("Doctor", back_populates="appointments")
+    service = relationship("Service")
     medical_record = relationship(
         "MedicalRecord", back_populates="appointment", uselist=False
     )

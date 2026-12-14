@@ -1,0 +1,73 @@
+<div class="topline">
+  <span class="eyebrow">مدیریت کلینیک</span>
+  <h2>تنظیمات سایت</h2>
+  <p class="text-muted">نوع سایت و اطلاعاتی که بیماران در صفحه اصلی می‌بینند.</p>
+</div>
+
+<form class="settings" (ngSubmit)="save()">
+  <section class="card">
+    <h3>نوع سایت</h3>
+    <div class="modes">
+      @for (option of modes; track option.value) {
+        <button
+          type="button"
+          class="mode"
+          [class.selected]="mode() === option.value"
+          (click)="pickMode(option.value)"
+        >
+          <span class="radio">@if (mode() === option.value) { <app-icon name="check" [size]="14" /> }</span>
+          <span class="mode-title">{{ option.title }}</span>
+          <span class="mode-text">{{ option.text }}</span>
+        </button>
+      }
+    </div>
+
+    @if (mode() === 'single_doctor') {
+      <div class="field single-doctor">
+        <label for="primary">پزشک صاحب مطب</label>
+        <select id="primary" name="primary" [ngModel]="primaryDoctorId()" (ngModelChange)="primaryDoctorId.set($event)">
+          @for (d of doctors(); track d.id) {
+            <option [ngValue]="d.id">{{ d.user.full_name }} — {{ d.specialty.name }}</option>
+          }
+        </select>
+        <p class="hint">
+          صفحه اصلی سایت به معرفی این پزشک و خدماتش تبدیل می‌شود.
+          خدمات را از صفحه <a routerLink="/admin/services">خدمات</a> تعریف کنید.
+        </p>
+      </div>
+    }
+  </section>
+
+  <section class="card">
+    <h3>اطلاعات نمایش داده‌شده</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="name">{{ mode() === 'single_doctor' ? 'نام مطب / سایت' : 'نام کلینیک' }}</label>
+        <input id="name" name="name" type="text" [ngModel]="clinicName()" (ngModelChange)="clinicName.set($event)" />
+      </div>
+      <div class="field">
+        <label for="tagline">شعار یا معرفی یک‌خطی (اختیاری)</label>
+        <input id="tagline" name="tagline" type="text" [ngModel]="tagline()" (ngModelChange)="tagline.set($event)" />
+      </div>
+      <div class="field">
+        <label for="phone">تلفن (اختیاری)</label>
+        <input id="phone" name="phone" type="text" dir="ltr" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+      </div>
+      <div class="field">
+        <label for="address">آدرس (اختیاری)</label>
+        <input id="address" name="address" type="text" [ngModel]="address()" (ngModelChange)="address.set($event)" />
+      </div>
+      <div class="field wide">
+        <label for="about">درباره (اختیاری)</label>
+        <textarea id="about" name="about" rows="5" [ngModel]="about()" (ngModelChange)="about.set($event)"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <div class="save-bar">
+    <a routerLink="/home" target="_blank" class="btn-outline-muted">مشاهده سایت</a>
+    <button type="submit" class="btn-primary" [disabled]="saving() || !clinicName().trim()">
+      {{ saving() ? 'در حال ذخیره...' : 'ذخیره تنظیمات' }}
+    </button>
+  </div>
+</form>

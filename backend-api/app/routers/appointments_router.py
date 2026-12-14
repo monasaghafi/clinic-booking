@@ -8,6 +8,7 @@ from app.database import get_db
 from app import models, schemas, auth
 from app import notifications
 from app.availability import free_slots
+from app.clinic import get_bookable_service
 
 router = APIRouter(prefix="/appointments", tags=["Appointments"])
 
@@ -23,7 +24,10 @@ def book_appointment(
     if not doctor or not doctor.user.is_active:
         raise HTTPException(status_code=404, detail="Doctor not found")
 
-    duration = doctor.visit_duration_minutes
+    # A service sets its own length and price; a plain visit uses the doctor's.
+    service = get_bookable_service(db, doctor, payload.service_id)
+    duration = service.effective_duration if service else doctor.visit_duration_minutes
+    price = service.effective_price if service else doctor.visit_price
 
     # Compare as naive local time, the same way slots are generated.
     scheduled_at = payload.scheduled_at.replace(tzinfo=None, second=0, microsecond=0)
@@ -35,7 +39,7 @@ def book_appointment(
     # inside the doctor's working hours, aligned to the visit length, and not
     # overlapping another (non-cancelled) appointment. This is also what
     # prevents double-booking.
-    free_starts = {start for start, _ in free_slots(db, doctor, scheduled_at.date())}
+    free_starts = {start for start, _ in free_slots(db, doctor, scheduled_at.date(), duration_minutes=duration)}
     if scheduled_at not in free_starts:
         is_taken = (
             db.query(models.Appointment)
@@ -57,6 +61,8 @@ def book_appointment(
         doctor_id=payload.doctor_id,
         scheduled_at=scheduled_at,
         duration_minutes=duration,
+        service_id=service.id if service else None,
+        price=price,
         reason=payload.reason,
         status=models.AppointmentStatus.pending,
     )

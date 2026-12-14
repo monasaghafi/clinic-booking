@@ -6,7 +6,7 @@ import { Router, provideRouter } from '@angular/router';
 import { PaymentComponent } from './payment.component';
 import { BookingFlowService } from './booking-flow.service';
 import { environment } from '../../../environments/environment';
-import { makeDoctor, makeUser } from '../../testing';
+import { makeDoctor, makeService, makeUser } from '../../testing';
 
 describe('PaymentComponent', () => {
   let fixture: ComponentFixture<PaymentComponent>;
@@ -84,5 +84,25 @@ describe('PaymentComponent', () => {
     http.expectOne(`${environment.apiUrl}/appointments`)
       .flush({ detail: 'taken' }, { status: 409, statusText: 'Conflict' });
     expect(component.submitting()).toBeFalse();
+  });
+
+  it('books the chosen service and charges its price', () => {
+    const service = makeService({ effective_price: 1200000 });
+    TestBed.inject(BookingFlowService).service.set(service);
+    expect(component.amount()).toBe(1200000);
+    component.selectPayMethod('clinic');
+    component.submit();
+    const req = http.expectOne(`${environment.apiUrl}/appointments`);
+    expect(req.request.body.service_id).toBe(service.id);
+    req.flush(appointment);
+  });
+
+  it('a plain visit sends no service and uses the doctor price', () => {
+    expect(component.amount()).toBe(doctor.visit_price);
+    component.selectPayMethod('clinic');
+    component.submit();
+    const req = http.expectOne(`${environment.apiUrl}/appointments`);
+    expect(req.request.body.service_id).toBeUndefined();
+    req.flush(appointment);
   });
 });

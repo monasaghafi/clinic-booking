@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
 import { RailNavComponent, RailNavItem } from '../../shared/rail-nav/rail-nav.component';
 import { TopbarComponent } from '../../shared/topbar/topbar.component';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 const CRUMB_BY_SEGMENT: Record<string, string> = {
   doctors: 'پزشکان کلینیک',
@@ -25,6 +26,7 @@ const CRUMB_BY_SEGMENT: Record<string, string> = {
 export class PatientShellComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly clinic = inject(ClinicSettingsService);
 
   readonly navItems: RailNavItem[] = [
     { label: 'رزرو نوبت', icon: 'doctors', route: ['/patient', 'doctors'] },
@@ -51,6 +53,9 @@ export class PatientShellComponent {
 
   private crumbForUrl(url: string): string {
     const segment = url.split('?')[0].split('/')[2] ?? 'doctors';
+    if (segment === 'doctors' && this.clinic.isSingleDoctor()) {
+      return 'رزرو نوبت';
+    }
     return CRUMB_BY_SEGMENT[segment] ?? 'پزشکان کلینیک';
   }
 }

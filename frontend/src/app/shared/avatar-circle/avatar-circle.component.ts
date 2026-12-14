@@ -25,7 +25,11 @@ export class AvatarCircleComponent {
   readonly size = input<number>(46);
 
   readonly initials = computed(() => {
-    const parts = this.name().trim().split(/\s+/).filter(Boolean);
+    // Titles like "دکتر" / "Dr." are not part of the initials.
+    const parts = this.name()
+      .trim()
+      .split(/\s+/)
+      .filter((part) => part && !/^(دکتر|dr\.?)$/i.test(part));
     if (parts.length === 0) return '';
     if (parts.length === 1) return parts[0].slice(0, 2);
     return `${parts[0][0]}${parts[1][0]}`;

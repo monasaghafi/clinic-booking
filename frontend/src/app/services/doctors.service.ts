@@ -8,7 +8,9 @@ import {
   DoctorProfileUpdatePayload,
   Schedule,
   ScheduleCreatePayload,
-  ScheduleUpdatePayload
+  ScheduleUpdatePayload,
+  Service,
+  ServicePayload
 } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
@@ -27,9 +29,12 @@ export class DoctorsService {
     return this.http.get<Doctor>(`${environment.apiUrl}/doctors/${id}`);
   }
 
-  getAvailability(doctorId: number, targetDate: string): Observable<AvailableSlot[]> {
-    // targetDate format: 'YYYY-MM-DD'
-    const params = new HttpParams().set('target_date', targetDate);
+  getAvailability(doctorId: number, targetDate: string, serviceId?: number | null): Observable<AvailableSlot[]> {
+    // targetDate format: 'YYYY-MM-DD'. With a service, slots are sized for it.
+    let params = new HttpParams().set('target_date', targetDate);
+    if (serviceId) {
+      params = params.set('service_id', serviceId);
+    }
     return this.http.get<AvailableSlot[]>(
       `${environment.apiUrl}/doctors/${doctorId}/availability`,
       { params }
@@ -59,5 +64,26 @@ export class DoctorsService {
 
   deleteMySchedule(scheduleId: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/doctors/me/schedules/${scheduleId}`);
+  }
+
+  /** Public: the active services a patient can book with this doctor. */
+  listServices(doctorId: number): Observable<Service[]> {
+    return this.http.get<Service[]>(`${environment.apiUrl}/doctors/${doctorId}/services`);
+  }
+
+  listMyServices(): Observable<Service[]> {
+    return this.http.get<Service[]>(`${environment.apiUrl}/doctors/me/services`);
+  }
+
+  addMyService(payload: ServicePayload): Observable<Service> {
+    return this.http.post<Service>(`${environment.apiUrl}/doctors/me/services`, payload);
+  }
+
+  updateMyService(serviceId: number, payload: ServicePayload): Observable<Service> {
+    return this.http.patch<Service>(`${environment.apiUrl}/doctors/me/services/${serviceId}`, payload);
+  }
+
+  deleteMyService(serviceId: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/doctors/me/services/${serviceId}`);
   }
 }

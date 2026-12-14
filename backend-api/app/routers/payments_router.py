@@ -47,11 +47,15 @@ def initiate_payment(
         raise HTTPException(status_code=400, detail="This appointment is already paid")
 
     gateway = payments_service.gateway
-    amount = appointment.doctor.visit_price
+    # The price fixed at booking time (older appointments have none stored).
+    amount = appointment.price if appointment.price is not None else appointment.doctor.visit_price
     try:
         result = gateway.initiate_payment(
             amount=amount,
-            description=f"ویزیت {appointment.doctor.user.full_name} - نوبت #{appointment.id}",
+            description=(
+                f"{appointment.service.name if appointment.service else 'ویزیت'} "
+                f"{appointment.doctor.user.full_name} - نوبت #{appointment.id}"
+            ),
             callback_url=payments_service.PAYMENT_CALLBACK_URL,
             mobile=current_user.phone,
             email=current_user.email,

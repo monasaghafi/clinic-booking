@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 @Component({
   selector: 'app-register',
@@ -15,6 +16,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);
+  readonly clinic = inject(ClinicSettingsService);
   private readonly router = inject(Router);
 
   readonly fullName = signal('');

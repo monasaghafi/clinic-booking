@@ -15,7 +15,7 @@
           <div class="appt-date text-mono">{{ appointment.scheduled_at | date: 'yyyy/MM/dd' }}<br />{{ appointment.scheduled_at | date: 'HH:mm' }}</div>
           <div>
             <div class="doc-name">{{ doctorFor(appointment)?.user?.full_name }}</div>
-            <div class="doc-spec">{{ doctorFor(appointment)?.specialty?.name }}</div>
+            <div class="doc-spec">{{ appointment.service?.name ?? doctorFor(appointment)?.specialty?.name }}</div>
           </div>
         </div>
         <div class="appt-right">

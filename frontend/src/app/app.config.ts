@@ -5,6 +5,7 @@ import { HttpInterceptorFn, provideHttpClient, withInterceptors } from '@angular
 import { routes } from './app.routes';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { provideSessionRestore } from './core/session-restore';
+import { provideClinicSettings } from './services/clinic-settings.service';
 import { mockBackendInterceptor } from './demo/mock-backend.interceptor';
 import { environment } from '../environments/environment';
 
@@ -21,6 +22,7 @@ export const appConfig: ApplicationConfig = {
       ? provideRouter(routes, withComponentInputBinding(), withHashLocation())
       : provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors(interceptors)),
-    provideSessionRestore()
+    provideSessionRestore(),
+    provideClinicSettings()
   ]
 };

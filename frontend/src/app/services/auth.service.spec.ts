@@ -72,4 +72,12 @@ describe('AuthService', () => {
     expect(req.request.headers.has('Authorization')).toBeFalse();
     req.flush(makeUser());
   });
+
+  it('reads a token saved by an earlier visit (survives a page reload)', () => {
+    localStorage.setItem('clinic_access_token', 'saved-token');
+    expect(service.getToken()).toBe('saved-token');
+    service.logout();
+    expect(localStorage.getItem('clinic_access_token')).toBeNull();
+    expect(service.getToken()).toBeNull();
+  });
 });

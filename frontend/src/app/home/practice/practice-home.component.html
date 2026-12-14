@@ -1,0 +1,162 @@
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" routerLink="/home">
+      <span class="brand-mark"><app-icon name="plus" [size]="20" /></span>
+      <span>{{ settings().clinic_name }}</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">درباره</a>
+      <a href="#services">خدمات</a>
+      @if (settings().address || settings().phone) {
+        <a href="#contact">تماس</a>
+      }
+    </nav>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn-ghost">ورود</a>
+      <button type="button" class="btn-primary" (click)="book()">رزرو نوبت</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="badge">{{ doctor().specialty.name }}</span>
+      <h1>{{ doctor().user.full_name }}</h1>
+      @if (settings().tagline) {
+        <p class="tagline">{{ settings().tagline }}</p>
+      }
+      @if (doctor().bio) {
+        <p class="lead">{{ doctor().bio }}</p>
+      }
+      <div class="hero-actions">
+        <button type="button" class="btn-hero" (click)="book()">رزرو نوبت آنلاین</button>
+        <a href="#services" class="btn-hero-ghost">مشاهده خدمات</a>
+      </div>
+      <dl class="stats">
+        <div><dt>{{ services().length || '—' }}</dt><dd>خدمت قابل رزرو</dd></div>
+        <div><dt>{{ startingPrice() | number }}</dt><dd>شروع قیمت (تومان)</dd></div>
+        <div><dt>۲۴/۷</dt><dd>رزرو آنلاین</dd></div>
+      </dl>
+    </div>
+
+    <aside class="profile-card">
+      <div class="portrait">
+        @if (doctor().user.avatar_url) {
+          <img [src]="doctor().user.avatar_url" [alt]="doctor().user.full_name" />
+        } @else {
+          <app-avatar-circle [name]="doctor().user.full_name" [size]="112" />
+        }
+      </div>
+      <strong>{{ doctor().user.full_name }}</strong>
+      <span class="profile-spec">{{ doctor().specialty.name }}</span>
+      <ul class="profile-facts">
+        <li><app-icon name="clock" [size]="18" /> ویزیت {{ doctor().visit_duration_minutes }} دقیقه‌ای</li>
+        @if (settings().phone) {
+          <li><app-icon name="phone" [size]="18" /> <span dir="ltr">{{ settings().phone }}</span></li>
+        }
+        @if (settings().address) {
+          <li><app-icon name="pin" [size]="18" /> {{ settings().address }}</li>
+        }
+      </ul>
+      <button type="button" class="btn-profile" (click)="book()">انتخاب زمان نوبت</button>
+    </aside>
+  </div>
+</section>
+
+@if (about()) {
+  <section class="section about" id="about">
+    <div class="wrap about-inner">
+      <div>
+        <span class="eyebrow">درباره پزشک</span>
+        <h2>آشنایی با {{ doctor().user.full_name }}</h2>
+      </div>
+      <p class="about-text">{{ about() }}</p>
+    </div>
+  </section>
+}
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="topline">
+      <span class="eyebrow">خدمات مطب</span>
+      <h2>خدمت مورد نظرتان را انتخاب کنید</h2>
+      <p class="text-muted">مدت و هزینه هر خدمت مشخص است؛ نوبت را مستقیم برای همان خدمت رزرو کنید.</p>
+    </div>
+
+    @if (loading()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else if (services().length === 0) {
+      <article class="service-card single">
+        <h3>ویزیت {{ doctor().specialty.name }}</h3>
+        <div class="service-meta">
+          <span><app-icon name="clock" [size]="16" /> {{ doctor().visit_duration_minutes }} دقیقه</span>
+          <span class="price">{{ doctor().visit_price | number }} <small>تومان</small></span>
+        </div>
+        <button type="button" class="btn-book" (click)="book()">رزرو نوبت</button>
+      </article>
+    } @else {
+      <div class="grid">
+        @for (service of services(); track service.id; let i = $index) {
+          <article class="service-card">
+            <span class="service-index">{{ i + 1 }}</span>
+            <h3>{{ service.name }}</h3>
+            @if (service.description) {
+              <p>{{ service.description }}</p>
+            }
+            <div class="service-meta">
+              <span><app-icon name="clock" [size]="16" /> {{ service.effective_duration }} دقیقه</span>
+              <span class="price">{{ service.effective_price | number }} <small>تومان</small></span>
+            </div>
+            <button type="button" class="btn-book" (click)="book(service)">رزرو این خدمت</button>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="highlights">
+  <div class="wrap highlights-inner">
+    @for (item of highlights; track item.title) {
+      <div class="highlight">
+        <span class="tick"><app-icon name="check" [size]="18" /></span>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (settings().address || settings().phone) {
+  <section class="section contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <span class="eyebrow">آدرس و تماس</span>
+        <h2>مطب {{ doctor().user.full_name }}</h2>
+        <ul class="contact-list">
+          @if (settings().address) {
+            <li><app-icon name="pin" [size]="20" /> {{ settings().address }}</li>
+          }
+          @if (settings().phone) {
+            <li><app-icon name="phone" [size]="20" /> <span dir="ltr">{{ settings().phone }}</span></li>
+          }
+        </ul>
+      </div>
+      <div class="cta-box">
+        <h3>آماده‌اید نوبت بگیرید؟</h3>
+        <p>چند ثانیه بیشتر طول نمی‌کشد.</p>
+        <button type="button" class="btn-hero" (click)="book()">رزرو نوبت آنلاین</button>
+      </div>
+    </div>
+  </section>
+}
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© {{ settings().clinic_name }}</span>
+    <span>نوبت‌دهی آنلاین، پرداخت امن و پرونده پزشکی</span>
+  </div>
+</footer>

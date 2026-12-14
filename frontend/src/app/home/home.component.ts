@@ -8,6 +8,10 @@ import { Doctor, Specialty } from '../models/models';
 import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
 import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
 import { IconComponent } from '../shared/icon/icon.component';
+import { ClinicSettingsService } from '../services/clinic-settings.service';
+import { PracticeHomeComponent } from './practice/practice-home.component';
+import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
+import { environment } from '../../environments/environment';
 
 const ALL_SPECIALTIES = -1;
 
@@ -20,7 +24,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink],
+  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -28,6 +32,8 @@ export class HomeComponent {
   private readonly authService = inject(AuthService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
+  readonly clinic = inject(ClinicSettingsService);
+  readonly isDemo = environment.demo;
 
   readonly loading = signal(true);
   readonly doctors = signal<Doctor[]>([]);
@@ -66,6 +72,7 @@ export class HomeComponent {
       return;
     }
 
+    // Loaded even in single-doctor mode: cheap, and the demo can switch modes live.
     this.doctorsService.listDoctors().subscribe((doctors) => {
       this.doctors.set(doctors);
       this.loading.set(false);

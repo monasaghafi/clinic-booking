@@ -11,6 +11,8 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 export class TicketCardComponent {
   readonly doctorName = input.required<string>();
   readonly specialtyName = input.required<string>();
+  /** Label for specialtyName: "تخصص", or "خدمت" when it holds a booked service. */
+  readonly detailLabel = input<string>('تخصص');
   readonly scheduledAt = input.required<string>();
   readonly price = input.required<number>();
   readonly paid = input.required<boolean>();

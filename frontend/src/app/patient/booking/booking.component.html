@@ -1,25 +1,55 @@
-<a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+@if (!clinic.isSingleDoctor()) {
+  <a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+}
 
 <div class="booking-doc card">
   <app-avatar-circle [name]="doctor().user.full_name" [size]="52" />
   <div>
     <div class="doc-name">{{ doctor().user.full_name }}</div>
-    <div class="doc-spec">{{ doctor().specialty.name }} · {{ doctor().visit_duration_minutes }} دقیقه</div>
+    <div class="doc-spec">
+      {{ doctor().specialty.name }}
+      @if (!needsService()) { · {{ doctor().visit_duration_minutes }} دقیقه }
+    </div>
   </div>
 </div>
 
-<h3>تاریخ را انتخاب کنید</h3>
+@if (needsService()) {
+  <h3><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h3>
+  <div class="services">
+    @for (service of services(); track service.id) {
+      <button
+        type="button"
+        class="service"
+        [class.selected]="selectedService()?.id === service.id"
+        (click)="pickService(service)"
+      >
+        <span class="service-name">{{ service.name }}</span>
+        @if (service.description) {
+          <span class="service-desc">{{ service.description }}</span>
+        }
+        <span class="service-meta">
+          <span>{{ service.effective_duration }} دقیقه</span>
+          <span class="service-price">{{ service.effective_price | number }} تومان</span>
+        </span>
+      </button>
+    }
+  </div>
+}
+
+<h3>@if (needsService()) { <span class="step-no">۲</span> } تاریخ را انتخاب کنید</h3>
 <app-date-chip-strip [dates]="dates" [selected]="selectedDate()" (selectedChange)="pickDate($event)" />
 
-<h3>ساعت را انتخاب کنید</h3>
-@if (loadingSlots()) {
+<h3>@if (needsService()) { <span class="step-no">۳</span> } ساعت را انتخاب کنید</h3>
+@if (needsService() && !selectedService()) {
+  <p class="text-muted">اول خدمت مورد نظر را انتخاب کنید تا ساعت‌های خالی نمایش داده شود.</p>
+} @else if (loadingSlots() || loadingServices()) {
   <p class="text-muted">در حال بارگذاری...</p>
 } @else {
   <app-slot-grid [slots]="slots()" [selected]="selectedSlot()" (selectedChange)="pickSlot($event)" />
 }
 
 <div class="reason-box">
-  <label for="reason">علت مراجعه (اختیاری)</label>
+  <label for="reason">توضیحات یا علت مراجعه (اختیاری)</label>
   <textarea
     id="reason"
     rows="3"
@@ -30,7 +60,7 @@
 
 <div class="confirm-bar">
   <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
-  <button type="button" class="btn-primary" [disabled]="!selectedSlot()" (click)="goToPayment()">
+  <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">
     ادامه و پرداخت
   </button>
 </div>

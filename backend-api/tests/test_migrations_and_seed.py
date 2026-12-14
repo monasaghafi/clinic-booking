@@ -34,21 +34,24 @@ def test_migrations_build_the_same_schema_as_the_models(tmp_path):
 
 
 def test_old_create_all_database_is_upgraded(tmp_path):
-    # A database made by the old create_all() has no reminder_sent_at column
+    # A database made by the old create_all() has the baseline (0001) tables
     # and no alembic_version table.
     out = run(
         "from sqlalchemy import inspect, text\n"
-        "from app.database import engine, Base\n"
-        "import app.models\n"
-        "Base.metadata.create_all(engine)\n"
+        "from alembic import command\n"
+        "from app.database import engine\n"
+        "from app.migrations import alembic_config, run_migrations\n"
+        "command.upgrade(alembic_config(), '0001')\n"
         "with engine.begin() as c:\n"
-        "    c.execute(text('ALTER TABLE appointments DROP COLUMN reminder_sent_at'))\n"
-        "from app.migrations import run_migrations\n"
+        "    c.execute(text('DROP TABLE alembic_version'))\n"
         "run_migrations()\n"
-        "print([c['name'] for c in inspect(engine).get_columns('appointments')])\n",
+        "i = inspect(engine)\n"
+        "print([c['name'] for c in i.get_columns('appointments')], i.get_table_names())\n",
         f"sqlite:///{tmp_path}/old.db",
     )
     assert "reminder_sent_at" in out
+    assert "service_id" in out
+    assert "clinic_settings" in out
 
 
 def test_seed_is_idempotent(tmp_path):
@@ -60,10 +63,11 @@ def test_seed_is_idempotent(tmp_path):
         "from app import models\n"
         "db = SessionLocal()\n"
         "print(db.query(models.User).filter_by(role=models.UserRole.admin).count(),"
-        " db.query(models.Doctor).count(), db.query(models.Specialty).count())\n",
+        " db.query(models.Doctor).count(), db.query(models.Specialty).count(),"
+        " db.query(models.Service).count())\n",
         url,
     )
-    assert out.split() == ["1", "4", "4"]
+    assert out.split() == ["1", "4", "4", "8"]
 
 
 def test_seed_emails_are_valid_for_the_api():

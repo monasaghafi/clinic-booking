@@ -16,6 +16,10 @@ export const doctorRoutes: Routes = [
           import('./appointments/doctor-appointments.component').then((m) => m.DoctorAppointmentsComponent)
       },
       {
+        path: 'services',
+        loadComponent: () => import('./services/doctor-services.component').then((m) => m.DoctorServicesComponent)
+      },
+      {
         path: 'profile',
         loadComponent: () => import('./profile/doctor-profile.component').then((m) => m.DoctorProfileComponent)
       },

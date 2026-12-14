@@ -114,6 +114,15 @@ clinic-booking/
 - The patient is redirected to ZarinPal's payment page, comes back to `/patient/payment/callback`, and the backend verifies the payment (codes 100/101) before confirming the appointment
 - With `ZARINPAL_SANDBOX=true` (default) any 36-character merchant id works and no real money moves. Going live: set your real merchant id, `ZARINPAL_SANDBOX=false`, and a public `PAYMENT_CALLBACK_URL`
 
+### Clinic or single-doctor practice (done, chosen by the admin)
+- **Admin → تنظیمات سایت** picks the site type:
+  - `multi_doctor` (default): a clinic with several doctors; patients pick a doctor, then a time
+  - `single_doctor`: one doctor's own practice; the home page becomes that doctor's page (bio, about, services with prices, address/phone) and patients go straight to booking with them
+- The same page sets the name, tagline, about text, address and phone shown on the site
+- **Services**: each doctor can offer several bookable services, each with its own duration and price (empty = the doctor's regular visit duration/price). Managed by the admin (**خدمات**) or the doctor (**خدمات من**)
+- When a doctor has services, the patient chooses one first; free slots are sized to that service's duration, and its price is fixed on the appointment at booking time (later price changes don't affect it)
+- A service that was already booked is deactivated instead of deleted, so appointment history keeps its name
+
 ### Tests (done)
 - Backend: pytest suite covering every router, including the access-control edge cases, booking rules, payments (mock and a faked ZarinPal), reminders, migrations and the seed script. Also passes against PostgreSQL (`TEST_DATABASE_URL=postgresql://...` pointing at a disposable database)
 - Frontend: Jasmine/Karma unit tests for the auth service, interceptor, guards, payment flow and the gateway callback page
@@ -257,10 +266,15 @@ Every setting is listed with its default in `backend-api/.env.example`. The main
 | POST | `/auth/login` | Public | Login, returns JWT |
 | GET | `/auth/me` | Authenticated | Current user info |
 | GET | `/doctors` | Public | List doctors (optional `specialty_id` filter) |
-| GET | `/doctors/{id}/availability` | Public | Free slots for a doctor on a given date |
+| GET | `/doctors/{id}/availability` | Public | Free slots for a doctor on a given date (optional `service_id` sizes them for a service) |
+| GET | `/doctors/{id}/services` | Public | Active services a patient can book with this doctor |
+| GET/POST/PATCH/DELETE | `/doctors/me/services` | Doctor | Manage own services |
+| GET | `/settings` | Public | Site settings: mode (`multi_doctor`/`single_doctor`), name, contact info, the practice's doctor |
+| PUT | `/admin/settings` | Admin | Change the site settings |
+| GET/POST/PATCH/DELETE | `/admin/services` | Admin | Manage any doctor's services |
 | PATCH | `/doctors/me` | Doctor | Edit own clinical profile (bio, visit duration/price) |
 | GET/POST/PATCH/DELETE | `/doctors/me/schedules` | Doctor | Manage own weekly hours |
-| POST | `/appointments` | Patient | Book an appointment |
+| POST | `/appointments` | Patient | Book an appointment (optional `service_id`) |
 | GET | `/appointments/me` | Patient | My appointments |
 | GET | `/appointments/doctor-view` | Doctor | Appointments for the logged-in doctor |
 | POST | `/appointments/{id}/cancel` | Patient/Doctor/Admin | Cancel an appointment (own only, admin any) |

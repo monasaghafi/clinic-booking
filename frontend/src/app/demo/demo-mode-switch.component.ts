@@ -1,0 +1,77 @@
+import { Component, inject, signal } from '@angular/core';
+
+import { ClinicSettingsService } from '../services/clinic-settings.service';
+import { setDemoClinicMode } from './mock-backend.interceptor';
+
+/** Demo build only: a floating switch to preview both site types. */
+@Component({
+  selector: 'app-demo-mode-switch',
+  standalone: true,
+  template: `
+    <div class="switch" role="group" aria-label="نوع سایت در نسخه دمو">
+      <span class="label">نسخه دمو · نوع سایت:</span>
+      <button type="button" [class.on]="!clinic.isSingleDoctor()" [disabled]="busy()" (click)="pick('multi_doctor')">
+        کلینیک چند پزشکی
+      </button>
+      <button type="button" [class.on]="clinic.isSingleDoctor()" [disabled]="busy()" (click)="pick('single_doctor')">
+        مطب تک‌پزشک
+      </button>
+    </div>
+  `,
+  styles: [
+    `
+      .switch {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+        border-radius: 100px;
+        background: #0f172a;
+        box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .label {
+        color: rgba(255, 255, 255, 0.6);
+        padding: 0 10px;
+      }
+      button {
+        border: 0;
+        border-radius: 100px;
+        padding: 8px 14px;
+        font: inherit;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        background: transparent;
+        cursor: pointer;
+      }
+      button.on {
+        background: #fff;
+        color: #073b42;
+      }
+      @media (max-width: 560px) {
+        .label {
+          display: none;
+        }
+      }
+    `
+  ]
+})
+export class DemoModeSwitchComponent {
+  readonly clinic = inject(ClinicSettingsService);
+  readonly busy = signal(false);
+
+  pick(mode: 'multi_doctor' | 'single_doctor'): void {
+    setDemoClinicMode(mode);
+    this.busy.set(true);
+    this.clinic.load().subscribe(() => {
+      this.busy.set(false);
+      window.scrollTo({ top: 0 });
+    });
+  }
+}

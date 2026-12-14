@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { doctorResolver } from './booking/doctor.resolver';
+import { singleDoctorRedirectGuard } from '../guards/single-doctor.guard';
 
 export const patientRoutes: Routes = [
   {
@@ -10,6 +11,7 @@ export const patientRoutes: Routes = [
       { path: '', redirectTo: 'doctors', pathMatch: 'full' },
       {
         path: 'doctors',
+        canActivate: [singleDoctorRedirectGuard],
         loadComponent: () => import('./doctors/doctors-list.component').then((m) => m.DoctorsListComponent)
       },
       {

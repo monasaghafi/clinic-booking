@@ -28,6 +28,8 @@ export class PaymentComponent implements OnInit {
 
   readonly slot = computed(() => this.bookingFlow.slot());
   readonly payMethod = computed(() => this.bookingFlow.payMethod());
+  readonly service = computed(() => this.bookingFlow.service());
+  readonly amount = computed(() => this.service()?.effective_price ?? this.doctor().visit_price);
 
   ngOnInit(): void {
     if (!this.slot() || this.bookingFlow.doctor()?.id !== this.doctor().id) {
@@ -52,7 +54,8 @@ export class PaymentComponent implements OnInit {
       .bookAppointment({
         doctor_id: this.doctor().id,
         scheduled_at: slot.start,
-        reason: this.bookingFlow.reason() || undefined
+        reason: this.bookingFlow.reason() || undefined,
+        service_id: this.service()?.id
       })
       .pipe(
         switchMap((appointment) => {

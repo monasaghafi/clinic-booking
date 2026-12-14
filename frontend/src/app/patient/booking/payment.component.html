@@ -1,19 +1,25 @@
 <a class="back-link" (click)="router.navigate(['/patient','doctors', doctor().id])">← بازگشت</a>
 
-<h2 class="text-display">پرداخت هزینه ویزیت</h2>
+<h2 class="text-display">{{ service() ? 'پرداخت هزینه ' + service()!.name : 'پرداخت هزینه ویزیت' }}</h2>
 
 <div class="pay-summary card">
   <div class="ps-row">
     <span>پزشک</span>
     <span>{{ doctor().user.full_name }}</span>
   </div>
+  @if (service(); as chosen) {
+    <div class="ps-row">
+      <span>خدمت</span>
+      <span>{{ chosen.name }} ({{ chosen.effective_duration }} دقیقه)</span>
+    </div>
+  }
   <div class="ps-row">
     <span>زمان نوبت</span>
     <span class="text-mono">{{ slot()?.start | date: 'yyyy/MM/dd HH:mm' }}</span>
   </div>
   <div class="ps-row total">
     <span>مبلغ قابل پرداخت</span>
-    <span class="text-mono">{{ doctor().visit_price | number }} تومان</span>
+    <span class="text-mono">{{ amount() | number }} تومان</span>
   </div>
 </div>
 

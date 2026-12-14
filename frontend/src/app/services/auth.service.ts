@@ -12,7 +12,7 @@ let memoryToken: string | null = null;
 const tokenStore = {
   get(): string | null {
     try {
-      return tokenStore.get();
+      return localStorage.getItem(TOKEN_KEY);
     } catch {
       return memoryToken;
     }
@@ -28,7 +28,7 @@ const tokenStore = {
   clear(): void {
     memoryToken = null;
     try {
-      tokenStore.clear();
+      localStorage.removeItem(TOKEN_KEY);
     } catch {
       /* memory only */
     }

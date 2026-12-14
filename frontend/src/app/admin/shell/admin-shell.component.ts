@@ -12,6 +12,8 @@ const CRUMB_BY_SEGMENT: Record<string, string> = {
   specialties: 'تخصص‌ها',
   doctors: 'پزشکان',
   appointments: 'همه‌ی نوبت‌ها',
+  services: 'خدمات',
+  settings: 'تنظیمات سایت',
   profile: 'پروفایل ادمین',
   notifications: 'اعلان‌ها'
 };
@@ -31,7 +33,9 @@ export class AdminShellComponent {
     { label: 'داشبورد', icon: 'chart', route: ['/admin', 'dashboard'] },
     { label: 'تخصص‌ها', icon: 'tag', route: ['/admin', 'specialties'] },
     { label: 'پزشکان', icon: 'doctors', route: ['/admin', 'doctors'] },
+    { label: 'خدمات', icon: 'services', route: ['/admin', 'services'] },
     { label: 'نوبت‌ها', icon: 'appointments', route: ['/admin', 'appointments'] },
+    { label: 'تنظیمات سایت', icon: 'settings', route: ['/admin', 'settings'] },
     { label: 'پروفایل', icon: 'profile', route: ['/admin', 'profile'] }
   ];
 

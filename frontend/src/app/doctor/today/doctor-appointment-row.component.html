@@ -2,6 +2,9 @@
   <div class="timeline-time text-mono">{{ appointment().scheduled_at | date: 'yyyy/MM/dd HH:mm' }}</div>
   <div class="timeline-name">
     {{ appointment().patient.full_name }}
+    @if (appointment().service) {
+      <span class="timeline-service">{{ appointment().service!.name }}</span>
+    }
     @if (appointment().reason) {
       <div class="timeline-reason">{{ appointment().reason }}</div>
     }

@@ -6,7 +6,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app import models, schemas, auth
+from app import clinic, models, schemas, auth
 
 router = APIRouter(
     prefix="/admin",
@@ -217,6 +217,49 @@ def delete_schedule(doctor_id: int, schedule_id: int, db: Session = Depends(get_
 
     db.delete(schedule)
     db.commit()
+
+
+@router.get("/services", response_model=List[schemas.ServiceOut])
+def list_services(doctor_id: Optional[int] = None, db: Session = Depends(get_db)):
+    query = db.query(models.Service)
+    if doctor_id is not None:
+        query = query.filter(models.Service.doctor_id == doctor_id)
+    return query.order_by(
+        models.Service.doctor_id, models.Service.sort_order, models.Service.id
+    ).all()
+
+
+@router.post("/services", response_model=schemas.ServiceOut, status_code=201)
+def create_service(payload: schemas.ServiceAdminCreate, db: Session = Depends(get_db)):
+    if db.get(models.Doctor, payload.doctor_id) is None:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+    service = models.Service(**payload.model_dump())
+    db.add(service)
+    db.commit()
+    db.refresh(service)
+    return service
+
+
+@router.patch("/services/{service_id}", response_model=schemas.ServiceOut)
+def update_service(
+    service_id: int, payload: schemas.ServiceUpdate, db: Session = Depends(get_db)
+):
+    service = db.get(models.Service, service_id)
+    if service is None:
+        raise HTTPException(status_code=404, detail="Service not found")
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(service, field, value)
+    db.commit()
+    db.refresh(service)
+    return service
+
+
+@router.delete("/services/{service_id}", status_code=204)
+def delete_service(service_id: int, db: Session = Depends(get_db)):
+    service = db.get(models.Service, service_id)
+    if service is None:
+        raise HTTPException(status_code=404, detail="Service not found")
+    clinic.delete_service(db, service)
 
 
 @router.get("/appointments", response_model=List[schemas.AppointmentOut])

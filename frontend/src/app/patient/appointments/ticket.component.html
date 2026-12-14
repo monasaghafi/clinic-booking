@@ -10,9 +10,10 @@
 
     <app-ticket-card
       [doctorName]="doctor()!.user.full_name"
-      [specialtyName]="doctor()!.specialty.name"
+      [specialtyName]="appointment()!.service?.name ?? doctor()!.specialty.name"
+      [detailLabel]="appointment()!.service ? 'خدمت' : 'تخصص'"
       [scheduledAt]="appointment()!.scheduled_at"
-      [price]="doctor()!.visit_price"
+      [price]="appointment()!.price ?? doctor()!.visit_price"
       [paid]="payment()?.status === 'paid'"
       [code]="'APT-' + appointment()!.id"
     />

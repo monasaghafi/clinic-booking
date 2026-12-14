@@ -75,6 +75,23 @@ DEMO_DOCTORS = [
     ),
 ]
 
+# Bookable services per demo doctor: (name, description, minutes or None, price or None).
+# None means "same as the doctor's regular visit".
+DEMO_SERVICES = {
+    "dr.ahmadi@clinic.example": [
+        ("ویزیت تخصصی قلب", "معاینه، بررسی سوابق و تجویز درمان", None, None),
+        ("اکوکاردیوگرافی", "بررسی ساختار و عملکرد قلب با سونوگرافی", 45, 1200000),
+        ("نوار قلب (ECG)", "ثبت فعالیت الکتریکی قلب", 15, 250000),
+        ("تست ورزش", "بررسی عملکرد قلب هنگام فعالیت", 60, 1500000),
+    ],
+    "dr.karimi@clinic.example": [
+        ("ویزیت پوست و مو", "معاینه و مشاوره درمانی", None, None),
+        ("لیزر موهای زائد", "هر جلسه، بسته به ناحیه", 40, 900000),
+        ("تزریق بوتاکس", "رفع چین و چروک صورت", 30, 3500000),
+        ("مزوتراپی مو", "تقویت و جلوگیری از ریزش مو", 30, 1800000),
+    ],
+}
+
 DEMO_PATIENT = ("patient@clinic.example", "نگار محمدی", "09120000000")
 
 
@@ -128,6 +145,24 @@ def seed_demo(db: Session) -> None:
             db.add(
                 models.DoctorSchedule(
                     doctor_id=doctor.id, day_of_week=weekday, start_time=start, end_time=end
+                )
+            )
+
+    for email, services in DEMO_SERVICES.items():
+        doctor = (
+            db.query(models.Doctor).join(models.User).filter(models.User.email == email).first()
+        )
+        if doctor is None or doctor.services:
+            continue
+        for order, (name, description, minutes, price) in enumerate(services):
+            db.add(
+                models.Service(
+                    doctor_id=doctor.id,
+                    name=name,
+                    description=description,
+                    duration_minutes=minutes,
+                    price=price,
+                    sort_order=order,
                 )
             )
 

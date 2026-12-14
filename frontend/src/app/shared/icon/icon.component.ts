@@ -11,7 +11,12 @@ export type IconName =
   | 'plus'
   | 'clock'
   | 'tag'
-  | 'today';
+  | 'today'
+  | 'settings'
+  | 'services'
+  | 'phone'
+  | 'pin'
+  | 'check';
 
 @Component({
   selector: 'app-icon',

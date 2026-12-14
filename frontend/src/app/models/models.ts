@@ -111,6 +111,63 @@ export interface AppointmentCreatePayload {
   doctor_id: number;
   scheduled_at: string; // ISO datetime string, e.g. "2026-08-24T09:00:00"
   reason?: string;
+  service_id?: number;
+}
+
+// ---------- Services (what a doctor offers, each bookable on its own) ----------
+export interface Service {
+  id: number;
+  doctor_id: number;
+  name: string;
+  description?: string | null;
+  // null = same as the doctor's visit duration / price
+  duration_minutes?: number | null;
+  price?: number | null;
+  // What the patient actually gets (the service's own value or the doctor's).
+  effective_duration: number;
+  effective_price: number;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export interface ServicePayload {
+  name?: string;
+  description?: string | null;
+  duration_minutes?: number | null;
+  price?: number | null;
+  is_active?: boolean;
+  sort_order?: number;
+}
+
+export interface ServiceAdminCreatePayload extends ServicePayload {
+  doctor_id: number;
+  name: string;
+}
+
+// ---------- Clinic settings ----------
+// multi_doctor: a clinic with several doctors.
+// single_doctor: one doctor's own practice with several services.
+export type ClinicMode = 'multi_doctor' | 'single_doctor';
+
+export interface ClinicSettings {
+  mode: ClinicMode;
+  clinic_name: string;
+  tagline?: string | null;
+  about?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  primary_doctor_id?: number | null;
+  primary_doctor?: Doctor | null;
+}
+
+export interface ClinicSettingsUpdatePayload {
+  mode?: ClinicMode;
+  clinic_name?: string;
+  tagline?: string | null;
+  about?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  primary_doctor_id?: number | null;
 }
 
 export interface Appointment {
@@ -122,6 +179,9 @@ export interface Appointment {
   duration_minutes: number;
   status: AppointmentStatus;
   reason?: string | null;
+  service_id?: number | null;
+  service?: { id: number; name: string } | null;
+  price?: number | null;
 }
 
 // ---------- Medical Records (Phase 2) ----------

@@ -1,0 +1,208 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: $space-6;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.service-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-5;
+  border-radius: $radius-md;
+  background: $color-bone;
+  border: 1px solid $color-line;
+
+  h4 {
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.field {
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-1;
+  }
+
+  input,
+  textarea {
+    @include form-input;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.hint {
+  font-size: $fs-xs;
+  color: $color-sage;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: $space-2;
+
+  button {
+    flex: 1;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+}
+
+.btn-outline-muted {
+  @include btn-outline-muted;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-6;
+  border: 1.5px dashed $color-line-strong;
+  border-radius: $radius-md;
+  color: $color-sage;
+  font-size: $fs-sm;
+  text-align: center;
+
+  strong {
+    color: $color-ink;
+  }
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  background: $color-white;
+
+  &.inactive {
+    opacity: 0.6;
+  }
+
+  &.editing {
+    border-color: $color-pine;
+    box-shadow: 0 0 0 3px $color-bronze-soft;
+  }
+}
+
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  button {
+    width: 24px;
+    height: 20px;
+    border: 1px solid $color-line;
+    border-radius: 6px;
+    background: $color-white;
+    color: $color-sage;
+    font-size: 9px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.tag-off {
+  margin-inline-start: $space-2;
+  padding: 1px 8px;
+  border-radius: $radius-pill;
+  background: $color-neutral-bg;
+  color: $color-sage;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.desc {
+  color: $color-sage;
+  font-size: $fs-sm;
+  margin-top: 2px;
+}
+
+.meta {
+  margin-top: $space-1;
+  font-size: $fs-sm;
+  color: $color-pine;
+  font-weight: 600;
+
+  .muted {
+    color: $color-sage;
+    font-weight: 400;
+    font-size: $fs-xs;
+  }
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  justify-content: flex-end;
+}
+
+.link {
+  border: 0;
+  background: transparent;
+  color: $color-pine;
+  font: inherit;
+  font-size: $fs-sm;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-tint;
+  }
+
+  &.danger {
+    color: $color-danger;
+
+    &:hover {
+      background: $color-danger-bg;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 from datetime import datetime, time, date
-from typing import Optional, List
+from typing import Literal, Optional, List
 
 from pydantic import BaseModel, EmailStr, Field, model_validator
 
@@ -168,11 +168,88 @@ class AdminStats(BaseModel):
     total_revenue: int
 
 
+# ---------- Services ----------
+class ServiceCreate(BaseModel):
+    name: str = Field(min_length=1)
+    description: Optional[str] = None
+    # Empty = use the doctor's visit duration / price.
+    duration_minutes: Optional[int] = Field(default=None, ge=5, le=480)
+    price: Optional[int] = Field(default=None, ge=0)
+    is_active: bool = True
+    sort_order: int = 0
+
+
+class ServiceAdminCreate(ServiceCreate):
+    doctor_id: int
+
+
+class ServiceUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1)
+    description: Optional[str] = None
+    duration_minutes: Optional[int] = Field(default=None, ge=5, le=480)
+    price: Optional[int] = Field(default=None, ge=0)
+    is_active: Optional[bool] = None
+    sort_order: Optional[int] = None
+
+
+class ServiceOut(BaseModel):
+    id: int
+    doctor_id: int
+    name: str
+    description: Optional[str] = None
+    duration_minutes: Optional[int] = None
+    price: Optional[int] = None
+    # What a patient actually gets: the service's own values, or the
+    # doctor's defaults when those are empty.
+    effective_duration: int
+    effective_price: int
+    is_active: bool
+    sort_order: int
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Clinic settings ----------
+ClinicModeValue = Literal["multi_doctor", "single_doctor"]
+
+
+class ClinicSettingsUpdate(BaseModel):
+    mode: Optional[ClinicModeValue] = None
+    clinic_name: Optional[str] = Field(default=None, min_length=1)
+    tagline: Optional[str] = None
+    about: Optional[str] = None
+    address: Optional[str] = None
+    phone: Optional[str] = None
+    primary_doctor_id: Optional[int] = None
+
+
+class ClinicSettingsOut(BaseModel):
+    mode: ClinicModeValue
+    clinic_name: str
+    tagline: Optional[str] = None
+    about: Optional[str] = None
+    address: Optional[str] = None
+    phone: Optional[str] = None
+    primary_doctor_id: Optional[int] = None
+    # Filled in single_doctor mode: the doctor the site is about.
+    primary_doctor: Optional[DoctorOut] = None
+
+
 # ---------- Appointment ----------
 class AppointmentCreate(BaseModel):
     doctor_id: int
     scheduled_at: datetime
     reason: Optional[str] = None
+    service_id: Optional[int] = None
+
+
+class AppointmentServiceOut(BaseModel):
+    id: int
+    name: str
+
+    class Config:
+        from_attributes = True
 
 
 class AppointmentOut(BaseModel):
@@ -184,6 +261,9 @@ class AppointmentOut(BaseModel):
     duration_minutes: int
     status: AppointmentStatus
     reason: Optional[str] = None
+    service_id: Optional[int] = None
+    service: Optional[AppointmentServiceOut] = None
+    price: Optional[int] = None
 
     class Config:
         from_attributes = True

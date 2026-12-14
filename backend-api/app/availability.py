@@ -19,9 +19,12 @@ def free_slots(
     doctor: models.Doctor,
     target_date: date,
     now: Optional[datetime] = None,
+    duration_minutes: Optional[int] = None,
 ) -> List[Tuple[datetime, datetime]]:
     """Returns (start, end) pairs of free slots for `doctor` on `target_date`.
-    Slots that start in the past (relative to `now`) are left out."""
+    Slots that start in the past (relative to `now`) are left out.
+    `duration_minutes` sizes the slots for a service; by default the doctor's
+    own visit duration is used."""
 
     now = now or datetime.now()
     schedules = (
@@ -36,7 +39,7 @@ def free_slots(
     if not schedules:
         return []
 
-    duration = timedelta(minutes=doctor.visit_duration_minutes or 30)
+    duration = timedelta(minutes=duration_minutes or doctor.visit_duration_minutes or 30)
 
     day_start = datetime.combine(target_date, time.min)
     day_end = datetime.combine(target_date, time.max)

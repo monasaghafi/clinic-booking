@@ -61,8 +61,16 @@ ol {
   padding: 0;
 }
 
+// Buttons otherwise take the browser's own text colour, which turns white
+// when the system or the host page is in dark mode (invisible on our light
+// buttons). The app is light-only, so say so and inherit the text colour.
+:root {
+  color-scheme: light;
+}
+
 button {
   font-family: inherit;
+  color: inherit;
 }
 
 // Respect reduced-motion preference — disables the screen transition

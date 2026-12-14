@@ -29,11 +29,6 @@ export class PracticeHomeComponent implements OnInit {
   readonly services = signal<Service[]>([]);
   readonly loading = signal(true);
 
-  readonly startingPrice = computed(() => {
-    const prices = this.services().map((service) => service.effective_price);
-    return prices.length ? Math.min(...prices) : this.doctor().visit_price;
-  });
-
   readonly about = computed(() => this.settings().about || this.doctor().bio || '');
 
   readonly highlights = [

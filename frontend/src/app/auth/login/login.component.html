@@ -1,11 +1,16 @@
 <div class="login">
   <div class="login-left">
-    <div class="brand">
-      <div class="brand-mark">C</div>
-      <span>Clinic Booking</span>
-    </div>
-    <h1>نوبت‌دهی آنلاین، بدون معطلی پشت خط تلفن</h1>
-    <p class="tag">پزشک مورد نظرتان را پیدا کنید، نوبت آزاد را انتخاب کنید و آنلاین پرداخت کنید.</p>
+    <a class="brand" routerLink="/home">
+      <span class="brand-mark"><app-icon name="plus" [size]="20" /></span>
+      <span>کلینیک آنلاین</span>
+    </a>
+    <h1>خوش برگشتید</h1>
+    <p class="tag">وارد حساب‌تان شوید تا نوبت‌ها، پرداخت‌ها و پرونده پزشکی‌تان را ببینید.</p>
+    <ul class="perks">
+      <li><app-icon name="clock" [size]="18" /> نوبت‌های خالی هر پزشک، به‌روز و در لحظه</li>
+      <li><app-icon name="appointments" [size]="18" /> پرداخت آنلاین و تایید فوری نوبت</li>
+      <li><app-icon name="records" [size]="18" /> پرونده پزشکی و نسخه‌ها همیشه در دسترس</li>
+    </ul>
   </div>
 
   <div class="login-right">

@@ -7,6 +7,7 @@ import { DoctorsService } from '../services/doctors.service';
 import { Doctor, Specialty } from '../models/models';
 import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
 import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
+import { IconComponent } from '../shared/icon/icon.component';
 
 const ALL_SPECIALTIES = -1;
 
@@ -19,7 +20,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [PillToggleComponent, AvatarCircleComponent, DecimalPipe, RouterLink],
+  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -31,6 +32,13 @@ export class HomeComponent {
   readonly loading = signal(true);
   readonly doctors = signal<Doctor[]>([]);
   readonly selectedSpecialty = signal<number>(ALL_SPECIALTIES);
+  readonly specialtyCount = computed(() => this.specialtyOptions().length - 1);
+
+  readonly steps = [
+    { title: 'پزشک را انتخاب کنید', text: 'بر اساس تخصص جست‌وجو کنید و هزینه ویزیت را از قبل ببینید.' },
+    { title: 'زمان آزاد را رزرو کنید', text: 'نوبت‌های خالی هر روز به‌روز هستند؛ ساعتی را که مناسب شماست بزنید.' },
+    { title: 'آنلاین پرداخت کنید', text: 'با درگاه امن پرداخت کنید و بلیت نوبت و یادآوری پیامکی بگیرید.' }
+  ];
 
   readonly specialtyOptions = computed<PillOption<number>[]>(() => {
     const bySpecialtyId = new Map<number, Specialty>();

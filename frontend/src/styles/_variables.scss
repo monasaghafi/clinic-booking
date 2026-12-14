@@ -4,33 +4,40 @@
 // so the real Angular app looks identical to what was approved.
 // ============================================================
 
-// ---- Color: warm bone + deep pine + bronze accent ----
-$color-ink:        #1E1D1A;  // primary text
-$color-pine:       #17332E;  // brand primary (nav, headings, primary buttons)
-$color-pine-soft:  #274A42;  // hover state for pine surfaces
-$color-sage:       #5C8578;  // secondary text, labels, muted UI
-$color-bronze:     #AD8A52;  // sparing accent — CTA underline, price highlights
-$color-bone:       #FAF6EF;  // page background
-$color-parchment:  #EFE7D6;  // card/section background variant (e.g. ticket stub)
+// ---- Color: clean clinical palette (cool neutrals + deep teal) ----
+// The variable names are kept from the first design (pine = brand primary,
+// bone = page background, bronze = accent, sage = muted text) so every
+// component picks up the new look without renaming anything.
+$color-ink:        #0F172A;  // primary text
+$color-pine:       #0B6E79;  // brand primary (buttons, active states, headings accents)
+$color-pine-soft:  #095A63;  // hover state for primary surfaces
+$color-pine-deep:  #073B42;  // dark brand surfaces (hero, ticket stub)
+$color-sage:       #64748B;  // secondary text, labels, muted UI
+$color-bronze:     #F59E0B;  // sparing warm accent — prices, highlights
+$color-bone:       #F4F7FA;  // page background
+$color-parchment:  #E8F4F5;  // tinted surface (selected items, ticket stub)
 $color-white:      #FFFFFF;
+$color-primary-tint: #E6F3F4; // soft primary fill (active nav, chips)
 
-$color-line:        rgba(23, 51, 46, 0.12); // hairline borders
-$color-line-strong: rgba(23, 51, 46, 0.24); // input borders, stronger dividers
-$color-bronze-soft: rgba(173, 138, 82, 0.16); // focus rings, subtle accent fills
+$color-line:        #E5EAF0; // hairline borders
+$color-line-strong: #CBD5E1; // input borders, stronger dividers
+$color-bronze-soft: rgba(11, 110, 121, 0.16); // focus rings
 
 // ---- Status colors ----
-$color-success:   #5C8578;
-$color-success-bg: #DCEAE3;
-$color-pending:   #7A5B18;
-$color-pending-bg: #F0E6CC;
-$color-neutral-bg: #E4E4E0;
-$color-danger:    #9A4B3E;
-$color-danger-bg: #F3E1DD;
+$color-success:   #047857;
+$color-success-bg: #D1FAE5;
+$color-pending:   #B45309;
+$color-pending-bg: #FEF3C7;
+$color-neutral-bg: #EEF2F6;
+$color-danger:    #BE123C;
+$color-danger-bg: #FFE4E6;
 
 // ---- Typography ----
-$font-display: 'Fraunces', serif;      // headings — characterful serif, used with restraint
-$font-body:    'Work Sans', sans-serif; // body copy, UI labels
-$font-mono:    'IBM Plex Mono', monospace; // times, appointment codes, prices
+// Vazirmatn has proper Persian glyphs (the previous Latin-only fonts made
+// the browser fall back to a system font for all Persian text).
+$font-display: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+$font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // times, codes, prices (tabular figures)
 
 $fs-xs:   12px;
 $fs-sm:   13px;
@@ -55,21 +62,19 @@ $space-9: 56px;
 $space-10: 72px;
 
 // ---- Radius & shadow ----
-$radius-sm: 7px;
-$radius-md: 10px;
-$radius-lg: 14px;
+$radius-sm: 10px;
+$radius-md: 14px;
+$radius-lg: 20px;
 $radius-pill: 100px;
 
-// Shadows are tinted with the brand pine rather than flat black, so depth
-// reads as warm/premium instead of generic UI-kit gray.
-$shadow-card: 0 1px 2px rgba(23, 51, 46, 0.05), 0 16px 32px -12px rgba(23, 51, 46, 0.14);
-$shadow-card-hover: 0 1px 2px rgba(23, 51, 46, 0.06), 0 22px 40px -14px rgba(23, 51, 46, 0.2);
-$shadow-modal: 0 24px 60px -12px rgba(23, 51, 46, 0.32);
+$shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+$shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 16px 32px -12px rgba(15, 23, 42, 0.16);
+$shadow-modal: 0 24px 60px -12px rgba(15, 23, 42, 0.3);
 
 // ---- Motion ----
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
 // ---- Layout ----
-$rail-width: 76px;
+$rail-width: 232px;
 $content-max-width: 1180px;
 $breakpoint-mobile: 760px;

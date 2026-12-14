@@ -27,9 +27,9 @@ export class PatientShellComponent {
   private readonly router = inject(Router);
 
   readonly navItems: RailNavItem[] = [
-    { label: 'پزشکان', icon: 'doctors', route: ['/patient', 'doctors'] },
-    { label: 'نوبت‌ها', icon: 'appointments', route: ['/patient', 'appointments'] },
-    { label: 'پرونده', icon: 'records', route: ['/patient', 'records'] },
+    { label: 'رزرو نوبت', icon: 'doctors', route: ['/patient', 'doctors'] },
+    { label: 'نوبت‌های من', icon: 'appointments', route: ['/patient', 'appointments'] },
+    { label: 'پرونده پزشکی', icon: 'records', route: ['/patient', 'records'] },
     { label: 'پروفایل', icon: 'profile', route: ['/patient', 'profile'] }
   ];
 

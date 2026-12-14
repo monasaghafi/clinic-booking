@@ -1,164 +1,471 @@
 @use 'variables' as *;
 @use 'mixins' as *;
-@use 'typography' as *;
 
 :host {
   display: block;
-  min-height: 100vh;
   background: $color-bone;
 }
 
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 $space-6;
+
+  @include mobile {
+    padding: 0 $space-4;
+  }
+}
+
+// ---- nav ----
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid $color-line;
+}
+
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: $space-5 $space-8;
-  background: $color-pine;
-  color: $color-bone;
-
-  @include mobile {
-    padding: $space-4;
-  }
+  height: 68px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: $space-3;
-  font-family: $font-display;
-  font-size: $fs-lg;
+  font-weight: 800;
+  font-size: 17px;
+  color: $color-ink;
+  text-decoration: none;
+}
 
-  .brand-mark {
-    @include avatar-circle(38px);
-    background: $color-bone;
-    color: $color-pine;
-  }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: $color-white;
+  background: linear-gradient(135deg, #12909C, $color-pine-deep);
 }
 
 .nav-actions {
+  display: flex;
+  gap: $space-2;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.btn-ghost {
+  @include btn-ghost;
+  padding: 9px 18px;
+}
+
+.btn-primary {
+  @include btn-primary;
+  padding: 9px 20px;
+  font-size: $fs-sm;
+}
+
+// ---- hero ----
+.hero {
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(18, 144, 156, 0.45), transparent 60%),
+    radial-gradient(700px 400px at 0% 110%, rgba(245, 158, 11, 0.16), transparent 60%),
+    linear-gradient(160deg, #0B4F58 0%, $color-pine-deep 70%);
+  color: $color-white;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: $space-9;
+  align-items: center;
+  padding-top: $space-10;
+  padding-bottom: $space-10;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-8;
+    padding-top: $space-8;
+    padding-bottom: $space-8;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  color: #BDEFF2;
+  margin-bottom: $space-5;
+}
+
+h1 {
+  font-size: clamp(32px, 4.6vw, 50px);
+  line-height: 1.3;
+  font-weight: 800;
+  color: $color-white;
+  margin-bottom: $space-5;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 34em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-7;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: $radius-sm;
+  background: $color-white;
+  color: $color-pine-deep;
+  font-weight: 700;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s $ease-standard;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-hero-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: $radius-sm;
+  color: $color-white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.stats {
+  display: flex;
+  gap: $space-8;
+  margin: $space-8 0 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dt {
+    font-size: 28px;
+    font-weight: 800;
+    color: $color-white;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+// ---- hero visual: a mock of the booking card ----
+.hero-visual {
+  position: relative;
+  padding: $space-4 0 $space-8;
+}
+
+.mock-card {
+  background: $color-white;
+  color: $color-ink;
+  border-radius: 22px;
+  padding: $space-6;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+  transform: rotate(-1.5deg);
+}
+
+.mock-head {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-5;
+
+  strong {
+    display: block;
+    font-weight: 800;
+  }
+
+  span {
+    font-size: 13px;
+    color: $color-sage;
+  }
+}
+
+.mock-avatar {
+  @include avatar-circle(48px);
+  font-size: 15px;
+  color: $color-white !important;
+}
+
+.mock-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    border-radius: 12px;
+    border: 1px solid $color-line;
+    font-size: 12px;
+    color: $color-sage;
+  }
+
+  b {
+    font-size: 17px;
+    color: $color-ink;
+  }
+
+  .on {
+    background: $color-pine;
+    border-color: $color-pine;
+    color: rgba(255, 255, 255, 0.8);
+
+    b {
+      color: $color-white;
+    }
+  }
+}
+
+.mock-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-2;
+  margin-bottom: $space-5;
+
+  span {
+    text-align: center;
+    padding: 9px 0;
+    border-radius: 10px;
+    background: $color-bone;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .on {
+    background: $color-primary-tint;
+    color: $color-pine;
+    box-shadow: inset 0 0 0 1.5px $color-pine;
+  }
+}
+
+.mock-cta {
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: $color-pine;
+  color: $color-white;
+  font-weight: 700;
+}
+
+.mock-toast {
+  position: absolute;
+  inset-inline-start: -$space-5;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-white;
+  color: $color-ink;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.45);
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 4px #D1FAE5;
+  }
+
+  @include mobile {
+    inset-inline-start: 0;
+  }
+}
+
+// ---- steps ----
+.steps {
+  background: $color-white;
+  border-bottom: 1px solid $color-line;
+}
+
+.steps-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-7;
+  padding-top: $space-8;
+  padding-bottom: $space-8;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-5;
+  }
+}
+
+.step {
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: $space-3 0 $space-1;
+  }
+
+  p {
+    color: $color-sage;
+    font-size: 14px;
+  }
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: $color-primary-tint;
+  color: $color-pine;
+  font-weight: 800;
+}
+
+// ---- doctors ----
+.section {
+  padding: $space-9 0 $space-10;
+}
+
+.topline {
+  margin-bottom: $space-5;
+
+  h2 {
+    font-size: 28px;
+    margin-bottom: $space-1;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: $space-5;
+  margin-top: $space-6;
+}
+
+.doc-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: transform 0.2s $ease-standard, box-shadow 0.2s $ease-standard;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.doc-top {
   display: flex;
   align-items: center;
   gap: $space-3;
 }
 
-.btn-ghost {
-  @include btn-ghost;
-  border-color: rgba($color-bone, 0.4);
-  color: $color-bone;
-  text-decoration: none;
-
-  &:hover {
-    background: rgba($color-bone, 0.12);
-    color: $color-bone;
-  }
-}
-
-.btn-primary {
-  @include btn-primary;
-  text-decoration: none;
-  padding: 9px 20px;
-}
-
-.hero {
-  background: $color-pine;
-  color: $color-bone;
-  padding: $space-9 $space-8 $space-10;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  align-items: flex-start;
-
-  @include mobile {
-    padding: $space-7 $space-4;
-  }
-
-  h1 {
-    @include display-font;
-    font-size: $fs-4xl;
-    line-height: 1.25;
-    max-width: 560px;
-
-    @include mobile {
-      font-size: $fs-3xl;
-    }
-  }
-
-  .tag {
-    color: rgba($color-bone, 0.75);
-    font-size: $fs-md;
-    max-width: 460px;
-  }
-}
-
-.btn-hero {
-  @include btn-primary;
-  background: $color-bronze;
-  border-bottom-color: $color-bone;
-  color: $color-ink;
-  text-decoration: none;
-  padding: 13px 28px;
-  margin-top: $space-2;
-}
-
-.section {
-  max-width: $content-max-width;
-  margin: 0 auto;
-  padding: $space-8;
-
-  @include mobile {
-    padding: $space-5;
-  }
-}
-
-.topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
-
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
-  }
-}
-
-app-pill-toggle {
-  display: block;
-  margin-bottom: $space-6;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: $space-4;
-}
-
-.card {
-  @include card;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-2;
-}
-
 .doc-name {
-  @include display-font;
-  font-size: $fs-md;
+  font-weight: 800;
+  font-size: 16px;
 }
 
 .doc-spec {
+  font-size: 13px;
+  color: $color-pine;
+  font-weight: 600;
+}
+
+.doc-bio {
+  font-size: 13.5px;
   color: $color-sage;
-  font-size: $fs-sm;
+  line-height: 1.8;
 }
 
 .doc-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin-top: $space-3;
+  margin-top: auto;
+  padding-top: $space-3;
+  border-top: 1px dashed $color-line;
+}
+
+.doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: $color-sage;
 }
 
 .doc-price {
-  color: $color-bronze;
+  font-weight: 800;
+  font-size: 16px;
+
+  small {
+    font-weight: 500;
+    font-size: 12px;
+    color: $color-sage;
+  }
+}
+
+.btn-book {
+  @include btn-primary;
+  width: 100%;
+}
+
+// ---- footer ----
+.footer {
+  background: $color-pine-deep;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-3;
+  padding-top: $space-6;
+  padding-bottom: $space-6;
 }

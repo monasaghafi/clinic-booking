@@ -29,7 +29,7 @@ export class AdminShellComponent {
 
   readonly navItems: RailNavItem[] = [
     { label: 'داشبورد', icon: 'chart', route: ['/admin', 'dashboard'] },
-    { label: 'تخصص‌ها', icon: 'records', route: ['/admin', 'specialties'] },
+    { label: 'تخصص‌ها', icon: 'tag', route: ['/admin', 'specialties'] },
     { label: 'پزشکان', icon: 'doctors', route: ['/admin', 'doctors'] },
     { label: 'نوبت‌ها', icon: 'appointments', route: ['/admin', 'appointments'] },
     { label: 'پروفایل', icon: 'profile', route: ['/admin', 'profile'] }

@@ -1,50 +1,123 @@
-<div class="nav">
-  <div class="brand">
-    <div class="brand-mark">C</div>
-    <span>Clinic Booking</span>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" routerLink="/home">
+      <span class="brand-mark"><app-icon name="plus" [size]="20" /></span>
+      <span>کلینیک آنلاین</span>
+    </a>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn-ghost">ورود</a>
+      <a routerLink="/register" class="btn-primary">ثبت‌نام</a>
+    </div>
   </div>
-  <div class="nav-actions">
-    <a routerLink="/login" class="btn-ghost">ورود</a>
-    <a routerLink="/register" class="btn-primary">ثبت‌نام</a>
-  </div>
-</div>
+</header>
 
-<div class="hero">
-  <span class="eyebrow">نوبت‌دهی آنلاین کلینیک</span>
-  <h1>ویزیت پزشک، بدون معطلی پشت خط تلفن</h1>
-  <p class="tag">پزشک مورد نظرتان را پیدا کنید، نوبت آزاد را انتخاب کنید و آنلاین پرداخت کنید.</p>
-  <a routerLink="/register" class="btn-hero">همین حالا ثبت‌نام کنید</a>
-</div>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="badge">نوبت‌دهی آنلاین، بدون تماس تلفنی</span>
+      <h1>ویزیت پزشک متخصص،<br />در چند کلیک</h1>
+      <p class="lead">
+        پزشک مورد نظرتان را پیدا کنید، از بین ساعت‌های خالی نوبت بگیرید و همان‌جا آنلاین پرداخت کنید.
+        یادآوری نوبت هم خودکار برایتان ارسال می‌شود.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn-hero">شروع رزرو نوبت</a>
+        <a href="#doctors" class="btn-hero-ghost">مشاهده پزشکان</a>
+      </div>
+      <dl class="stats">
+        <div><dt>{{ doctors().length || '—' }}</dt><dd>پزشک فعال</dd></div>
+        <div><dt>{{ specialtyCount() || '—' }}</dt><dd>تخصص</dd></div>
+        <div><dt>۲۴/۷</dt><dd>رزرو آنلاین</dd></div>
+      </dl>
+    </div>
 
-<div class="section">
-  <div class="topline">
-    <span class="eyebrow">پزشکان کلینیک</span>
-    <h2>پزشک مورد نظر خود را پیدا کنید</h2>
-  </div>
-
-  <app-pill-toggle
-    [options]="specialtyOptions()"
-    [selected]="selectedSpecialty()"
-    (selectedChange)="selectedSpecialty.set($event)"
-  />
-
-  @if (loading()) {
-    <p class="text-muted">در حال بارگذاری...</p>
-  } @else if (filteredDoctors().length === 0) {
-    <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
-  } @else {
-    <div class="grid">
-      @for (doctor of filteredDoctors(); track doctor.id) {
-        <div class="card">
-          <app-avatar-circle [name]="doctor.user.full_name" [size]="52" />
-          <div class="doc-name">{{ doctor.user.full_name }}</div>
-          <div class="doc-spec">{{ doctor.specialty.name }}</div>
-          <div class="doc-meta">
-            <span class="doc-price text-mono">{{ doctor.visit_price | number }} تومان</span>
-            <button type="button" class="btn-ghost" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-card">
+        <div class="mock-head">
+          <span class="mock-avatar">س‌ا</span>
+          <div>
+            <strong>دکتر سارا احمدی</strong>
+            <span>متخصص قلب و عروق</span>
           </div>
         </div>
-      }
+        <div class="mock-days">
+          <span>شنبه<b>۲۲</b></span>
+          <span class="on">یکشنبه<b>۲۳</b></span>
+          <span>دوشنبه<b>۲۴</b></span>
+          <span>سه‌شنبه<b>۲۵</b></span>
+        </div>
+        <div class="mock-slots">
+          <span>۰۹:۰۰</span><span>۰۹:۳۰</span><span class="on">۱۰:۰۰</span>
+          <span>۱۰:۳۰</span><span>۱۱:۰۰</span><span>۱۱:۳۰</span>
+        </div>
+        <div class="mock-cta">تایید و پرداخت</div>
+      </div>
+      <div class="mock-toast">
+        <span class="dot"></span>
+        نوبت شما برای یکشنبه ساعت ۱۰:۰۰ تایید شد
+      </div>
     </div>
-  }
-</div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap steps-inner">
+    @for (step of steps; track step.title; let i = $index) {
+      <div class="step">
+        <span class="step-num">{{ i + 1 }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section" id="doctors">
+  <div class="wrap">
+    <div class="topline">
+      <h2>پزشکان کلینیک</h2>
+      <p class="text-muted">تخصص را انتخاب کنید و نوبت بگیرید.</p>
+    </div>
+
+    <app-pill-toggle
+      [options]="specialtyOptions()"
+      [selected]="selectedSpecialty()"
+      (selectedChange)="selectedSpecialty.set($event)"
+    />
+
+    @if (loading()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else if (filteredDoctors().length === 0) {
+      <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
+    } @else {
+      <div class="grid">
+        @for (doctor of filteredDoctors(); track doctor.id) {
+          <article class="doc-card">
+            <div class="doc-top">
+              <app-avatar-circle [name]="doctor.user.full_name" [size]="56" />
+              <div>
+                <div class="doc-name">{{ doctor.user.full_name }}</div>
+                <div class="doc-spec">{{ doctor.specialty.name }}</div>
+              </div>
+            </div>
+            @if (doctor.bio) {
+              <p class="doc-bio">{{ doctor.bio }}</p>
+            }
+            <div class="doc-meta">
+              <span class="doc-chip"><app-icon name="clock" [size]="16" /> {{ doctor.visit_duration_minutes }} دقیقه</span>
+              <span class="doc-price">{{ doctor.visit_price | number }} <small>تومان</small></span>
+            </div>
+            <button type="button" class="btn-book" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© کلینیک آنلاین</span>
+    <span>نوبت‌دهی، پرداخت و پرونده پزشکی در یک‌جا</span>
+  </div>
+</footer>

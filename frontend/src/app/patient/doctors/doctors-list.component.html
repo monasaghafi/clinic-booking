@@ -1,6 +1,6 @@
 <div class="topline">
   <h2>پزشکان کلینیک</h2>
-  <p class="sub">پزشک مورد نظر خود را انتخاب و نوبت بگیرید</p>
+  <p class="sub">تخصص را انتخاب کنید، پزشک را ببینید و از بین ساعت‌های خالی نوبت بگیرید.</p>
 </div>
 
 <app-pill-toggle
@@ -16,15 +16,23 @@
 } @else {
   <div class="grid">
     @for (doctor of filteredDoctors(); track doctor.id) {
-      <div class="card">
-        <app-avatar-circle [name]="doctor.user.full_name" [size]="52" />
-        <div class="doc-name">{{ doctor.user.full_name }}</div>
-        <div class="doc-spec">{{ doctor.specialty.name }}</div>
-        <div class="doc-meta">
-          <span class="doc-price text-mono">{{ doctor.visit_price | number }} تومان</span>
-          <button type="button" class="btn-ghost" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+      <article class="doc-card">
+        <div class="doc-top">
+          <app-avatar-circle [name]="doctor.user.full_name" [size]="56" />
+          <div>
+            <div class="doc-name">{{ doctor.user.full_name }}</div>
+            <div class="doc-spec">{{ doctor.specialty.name }}</div>
+          </div>
         </div>
-      </div>
+        @if (doctor.bio) {
+          <p class="doc-bio">{{ doctor.bio }}</p>
+        }
+        <div class="doc-meta">
+          <span class="doc-chip"><app-icon name="clock" [size]="16" /> {{ doctor.visit_duration_minutes }} دقیقه</span>
+          <span class="doc-price">{{ doctor.visit_price | number }} <small>تومان</small></span>
+        </div>
+        <button type="button" class="btn-book" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+      </article>
     }
   </div>
 }

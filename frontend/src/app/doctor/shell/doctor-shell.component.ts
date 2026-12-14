@@ -26,8 +26,8 @@ export class DoctorShellComponent {
   private readonly router = inject(Router);
 
   readonly navItems: RailNavItem[] = [
-    { label: 'امروز', icon: 'appointments', route: ['/doctor', 'today'] },
-    { label: 'نوبت‌ها', icon: 'records', route: ['/doctor', 'appointments'] },
+    { label: 'برنامه امروز', icon: 'today', route: ['/doctor', 'today'] },
+    { label: 'همه نوبت‌ها', icon: 'appointments', route: ['/doctor', 'appointments'] },
     { label: 'پروفایل', icon: 'profile', route: ['/doctor', 'profile'] }
   ];
 

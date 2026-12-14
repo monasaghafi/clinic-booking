@@ -8,16 +8,22 @@
 } @else {
   <div class="stat-grid">
     @for (card of cards(); track card.label) {
-      <div class="stat-card card">
-        <div class="stat-value text-mono">{{ card.value | number }}</div>
-        <div class="stat-label">{{ card.label }}</div>
+      <div class="stat-card card" [attr.data-tone]="card.tone">
+        <span class="stat-icon"><app-icon [name]="card.icon" [size]="22" /></span>
+        <div>
+          <div class="stat-value text-mono">{{ card.value | number }}</div>
+          <div class="stat-label">{{ card.label }}</div>
+        </div>
       </div>
     }
   </div>
 
   <div class="revenue-card card">
-    <div class="revenue-label">درآمد کل (پرداخت‌های موفق)</div>
-    <div class="revenue-value text-mono">{{ stats()!.total_revenue | number }} تومان</div>
+    <div>
+      <div class="revenue-label">درآمد کل</div>
+      <div class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</div>
+    </div>
+    <div class="revenue-value text-mono">{{ stats()!.total_revenue | number }} <small>تومان</small></div>
   </div>
 
   <div class="quick-links">

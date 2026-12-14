@@ -193,6 +193,9 @@ def update_schedule(
 
     for field, value in payload.model_dump(exclude_unset=True).items():
         setattr(schedule, field, value)
+    if schedule.start_time >= schedule.end_time:
+        db.rollback()
+        raise HTTPException(status_code=422, detail="start_time must be before end_time")
 
     db.commit()
     db.refresh(schedule)

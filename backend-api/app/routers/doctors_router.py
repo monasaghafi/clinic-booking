@@ -1,4 +1,4 @@
-from datetime import datetime, date, time, timedelta
+from datetime import date
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app import auth, models, schemas
+from app.availability import free_slots
 
 router = APIRouter(prefix="/doctors", tags=["Doctors"])
 
@@ -111,6 +112,9 @@ def update_my_schedule(
 
     for field, value in payload.model_dump(exclude_unset=True).items():
         setattr(schedule, field, value)
+    if schedule.start_time >= schedule.end_time:
+        db.rollback()
+        raise HTTPException(status_code=422, detail="start_time must be before end_time")
 
     db.commit()
     db.refresh(schedule)
@@ -160,45 +164,10 @@ def get_availability(
     based on their weekly working hours minus any already-booked appointments."""
 
     doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
-    if not doctor:
+    if not doctor or not doctor.user.is_active:
         raise HTTPException(status_code=404, detail="Doctor not found")
 
-    day_of_week = target_date.weekday()  # Monday=0 .. Sunday=6
-    schedules = (
-        db.query(models.DoctorSchedule)
-        .filter(
-            models.DoctorSchedule.doctor_id == doctor_id,
-            models.DoctorSchedule.day_of_week == day_of_week,
-        )
-        .all()
-    )
-    if not schedules:
-        return []
-
-    duration = timedelta(minutes=doctor.visit_duration_minutes)
-
-    # Existing appointments for that doctor on that date (excluding cancelled ones)
-    day_start = datetime.combine(target_date, time.min)
-    day_end = datetime.combine(target_date, time.max)
-    booked = (
-        db.query(models.Appointment)
-        .filter(
-            models.Appointment.doctor_id == doctor_id,
-            models.Appointment.scheduled_at >= day_start,
-            models.Appointment.scheduled_at <= day_end,
-            models.Appointment.status != models.AppointmentStatus.cancelled,
-        )
-        .all()
-    )
-    booked_starts = {b.scheduled_at for b in booked}
-
-    slots = []
-    for sched in schedules:
-        cursor = datetime.combine(target_date, sched.start_time)
-        block_end = datetime.combine(target_date, sched.end_time)
-        while cursor + duration <= block_end:
-            if cursor not in booked_starts:
-                slots.append(schemas.AvailableSlot(start=cursor, end=cursor + duration))
-            cursor += duration
-
-    return slots
+    return [
+        schemas.AvailableSlot(start=start, end=end)
+        for start, end in free_slots(db, doctor, target_date)
+    ]

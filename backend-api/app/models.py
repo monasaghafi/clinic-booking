@@ -154,6 +154,9 @@ class Appointment(Base):
     status = Column(Enum(AppointmentStatus), default=AppointmentStatus.pending)
     reason = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+    # Set once the "your appointment is coming up" reminder has gone out
+    # (see app/reminders.py), so it is never sent twice.
+    reminder_sent_at = Column(DateTime, nullable=True)
 
     patient = relationship(
         "User", back_populates="appointments_as_patient", foreign_keys=[patient_id]

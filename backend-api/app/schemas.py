@@ -1,7 +1,7 @@
 from datetime import datetime, time, date
 from typing import Optional, List
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field, model_validator
 
 from app.models import (
     UserRole,
@@ -119,9 +119,15 @@ class DoctorProfileUpdate(BaseModel):
 
 
 class ScheduleCreate(BaseModel):
-    day_of_week: int  # 0=Monday .. 6=Sunday
+    day_of_week: int = Field(ge=0, le=6)  # 0=Monday .. 6=Sunday
     start_time: time
     end_time: time
+
+    @model_validator(mode="after")
+    def check_times(self):
+        if self.start_time >= self.end_time:
+            raise ValueError("start_time must be before end_time")
+        return self
 
 
 class ScheduleOut(ScheduleCreate):
@@ -132,7 +138,7 @@ class ScheduleOut(ScheduleCreate):
 
 
 class ScheduleUpdate(BaseModel):
-    day_of_week: Optional[int] = None
+    day_of_week: Optional[int] = Field(default=None, ge=0, le=6)
     start_time: Optional[time] = None
     end_time: Optional[time] = None
 
@@ -238,6 +244,13 @@ class PaymentInitiate(BaseModel):
     appointment_id: int
 
 
+class PaymentVerify(BaseModel):
+    """The query parameters a gateway (ZarinPal) adds to the callback URL."""
+
+    authority: str
+    status: str
+
+
 class PaymentOut(BaseModel):
     id: int
     appointment_id: int
@@ -247,6 +260,9 @@ class PaymentOut(BaseModel):
     transaction_id: Optional[str] = None
     created_at: datetime
     paid_at: Optional[datetime] = None
+    # Only set in the /payments/initiate response, when the gateway has a
+    # payment page to send the patient to (null for the mock gateway).
+    redirect_url: Optional[str] = None
 
     class Config:
         from_attributes = True

@@ -1,0 +1,66 @@
+import subprocess
+import sys
+from pathlib import Path
+
+BACKEND = Path(__file__).resolve().parent.parent
+
+
+def run(code, db_url):
+    """Runs code in a fresh interpreter so it gets its own engine for db_url."""
+    return subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=BACKEND,
+        env={"DATABASE_URL": db_url, "PATH": "", "PYTHONPATH": str(BACKEND)},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+
+
+def test_migrations_build_the_same_schema_as_the_models(tmp_path):
+    out = run(
+        "from alembic import command\n"
+        "from alembic.autogenerate import compare_metadata\n"
+        "from alembic.migration import MigrationContext\n"
+        "from app.migrations import run_migrations\n"
+        "from app.database import engine, Base\n"
+        "import app.models\n"
+        "run_migrations()\n"
+        "with engine.connect() as c:\n"
+        "    print(compare_metadata(MigrationContext.configure(c), Base.metadata))\n",
+        f"sqlite:///{tmp_path}/fresh.db",
+    )
+    assert out.strip().splitlines()[-1] == "[]"
+
+
+def test_old_create_all_database_is_upgraded(tmp_path):
+    # A database made by the old create_all() has no reminder_sent_at column
+    # and no alembic_version table.
+    out = run(
+        "from sqlalchemy import inspect, text\n"
+        "from app.database import engine, Base\n"
+        "import app.models\n"
+        "Base.metadata.create_all(engine)\n"
+        "with engine.begin() as c:\n"
+        "    c.execute(text('ALTER TABLE appointments DROP COLUMN reminder_sent_at'))\n"
+        "from app.migrations import run_migrations\n"
+        "run_migrations()\n"
+        "print([c['name'] for c in inspect(engine).get_columns('appointments')])\n",
+        f"sqlite:///{tmp_path}/old.db",
+    )
+    assert "reminder_sent_at" in out
+
+
+def test_seed_is_idempotent(tmp_path):
+    url = f"sqlite:///{tmp_path}/seed.db"
+    for _ in range(2):
+        run("import sys; sys.argv=['seed','--demo']\nfrom app.seed import main; main()", url)
+    out = run(
+        "from app.database import SessionLocal\n"
+        "from app import models\n"
+        "db = SessionLocal()\n"
+        "print(db.query(models.User).filter_by(role=models.UserRole.admin).count(),"
+        " db.query(models.Doctor).count(), db.query(models.Specialty).count())\n",
+        url,
+    )
+    assert out.split() == ["1", "4", "4"]

@@ -64,3 +64,22 @@ def test_seed_is_idempotent(tmp_path):
         url,
     )
     assert out.split() == ["1", "4", "4"]
+
+
+def test_seed_emails_are_valid_for_the_api():
+    from pydantic import TypeAdapter, EmailStr
+    from app import seed
+
+    adapter = TypeAdapter(EmailStr)
+    emails = [seed.DEFAULT_ADMIN_EMAIL, seed.DEMO_PATIENT[0]] + [d[0] for d in seed.DEMO_DOCTORS]
+    for email in emails:
+        adapter.validate_python(email)
+
+
+def test_seeded_demo_doctors_are_listed(client, db):
+    from app import seed
+
+    seed.seed_demo(db)
+    response = client.get("/doctors")
+    assert response.status_code == 200
+    assert len(response.json()) == 4

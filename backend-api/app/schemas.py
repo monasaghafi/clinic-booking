@@ -36,7 +36,9 @@ class Token(BaseModel):
 
 class UserOut(BaseModel):
     id: int
-    email: EmailStr
+    # Plain str on output: emails are validated when they come in, and one
+    # odd stored address must never break a whole list response.
+    email: str
     full_name: str
     phone: Optional[str] = None
     role: UserRole

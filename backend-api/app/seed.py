@@ -23,7 +23,7 @@ from app.auth import hash_password
 from app.database import SessionLocal
 from app.migrations import run_migrations
 
-DEFAULT_ADMIN_EMAIL = "admin@clinic.local"
+DEFAULT_ADMIN_EMAIL = "admin@clinic.example"
 DEFAULT_ADMIN_PASSWORD = "admin12345"
 DEMO_PASSWORD = "demo12345"
 
@@ -38,7 +38,7 @@ DEMO_SPECIALTIES = [
 # Weekdays use Python's convention: 0=Monday ... 5=Saturday, 6=Sunday.
 DEMO_DOCTORS = [
     (
-        "dr.ahmadi@clinic.local",
+        "dr.ahmadi@clinic.example",
         "دکتر سارا احمدی",
         "قلب و عروق",
         "متخصص قلب و عروق با ۱۲ سال سابقه",
@@ -47,7 +47,7 @@ DEMO_DOCTORS = [
         [(5, time(9), time(13)), (0, time(9), time(13)), (2, time(16), time(20))],
     ),
     (
-        "dr.karimi@clinic.local",
+        "dr.karimi@clinic.example",
         "دکتر علی کریمی",
         "پوست و مو",
         "متخصص پوست، مو و زیبایی",
@@ -56,7 +56,7 @@ DEMO_DOCTORS = [
         [(6, time(10), time(14)), (1, time(10), time(14)), (3, time(16), time(19))],
     ),
     (
-        "dr.rahimi@clinic.local",
+        "dr.rahimi@clinic.example",
         "دکتر مریم رحیمی",
         "اطفال",
         "فوق تخصص بیماری‌های کودکان",
@@ -65,7 +65,7 @@ DEMO_DOCTORS = [
         [(5, time(15), time(19)), (1, time(9), time(12)), (3, time(9), time(12))],
     ),
     (
-        "dr.hosseini@clinic.local",
+        "dr.hosseini@clinic.example",
         "دکتر رضا حسینی",
         "داخلی",
         "متخصص بیماری‌های داخلی",
@@ -75,7 +75,7 @@ DEMO_DOCTORS = [
     ),
 ]
 
-DEMO_PATIENT = ("patient@clinic.local", "نگار محمدی", "09120000000")
+DEMO_PATIENT = ("patient@clinic.example", "نگار محمدی", "09120000000")
 
 
 def ensure_admin(db: Session, email: str, password: str, full_name: str = "مدیر سیستم") -> bool:

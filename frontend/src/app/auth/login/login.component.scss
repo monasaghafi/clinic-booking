@@ -167,3 +167,29 @@ button.btn-primary {
     font-weight: 600;
   }
 }
+
+.demo-box {
+  margin: -$space-2 0 $space-6;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: $color-primary-tint;
+  border: 1px dashed rgba(11, 110, 121, 0.35);
+
+  p {
+    font-size: $fs-sm;
+    color: $color-pine-deep;
+    margin-bottom: $space-3;
+  }
+}
+
+.demo-accounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  button {
+    @include btn-ghost;
+    flex: 1;
+    white-space: nowrap;
+  }
+}

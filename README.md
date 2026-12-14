@@ -192,6 +192,13 @@ Install PostgreSQL yourself (or run only the database container: `docker compose
 create a database, put its URL in `backend-api/.env` as `DATABASE_URL`, then follow Option B from
 `python -m app.seed --demo` onwards.
 
+### Demo build (no server at all)
+
+`npm run build:demo` (in `frontend/`) builds the app into `frontend/dist/demo/browser` with the API
+faked in the browser (`src/app/demo/mock-backend.interceptor.ts`, sample doctors, appointments and
+records) and hash-based routes. Open it from any static host; the login page has one-click demo
+accounts for patient, doctor and admin. Data lives in memory and resets on reload.
+
 ### Accounts
 
 The public `/auth/register` endpoint only creates patients (an intentional security boundary).

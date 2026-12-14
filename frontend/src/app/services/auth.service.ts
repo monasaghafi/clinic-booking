@@ -6,6 +6,35 @@ import { RegisterPayload, TokenResponse, User, ProfileUpdatePayload } from '../m
 
 const TOKEN_KEY = 'clinic_access_token';
 
+// localStorage can be unavailable (some sandboxed frames, privacy modes);
+// fall back to memory so login still works for the current page.
+let memoryToken: string | null = null;
+const tokenStore = {
+  get(): string | null {
+    try {
+      return tokenStore.get();
+    } catch {
+      return memoryToken;
+    }
+  },
+  set(token: string): void {
+    memoryToken = token;
+    try {
+      localStorage.setItem(TOKEN_KEY, token);
+    } catch {
+      /* memory only */
+    }
+  },
+  clear(): void {
+    memoryToken = null;
+    try {
+      tokenStore.clear();
+    } catch {
+      /* memory only */
+    }
+  }
+};
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   // Simple signal holding the currently logged-in user; components can reactively read it
@@ -32,7 +61,7 @@ export class AuthService {
       })
       .pipe(
         tap((res) => {
-          localStorage.setItem(TOKEN_KEY, res.access_token);
+          tokenStore.set(res.access_token);
           this.fetchCurrentUser().subscribe();
         })
       );
@@ -54,11 +83,11 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem(TOKEN_KEY);
+    tokenStore.clear();
     this.currentUserSignal.set(null);
   }
 
   getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
+    return tokenStore.get();
   }
 }

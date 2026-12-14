@@ -17,6 +17,17 @@
     <div class="login-card">
       <h2>ورود به حساب کاربری</h2>
 
+      @if (demo) {
+        <div class="demo-box">
+          <p>نسخه نمایشی: یکی از حساب‌های نمونه را انتخاب کنید.</p>
+          <div class="demo-accounts">
+            @for (account of demoAccounts; track account.email) {
+              <button type="button" (click)="useDemoAccount(account)">ورود به عنوان {{ account.role }}</button>
+            }
+          </div>
+        </div>
+      }
+
       <form (ngSubmit)="submit()">
         <div class="field">
           <label for="login-email">ایمیل</label>

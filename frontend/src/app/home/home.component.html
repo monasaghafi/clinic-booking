@@ -4,7 +4,7 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" routerLink="/home">
-        <span class="brand-mark"><app-icon name="plus" [size]="20" /></span>
+        <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
         <span>{{ clinic.clinicName() }}</span>
       </a>
       <div class="nav-actions">
@@ -37,7 +37,7 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="mock-card">
           <div class="mock-head">
-            <span class="mock-avatar">س‌ا</span>
+            <img class="mock-avatar-img" src="images/doctors/doctor-1.svg" alt="" />
             <div>
               <strong>دکتر سارا احمدی</strong>
               <span>متخصص قلب و عروق</span>
@@ -97,7 +97,7 @@
           @for (doctor of filteredDoctors(); track doctor.id) {
             <article class="doc-card">
               <div class="doc-top">
-                <app-avatar-circle [name]="doctor.user.full_name" [size]="56" />
+                <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
                 <div>
                   <div class="doc-name">{{ doctor.user.full_name }}</div>
                   <div class="doc-spec">{{ doctor.specialty.name }}</div>

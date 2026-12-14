@@ -82,6 +82,12 @@
           <li>
             @if (editingDoctorId() === doctor.id) {
               <div class="edit-form">
+                <app-photo-picker
+                  [name]="doctor.user.full_name"
+                  [value]="doctor.user.avatar_url"
+                  [size]="88"
+                  (changed)="saveDoctorPhoto(doctor.id, $event)"
+                />
                 <div class="form-row">
                   <div class="field">
                     <label>تخصص</label>
@@ -128,12 +134,15 @@
               </div>
             } @else {
               <div class="doctor-row">
-                <div>
-                  <span class="doctor-name">{{ doctor.user.full_name }}</span>
-                  <span class="doctor-specialty">{{ doctor.specialty.name }}</span>
-                  @if (!doctor.user.is_active) {
-                    <span class="inactive-tag">غیرفعال</span>
-                  }
+                <div class="doctor-ident">
+                  <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="44" />
+                  <div class="ident-text">
+                    <span class="doctor-name">{{ doctor.user.full_name }}</span>
+                    <span class="doctor-specialty">{{ doctor.specialty.name }}</span>
+                    @if (!doctor.user.is_active) {
+                      <span class="inactive-tag">غیرفعال</span>
+                    }
+                  </div>
                 </div>
                 <div class="row-actions">
                   <button type="button" class="btn-ghost btn-sm" (click)="startEditDoctor(doctor)">ویرایش</button>

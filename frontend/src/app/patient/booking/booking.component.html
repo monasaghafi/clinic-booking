@@ -3,7 +3,7 @@
 }
 
 <div class="booking-doc card">
-  <app-avatar-circle [name]="doctor().user.full_name" [size]="52" />
+  <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="52" />
   <div>
     <div class="doc-name">{{ doctor().user.full_name }}</div>
     <div class="doc-spec">
@@ -23,6 +23,7 @@
         [class.selected]="selectedService()?.id === service.id"
         (click)="pickService(service)"
       >
+        <app-service-icon [name]="service.name" [size]="40" />
         <span class="service-name">{{ service.name }}</span>
         @if (service.description) {
           <span class="service-desc">{{ service.description }}</span>

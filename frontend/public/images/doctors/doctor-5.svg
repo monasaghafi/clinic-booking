@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Doctor portrait">
+<defs><clipPath id="c"><circle cx="120" cy="120" r="120"/></clipPath>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9fb"/><stop offset="1" stop-color="#d6cbf3"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect width="240" height="240" fill="url(#bg)"/>
+<circle cx="190" cy="52" r="34" fill="#fff" opacity=".18"/><circle cx="40" cy="70" r="18" fill="#fff" opacity=".14"/>
+<rect x="105" y="138" width="30" height="40" rx="12" fill="#d6a07b"/>
+<path d="M22 240 C24 192 64 170 120 170 C176 170 216 192 218 240 Z" fill="#fff"/>
+<path d="M96 171 L120 206 L144 171 C136 169 128 168 120 168 C112 168 104 169 96 171 Z" fill="#7c5cbf"/>
+<path d="M96 171 L120 206 L106 240 M144 171 L120 206 L134 240" stroke="#d6dfe6" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<rect x="150" y="204" width="30" height="9" rx="3" fill="#7c5cbf" opacity=".85"/>
+<path d="M80 150 C92 178 148 178 160 150 L170 192 C146 210 94 210 70 192 Z" fill="#275e62"/>
+<path d="M72 112 C70 68 94 48 120 48 C146 48 170 68 168 112 C168 142 160 162 150 178 C132 186 108 186 90 178 C80 162 72 142 72 112 Z" fill="#2f6f73"/>
+<path d="M100 174 C94 200 102 216 114 218 M140 174 C146 200 138 216 126 218" stroke="#475569" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="120" cy="224" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+<ellipse cx="120" cy="112" rx="31" ry="38" fill="#ecbb98"/>
+<path d="M88 96 C92 72 106 66 120 66 C134 66 148 72 152 96 C146 84 134 78 120 78 C106 78 94 84 88 96 Z" fill="#275e62"/>
+<circle cx="106" cy="110" r="3.8" fill="#1f2937"/><circle cx="134" cy="110" r="3.8" fill="#1f2937"/>
+<path d="M97 100 Q106 95 114 99 M126 99 Q134 95 143 100" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M120 114 Q116 125 121 127" stroke="#d6a07b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="99" cy="128" r="6" fill="#f08a7e" opacity=".22"/><circle cx="141" cy="128" r="6" fill="#f08a7e" opacity=".22"/>
+<path d="M109 135 Q120 143 131 135" stroke="#a3483d" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

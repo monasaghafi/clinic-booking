@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Clinic room illustration">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5F6"/><stop offset="1" stop-color="#D5ECEE"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6F0"/><stop offset="1" stop-color="#F3FAFC"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#wall)"/>
+  <rect y="268" width="480" height="92" fill="#CFE3E6"/>
+  <rect y="268" width="480" height="6" fill="#B9D6DA"/>
+  <!-- window -->
+  <rect x="44" y="44" width="150" height="132" rx="10" fill="#fff"/>
+  <rect x="52" y="52" width="134" height="116" rx="6" fill="url(#sky)"/>
+  <circle cx="156" cy="82" r="14" fill="#FDE68A"/>
+  <path d="M52 150 C80 128 104 140 120 130 C140 118 164 132 186 122 V168 H52 Z" fill="#9FD3BE"/>
+  <rect x="117" y="52" width="4" height="116" fill="#fff"/>
+  <rect x="52" y="108" width="134" height="4" fill="#fff"/>
+  <!-- diploma -->
+  <rect x="236" y="56" width="74" height="56" rx="4" fill="#fff" stroke="#C9A24B" stroke-width="4"/>
+  <path d="M250 74h46M250 84h46M250 94h28" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="294" cy="98" r="6" fill="#F59E0B"/>
+  <!-- clock -->
+  <circle cx="380" cy="78" r="26" fill="#fff" stroke="#0B6E79" stroke-width="4"/>
+  <path d="M380 64v15l10 7" stroke="#0F172A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- plant -->
+  <path d="M414 268 l-8-46 h44 l-8 46 z" fill="#E7A86B"/>
+  <path d="M428 222 C410 190 396 180 392 152 C412 162 426 184 428 222 Z" fill="#3FA77A"/>
+  <path d="M428 222 C440 188 456 176 468 160 C468 186 448 204 428 222 Z" fill="#2F8F67"/>
+  <path d="M428 222 C424 190 428 160 438 136 C446 162 440 196 428 222 Z" fill="#4CBF8B"/>
+  <!-- desk -->
+  <rect x="150" y="200" width="230" height="14" rx="5" fill="#0B6E79"/>
+  <rect x="166" y="214" width="12" height="62" rx="3" fill="#095A63"/>
+  <rect x="352" y="214" width="12" height="62" rx="3" fill="#095A63"/>
+  <rect x="290" y="214" width="62" height="46" rx="4" fill="#0E7F8B"/>
+  <rect x="300" y="226" width="42" height="5" rx="2" fill="#7CC7CF"/>
+  <rect x="300" y="242" width="42" height="5" rx="2" fill="#7CC7CF"/>
+  <!-- monitor -->
+  <rect x="198" y="132" width="98" height="62" rx="8" fill="#0F172A"/>
+  <rect x="205" y="139" width="84" height="48" rx="4" fill="#0B3B44"/>
+  <path d="M209 165h16l6-12 9 22 7-16 4 6h34" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="240" y="194" width="14" height="8" fill="#334155"/>
+  <!-- stethoscope + cup on desk -->
+  <path d="M318 198 c-6-18 6-30 18-26 s16 18 4 26" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="340" cy="198" r="5" fill="#94A3B8"/>
+  <rect x="168" y="180" width="16" height="20" rx="3" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- chair -->
+  <rect x="92" y="196" width="50" height="54" rx="12" fill="#F59E0B"/>
+  <rect x="86" y="242" width="62" height="14" rx="7" fill="#D97706"/>
+  <path d="M117 256v20M100 276h34" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+</svg>

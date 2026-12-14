@@ -18,7 +18,7 @@
     @for (doctor of filteredDoctors(); track doctor.id) {
       <article class="doc-card">
         <div class="doc-top">
-          <app-avatar-circle [name]="doctor.user.full_name" [size]="56" />
+          <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
           <div>
             <div class="doc-name">{{ doctor.user.full_name }}</div>
             <div class="doc-spec">{{ doctor.specialty.name }}</div>

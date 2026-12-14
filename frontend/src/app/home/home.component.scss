@@ -223,6 +223,12 @@ h1 {
   }
 }
 
+.mock-avatar-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
 .mock-avatar {
   @include avatar-circle(48px);
   font-size: 15px;

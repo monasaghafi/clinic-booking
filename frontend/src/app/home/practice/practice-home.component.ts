@@ -6,6 +6,7 @@ import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { IconComponent } from '../../shared/icon/icon.component';
+import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
 
 /**
  * Public home page of a single doctor's practice (clinic mode
@@ -14,7 +15,7 @@ import { IconComponent } from '../../shared/icon/icon.component';
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink],
+  imports: [AvatarCircleComponent, IconComponent, ServiceIconComponent, DecimalPipe, RouterLink],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })

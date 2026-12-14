@@ -1,7 +1,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" routerLink="/home">
-      <span class="brand-mark"><app-icon name="plus" [size]="20" /></span>
+      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
       <span>{{ settings().clinic_name }}</span>
     </a>
     <nav class="nav-links">
@@ -42,11 +42,7 @@
 
     <aside class="profile-card">
       <div class="portrait">
-        @if (doctor().user.avatar_url) {
-          <img [src]="doctor().user.avatar_url" [alt]="doctor().user.full_name" />
-        } @else {
-          <app-avatar-circle [name]="doctor().user.full_name" [size]="112" />
-        }
+        <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="120" />
       </div>
       <strong>{{ doctor().user.full_name }}</strong>
       <span class="profile-spec">{{ doctor().specialty.name }}</span>
@@ -67,11 +63,12 @@
 @if (about()) {
   <section class="section about" id="about">
     <div class="wrap about-inner">
+      <img class="about-art" src="images/illustrations/clinic-room.svg" alt="" />
       <div>
         <span class="eyebrow">درباره پزشک</span>
         <h2>آشنایی با {{ doctor().user.full_name }}</h2>
+        <p class="about-text">{{ about() }}</p>
       </div>
-      <p class="about-text">{{ about() }}</p>
     </div>
   </section>
 }
@@ -88,6 +85,7 @@
       <p class="text-muted">در حال بارگذاری...</p>
     } @else if (services().length === 0) {
       <article class="service-card single">
+        <app-service-icon [name]="doctor().specialty.name" [size]="48" />
         <h3>ویزیت {{ doctor().specialty.name }}</h3>
         <div class="service-meta">
           <span><app-icon name="clock" [size]="16" /> {{ doctor().visit_duration_minutes }} دقیقه</span>
@@ -97,9 +95,9 @@
       </article>
     } @else {
       <div class="grid">
-        @for (service of services(); track service.id; let i = $index) {
+        @for (service of services(); track service.id) {
           <article class="service-card">
-            <span class="service-index">{{ i + 1 }}</span>
+            <app-service-icon [name]="service.name" [size]="48" />
             <h3>{{ service.name }}</h3>
             @if (service.description) {
               <p>{{ service.description }}</p>

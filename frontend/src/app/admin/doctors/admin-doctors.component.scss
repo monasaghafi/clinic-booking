@@ -205,3 +205,27 @@ li {
     color: $color-white;
   }
 }
+
+.doctor-row > .doctor-ident {
+  flex-direction: row;
+  align-items: center;
+  gap: $space-3;
+}
+
+.ident-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.doctor-row > .row-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.edit-form app-photo-picker {
+  display: block;
+  margin-bottom: $space-4;
+}

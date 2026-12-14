@@ -1,7 +1,9 @@
 from datetime import datetime, time, date
 from typing import Literal, Optional, List
 
-from pydantic import BaseModel, EmailStr, Field, model_validator
+import re
+
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.models import (
     UserRole,
@@ -13,6 +15,26 @@ from app.models import (
     PaymentStatus,
     VideoSessionStatus,
 )
+
+
+# ---------- Photos ----------
+# A photo is either a link (http/https, or a path to an image the frontend
+# ships, like images/doctors/doctor-1.svg) or a small uploaded image the
+# browser has already resized, sent as a data: URL. SVG uploads are not
+# accepted (they can carry scripts).
+MAX_PHOTO_LENGTH = 400_000
+_PHOTO_URL = re.compile(r"^(https?://|/|images/)[^\s\"'<>]*$")
+_PHOTO_DATA = re.compile(r"^data:image/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$")
+
+
+def check_photo(value: Optional[str]) -> Optional[str]:
+    if value is None or value == "":
+        return None
+    if len(value) > MAX_PHOTO_LENGTH:
+        raise ValueError("Photo is too large")
+    if not (_PHOTO_URL.match(value) or _PHOTO_DATA.match(value)):
+        raise ValueError("Photo must be an image link or an uploaded PNG/JPEG/WebP/GIF image")
+    return value
 
 
 # ---------- Auth ----------
@@ -64,6 +86,11 @@ class ProfileUpdate(BaseModel):
     address: Optional[str] = None
     national_id: Optional[str] = None
     avatar_url: Optional[str] = None
+
+    @field_validator("avatar_url")
+    @classmethod
+    def _check_avatar(cls, value: Optional[str]) -> Optional[str]:
+        return check_photo(value)
 
 
 # ---------- Specialty ----------
@@ -156,6 +183,13 @@ class DoctorAdminUpdate(BaseModel):
     visit_duration_minutes: Optional[int] = None
     visit_price: Optional[int] = None
     is_active: Optional[bool] = None
+    # The doctor's photo (stored on their user account).
+    avatar_url: Optional[str] = None
+
+    @field_validator("avatar_url")
+    @classmethod
+    def _check_avatar(cls, value: Optional[str]) -> Optional[str]:
+        return check_photo(value)
 
 
 class AdminStats(BaseModel):

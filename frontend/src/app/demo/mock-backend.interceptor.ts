@@ -111,15 +111,16 @@ function seed(): void {
     ['dr.hosseini@clinic.example', 'دکتر رضا حسینی', 3, 'متخصص بیماری‌های داخلی', 15, 300000, ['08:00', '12:00']],
     ['dr.moradi@clinic.example', 'دکتر نازنین مرادی', 4, 'جراح و متخصص چشم', 20, 420000, ['16:00', '20:00']]
   ];
-  for (const [email, name, spec, bio, mins, price, [start, end]] of docs) {
+  docs.forEach(([email, name, spec, bio, mins, price, [start, end]], index) => {
     const u = user(email, name, 'doctor', 'demo12345');
+    u.avatar_url = `images/doctors/doctor-${index + 1}.svg`;
     const d: DDoctor = { id: id(), user_id: u.id, specialty_id: db.specialties[spec].id, bio, visit_duration_minutes: mins, visit_price: price };
     db.doctors.push(d);
     // Works every day except Friday (Python weekday 4).
     for (const day of [5, 6, 0, 1, 2, 3]) {
       db.schedules.push({ id: id(), doctor_id: d.id, day_of_week: day, start_time: hms(start), end_time: hms(end) });
     }
-  }
+  });
 
   const services: [number, string, string, number | null, number | null][] = [
     [0, 'ویزیت تخصصی قلب', 'معاینه، بررسی سوابق و تجویز درمان', null, null],
@@ -328,7 +329,11 @@ const routes: [string, RegExp, Handler][] = [
     return userOut(user(b.email, b.full_name, 'patient', b.password, b.phone ?? null));
   }],
   ['GET', /^\/auth\/me$/, (req) => userOut(authUser(req))],
-  ['PATCH', /^\/auth\/me$/, (req) => Object.assign(authUser(req), req.body) && userOut(authUser(req))],
+  ['PATCH', /^\/auth\/me$/, (req) => {
+    const u = Object.assign(authUser(req), req.body);
+    if (u.avatar_url === '') u.avatar_url = null;
+    return userOut(u);
+  }],
 
   // ---- doctors ----
   ['GET', /^\/doctors$/, (req) => {
@@ -528,9 +533,10 @@ const routes: [string, RegExp, Handler][] = [
   ['PATCH', /^\/admin\/doctors\/(\d+)$/, (req, m) => {
     role(req, 'admin');
     const d = doctorById(+m[1]);
-    const { is_active, ...rest } = req.body;
+    const { is_active, avatar_url, ...rest } = req.body;
     Object.assign(d, rest);
     if (is_active !== undefined && is_active !== null) userById(d.user_id).is_active = is_active;
+    if (avatar_url !== undefined) userById(d.user_id).avatar_url = avatar_url || null;
     return doctorOut(d);
   }],
   ['GET', /^\/admin\/doctors\/(\d+)\/schedules$/, (req, m) => {

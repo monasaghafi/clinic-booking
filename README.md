@@ -123,6 +123,14 @@ clinic-booking/
 - When a doctor has services, the patient chooses one first; free slots are sized to that service's duration, and its price is fixed on the appointment at booking time (later price changes don't affect it)
 - A service that was already booked is deactivated instead of deleted, so appointment history keeps its name
 
+### Logo, illustrations and doctor photos
+- All images live in `frontend/public/images/` and are served from `/images/...`:
+  - `logo-mark.svg` – the logo used in the navigation, sidebar and login pages (`frontend/public/favicon.svg` is the browser tab icon). Replace both files to use your own logo
+  - `doctors/doctor-*.svg` – illustrated sample portraits used by the demo data
+  - `illustrations/clinic-room.svg` – the picture in the single-doctor "about" section
+- Service cards get a matching line icon automatically from words in the service name (heart, echo, ECG, laser, injection, hair, eye, ...)
+- **Real photos**: the admin uploads a doctor's photo from **پزشکان → ویرایش**, and a doctor from their own profile. The browser crops it to a square and shrinks it to 400×400 JPEG (about 30–60 KB) before saving it on the user's `avatar_url`. A link (`https://...`) also works. SVG uploads and non-image links are rejected by the API
+
 ### Tests (done)
 - Backend: pytest suite covering every router, including the access-control edge cases, booking rules, payments (mock and a faked ZarinPal), reminders, migrations and the seed script. Also passes against PostgreSQL (`TEST_DATABASE_URL=postgresql://...` pointing at a disposable database)
 - Frontend: Jasmine/Karma unit tests for the auth service, interceptor, guards, payment flow and the gateway callback page

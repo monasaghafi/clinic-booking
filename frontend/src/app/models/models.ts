@@ -61,6 +61,7 @@ export interface DoctorAdminUpdatePayload {
   visit_duration_minutes?: number;
   visit_price?: number;
   is_active?: boolean;
+  avatar_url?: string; // '' removes the photo
 }
 
 export interface AdminStats {

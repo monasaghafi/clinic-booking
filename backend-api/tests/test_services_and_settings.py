@@ -199,3 +199,37 @@ def test_plain_booking_still_works_and_stores_price(client, doctor, booked):
     assert booked["service_id"] is None
     assert booked["price"] == doctor.visit_price
     assert booked["duration_minutes"] == doctor.visit_duration_minutes
+
+
+# ---------- photos ----------
+
+PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAwS2OUAAAAABJRU5ErkJggg=="
+
+
+def test_admin_sets_doctor_photo(client, admin_headers, doctor):
+    for photo in (PNG, "images/doctors/doctor-1.svg", "https://cdn.example.com/a.jpg"):
+        response = client.patch(f"/admin/doctors/{doctor.id}", json={"avatar_url": photo},
+                                headers=admin_headers)
+        assert response.status_code == 200, response.text
+        assert response.json()["user"]["avatar_url"] == photo
+    cleared = client.patch(f"/admin/doctors/{doctor.id}", json={"avatar_url": ""}, headers=admin_headers)
+    assert cleared.json()["user"]["avatar_url"] is None
+
+
+def test_doctor_sets_own_photo(client, doctor_headers):
+    response = client.patch("/auth/me", json={"avatar_url": PNG}, headers=doctor_headers)
+    assert response.status_code == 200
+    assert response.json()["avatar_url"] == PNG
+
+
+def test_unsafe_or_huge_photos_are_rejected(client, admin_headers, doctor):
+    bad = [
+        "javascript:alert(1)",
+        "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=",
+        "data:text/html;base64,PGI+",
+        "data:image/png;base64," + "A" * 400_001,
+    ]
+    for photo in bad:
+        response = client.patch(f"/admin/doctors/{doctor.id}", json={"avatar_url": photo},
+                                headers=admin_headers)
+        assert response.status_code == 422, photo[:40]

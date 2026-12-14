@@ -121,7 +121,9 @@ def seed_demo(db: Session) -> None:
             db.flush()
         specialties[name] = specialty
 
-    for email, full_name, specialty_name, bio, minutes, price, hours in DEMO_DOCTORS:
+    for number, (email, full_name, specialty_name, bio, minutes, price, hours) in enumerate(
+        DEMO_DOCTORS, start=1
+    ):
         if db.query(models.User).filter(models.User.email == email).first():
             continue
         user = models.User(
@@ -129,6 +131,8 @@ def seed_demo(db: Session) -> None:
             hashed_password=hash_password(DEMO_PASSWORD),
             full_name=full_name,
             role=models.UserRole.doctor,
+            # Illustrated portraits shipped with the frontend (frontend/public/images/doctors).
+            avatar_url=f"images/doctors/doctor-{number}.svg",
         )
         db.add(user)
         db.flush()

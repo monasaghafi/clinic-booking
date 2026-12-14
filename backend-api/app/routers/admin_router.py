@@ -117,6 +117,8 @@ def update_doctor_admin(
 
     data = payload.model_dump(exclude_unset=True)
     is_active = data.pop("is_active", None)
+    if "avatar_url" in data:
+        doctor.user.avatar_url = data.pop("avatar_url")
 
     if "specialty_id" in data:
         specialty = (

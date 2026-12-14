@@ -6,6 +6,7 @@ import { DoctorsService } from '../../services/doctors.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { Doctor, Schedule } from '../../models/models';
+import { PhotoPickerComponent } from '../../shared/photo-picker/photo-picker.component';
 
 // day_of_week 0=Monday .. 6=Sunday (matches the backend's Python weekday() convention).
 const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'];
@@ -13,12 +14,12 @@ const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پن
 @Component({
   selector: 'app-doctor-profile',
   standalone: true,
-  imports: [FormsModule, AvatarCircleComponent],
+  imports: [FormsModule, AvatarCircleComponent, PhotoPickerComponent],
   templateUrl: './doctor-profile.component.html',
   styleUrl: './doctor-profile.component.scss'
 })
 export class DoctorProfileComponent {
-  private readonly authService = inject(AuthService);
+  readonly authService = inject(AuthService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly toastService = inject(ToastService);
 
@@ -143,6 +144,14 @@ export class DoctorProfileComponent {
 
   private normalizeTime(value: string): string {
     return value.length === 5 ? `${value}:00` : value;
+  }
+
+  /** The photo is saved on its own, right after it is picked. */
+  savePhoto(avatarUrl: string | null): void {
+    this.authService.updateProfile({ avatar_url: avatarUrl ?? '' }).subscribe({
+      next: () => this.toastService.show(avatarUrl ? 'عکس پروفایل ذخیره شد.' : 'عکس حذف شد.'),
+      error: () => this.toastService.show('ذخیره عکس انجام نشد.', 'error')
+    });
   }
 
   save(): void {

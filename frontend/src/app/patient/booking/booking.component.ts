@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { DoctorsService } from '../../services/doctors.service';
 import { AvailableSlot, Doctor, Service } from '../../models/models';
 import { ClinicSettingsService } from '../../services/clinic-settings.service';
+import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
 import { BookingFlowService } from './booking-flow.service';
 import { DateChip, DateChipStripComponent } from '../../shared/date-chip-strip/date-chip-strip.component';
 import { SlotGridComponent } from '../../shared/slot-grid/slot-grid.component';
@@ -20,7 +21,7 @@ function toIsoDate(date: Date): string {
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, DecimalPipe],
+  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, ServiceIconComponent, DecimalPipe],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss'
 })

@@ -7,54 +7,68 @@
 
   h2 {
     @include display-font;
-    font-size: $fs-2xl;
+    font-size: 28px;
   }
 }
 
 .list {
   display: flex;
   flex-direction: column;
+  gap: $space-4;
+  position: relative;
+  padding-inline-start: $space-6;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: $color-line;
+  }
 }
 
 .record-item {
-  display: flex;
-  gap: $space-3;
-  padding: $space-4 0;
-  border-bottom: 1px solid $color-line;
-
-  &:last-child {
-    border-bottom: none;
-  }
+  @include card;
+  position: relative;
+  padding: $space-5 $space-6;
 }
 
 .record-dot {
-  width: 8px;
-  height: 8px;
+  position: absolute;
+  inset-inline-start: calc(-1 * #{$space-6} + 1px);
+  top: 26px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: $color-pine;
-  margin-top: 6px;
-  flex-shrink: 0;
+  background: $color-white;
+  border: 3px solid $color-pine;
 }
 
 .record-body {
-  flex: 1;
-
   h4 {
-    @include display-font;
-    font-size: $fs-md;
-    margin-bottom: 4px;
+    font-weight: 800;
+    font-size: 17px;
+    margin: 0 0 2px;
   }
 
   p {
-    margin-top: $space-2;
+    margin-top: $space-3;
+    line-height: 1.9;
   }
 }
 
 .meta {
   color: $color-sage;
-  font-size: $fs-xs;
+  font-size: $fs-sm;
 }
 
 .rx {
-  color: $color-bronze;
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  background: $color-primary-tint;
+  color: $color-pine-deep;
+  font-weight: 600;
 }

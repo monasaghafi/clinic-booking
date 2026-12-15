@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-import { AvailableSlot, Doctor } from '../../models/models';
+import { AvailableSlot, Doctor, Service } from '../../models/models';
 
 export type PayMethod = 'online' | 'clinic';
 
@@ -10,6 +10,7 @@ export type PayMethod = 'online' | 'clinic';
 @Injectable({ providedIn: 'root' })
 export class BookingFlowService {
   readonly doctor = signal<Doctor | null>(null);
+  readonly service = signal<Service | null>(null);
   readonly date = signal<string | null>(null);
   readonly slot = signal<AvailableSlot | null>(null);
   readonly reason = signal('');
@@ -20,6 +21,14 @@ export class BookingFlowService {
       this.reset();
     }
     this.doctor.set(doctor);
+  }
+
+  /** Changing the service changes slot sizes, so the picked slot is dropped. */
+  setService(service: Service | null): void {
+    if (this.service()?.id !== service?.id) {
+      this.slot.set(null);
+    }
+    this.service.set(service);
   }
 
   setDate(date: string): void {
@@ -41,6 +50,7 @@ export class BookingFlowService {
 
   reset(): void {
     this.doctor.set(null);
+    this.service.set(null);
     this.date.set(null);
     this.slot.set(null);
     this.reason.set('');

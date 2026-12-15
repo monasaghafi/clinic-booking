@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { Doctor, Schedule, Specialty } from '../../models/models';
+import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
+import { PhotoPickerComponent } from '../../shared/photo-picker/photo-picker.component';
 
 // day_of_week 0=Monday .. 6=Sunday (matches the backend's Python weekday() convention).
 const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'];
@@ -11,7 +13,7 @@ const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پن
 @Component({
   selector: 'app-admin-doctors',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, AvatarCircleComponent, PhotoPickerComponent],
   templateUrl: './admin-doctors.component.html',
   styleUrl: './admin-doctors.component.scss'
 })
@@ -118,6 +120,17 @@ export class AdminDoctorsComponent {
 
   cancelEditDoctor(): void {
     this.editingDoctorId.set(null);
+  }
+
+  /** Saved right away, separately from the other fields. */
+  saveDoctorPhoto(doctorId: number, avatarUrl: string | null): void {
+    this.adminService.updateDoctor(doctorId, { avatar_url: avatarUrl ?? '' }).subscribe({
+      next: (updated) => {
+        this.doctors.update((list) => list.map((d) => (d.id === updated.id ? updated : d)));
+        this.toastService.show(avatarUrl ? 'عکس پزشک ذخیره شد.' : 'عکس پزشک حذف شد.');
+      },
+      error: () => this.toastService.show('ذخیره عکس انجام نشد.', 'error')
+    });
   }
 
   saveDoctorEdit(doctorId: number): void {

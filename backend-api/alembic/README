@@ -1,0 +1,7 @@
+Database migrations for the Clinic Booking API.
+
+The API applies them automatically on startup (app/migrations.py). To run
+them by hand from backend-api/:
+
+    alembic upgrade head                              # apply all migrations
+    alembic revision --autogenerate -m "add field"    # after changing app/models.py

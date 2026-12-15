@@ -1,0 +1,32 @@
+<div class="topline">
+  <span class="eyebrow">مدیریت کلینیک</span>
+  <h2>خدمات قابل رزرو</h2>
+  <p class="text-muted">
+    هر پزشک می‌تواند چند خدمت با مدت و هزینه جدا داشته باشد (مثلاً ویزیت، نوار قلب، لیزر).
+    بیمار هنگام رزرو، اول خدمت را انتخاب می‌کند و ساعت‌های خالی بر اساس مدت همان خدمت نمایش داده می‌شود.
+  </p>
+</div>
+
+<div class="card">
+  @if (doctors().length > 1 || !clinic.isSingleDoctor()) {
+    <div class="doctor-pick">
+      <label for="doctor">پزشک</label>
+      <select id="doctor" [ngModel]="doctorId()" (ngModelChange)="doctorId.set($event)">
+        @for (d of doctors(); track d.id) {
+          <option [ngValue]="d.id">{{ d.user.full_name }} — {{ d.specialty.name }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  @if (doctor(); as d) {
+    <app-services-editor
+      scope="admin"
+      [doctorId]="d.id"
+      [defaultDuration]="d.visit_duration_minutes"
+      [defaultPrice]="d.visit_price"
+    />
+  } @else {
+    <p class="text-muted">ابتدا از صفحه پزشکان، یک پزشک اضافه کنید.</p>
+  }
+</div>

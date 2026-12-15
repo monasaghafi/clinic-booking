@@ -67,3 +67,75 @@ h3 {
 .btn-primary {
   @include btn-primary;
 }
+
+.step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: $space-2;
+  border-radius: 50%;
+  background: $color-primary-tint;
+  color: $color-pine;
+  font-size: $fs-xs;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $space-3;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  text-align: start;
+  font: inherit;
+  color: $color-ink;
+  background: $color-white;
+  border: 1.5px solid $color-line;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
+
+  &:hover {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card;
+  }
+
+  &.selected {
+    border-color: $color-pine;
+    background: $color-parchment;
+    box-shadow: 0 0 0 3px $color-bronze-soft;
+  }
+}
+
+.service-name {
+  margin-top: $space-2;
+  font-weight: 700;
+  font-size: $fs-md;
+}
+
+.service-desc {
+  color: $color-sage;
+  font-size: $fs-sm;
+  line-height: 1.7;
+}
+
+.service-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: $space-2;
+  color: $color-sage;
+  font-size: $fs-sm;
+}
+
+.service-price {
+  color: $color-pine;
+  font-weight: 700;
+}

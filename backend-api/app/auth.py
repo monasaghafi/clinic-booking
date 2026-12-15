@@ -53,7 +53,9 @@ def get_current_user(
         raise credentials_exception
 
     user = db.query(User).filter(User.id == int(user_id)).first()
-    if user is None:
+    # A deactivated account's old token must stop working too, not only new
+    # logins (see the is_active check in /auth/login).
+    if user is None or not user.is_active:
         raise credentials_exception
     return user
 

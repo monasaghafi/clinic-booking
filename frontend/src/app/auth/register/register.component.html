@@ -1,11 +1,16 @@
 <div class="login">
   <div class="login-left">
-    <div class="brand">
-      <div class="brand-mark">C</div>
-      <span>Clinic Booking</span>
-    </div>
-    <h1>نوبت‌دهی آنلاین، بدون معطلی پشت خط تلفن</h1>
-    <p class="tag">همین حالا ثبت‌نام کنید و در کمتر از یک دقیقه اولین نوبتتان را رزرو کنید.</p>
+    <a class="brand" routerLink="/home">
+      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span>{{ clinic.clinicName() }}</span>
+    </a>
+    <h1>ساخت حساب در کمتر از یک دقیقه</h1>
+    <p class="tag">ثبت‌نام کنید و اولین نوبت‌تان را همین حالا رزرو کنید.</p>
+    <ul class="perks">
+      <li><app-icon name="clock" [size]="18" /> نوبت‌های خالی هر پزشک، به‌روز و در لحظه</li>
+      <li><app-icon name="appointments" [size]="18" /> پرداخت آنلاین و تایید فوری نوبت</li>
+      <li><app-icon name="records" [size]="18" /> پرونده پزشکی و نسخه‌ها همیشه در دسترس</li>
+    </ul>
   </div>
 
   <div class="login-right">

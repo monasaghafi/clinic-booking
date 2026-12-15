@@ -1,19 +1,22 @@
+import { IconComponent } from '../../shared/icon/icon.component';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [IconComponent, FormsModule, RouterLink],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);
+  readonly clinic = inject(ClinicSettingsService);
   private readonly router = inject(Router);
 
   readonly fullName = signal('');

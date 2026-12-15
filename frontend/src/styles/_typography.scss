@@ -5,18 +5,16 @@
 
 @mixin display-font {
   font-family: $font-display;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 @mixin eyebrow {
   font-family: $font-body;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $color-bronze;
+  color: $color-pine;
 }
 
 @mixin body-font {
@@ -26,7 +24,8 @@
 
 @mixin mono-font {
   font-family: $font-mono;
-  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 // Utility classes — use sparingly, prefer component-level styles for anything

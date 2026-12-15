@@ -1,11 +1,12 @@
-from datetime import datetime, date, time, timedelta
+from datetime import date
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app import auth, models, schemas
+from app import auth, clinic, models, schemas
+from app.availability import free_slots
 
 router = APIRouter(prefix="/doctors", tags=["Doctors"])
 
@@ -111,6 +112,9 @@ def update_my_schedule(
 
     for field, value in payload.model_dump(exclude_unset=True).items():
         setattr(schedule, field, value)
+    if schedule.start_time >= schedule.end_time:
+        db.rollback()
+        raise HTTPException(status_code=422, detail="start_time must be before end_time")
 
     db.commit()
     db.refresh(schedule)
@@ -142,6 +146,67 @@ def delete_my_schedule(
     db.commit()
 
 
+def _my_doctor(db: Session, current_user: models.User) -> models.Doctor:
+    doctor = db.query(models.Doctor).filter(models.Doctor.user_id == current_user.id).first()
+    if not doctor:
+        raise HTTPException(status_code=400, detail="No doctor profile for this user")
+    return doctor
+
+
+def _my_service(db: Session, doctor: models.Doctor, service_id: int) -> models.Service:
+    service = db.get(models.Service, service_id)
+    if service is None or service.doctor_id != doctor.id:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return service
+
+
+@router.get("/me/services", response_model=List[schemas.ServiceOut])
+def list_my_services(
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    """All of the doctor's services, including deactivated ones."""
+    return _my_doctor(db, current_user).services
+
+
+@router.post("/me/services", response_model=schemas.ServiceOut, status_code=201)
+def add_my_service(
+    payload: schemas.ServiceCreate,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = _my_doctor(db, current_user)
+    service = models.Service(doctor_id=doctor.id, **payload.model_dump())
+    db.add(service)
+    db.commit()
+    db.refresh(service)
+    return service
+
+
+@router.patch("/me/services/{service_id}", response_model=schemas.ServiceOut)
+def update_my_service(
+    service_id: int,
+    payload: schemas.ServiceUpdate,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    service = _my_service(db, _my_doctor(db, current_user), service_id)
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(service, field, value)
+    db.commit()
+    db.refresh(service)
+    return service
+
+
+@router.delete("/me/services/{service_id}", status_code=204)
+def delete_my_service(
+    service_id: int,
+    current_user: models.User = Depends(auth.require_role(models.UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    clinic.delete_service(db, _my_service(db, _my_doctor(db, current_user), service_id))
+
+
 @router.get("/{doctor_id}", response_model=schemas.DoctorOut)
 def get_doctor(doctor_id: int, db: Session = Depends(get_db)):
     doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
@@ -150,55 +215,32 @@ def get_doctor(doctor_id: int, db: Session = Depends(get_db)):
     return doctor
 
 
+@router.get("/{doctor_id}/services", response_model=List[schemas.ServiceOut])
+def list_doctor_services(doctor_id: int, db: Session = Depends(get_db)):
+    """Public: the services a patient can book with this doctor."""
+    doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
+    if not doctor or not doctor.user.is_active:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+    return [service for service in doctor.services if service.is_active]
+
+
 @router.get("/{doctor_id}/availability", response_model=List[schemas.AvailableSlot])
 def get_availability(
     doctor_id: int,
     target_date: date = Query(..., description="Date to check availability for, e.g. 2026-08-20"),
+    service_id: Optional[int] = Query(None, description="Slots sized for this service"),
     db: Session = Depends(get_db),
 ):
     """Computes free appointment slots for a doctor on a given date,
     based on their weekly working hours minus any already-booked appointments."""
 
     doctor = db.query(models.Doctor).filter(models.Doctor.id == doctor_id).first()
-    if not doctor:
+    if not doctor or not doctor.user.is_active:
         raise HTTPException(status_code=404, detail="Doctor not found")
 
-    day_of_week = target_date.weekday()  # Monday=0 .. Sunday=6
-    schedules = (
-        db.query(models.DoctorSchedule)
-        .filter(
-            models.DoctorSchedule.doctor_id == doctor_id,
-            models.DoctorSchedule.day_of_week == day_of_week,
-        )
-        .all()
-    )
-    if not schedules:
-        return []
-
-    duration = timedelta(minutes=doctor.visit_duration_minutes)
-
-    # Existing appointments for that doctor on that date (excluding cancelled ones)
-    day_start = datetime.combine(target_date, time.min)
-    day_end = datetime.combine(target_date, time.max)
-    booked = (
-        db.query(models.Appointment)
-        .filter(
-            models.Appointment.doctor_id == doctor_id,
-            models.Appointment.scheduled_at >= day_start,
-            models.Appointment.scheduled_at <= day_end,
-            models.Appointment.status != models.AppointmentStatus.cancelled,
-        )
-        .all()
-    )
-    booked_starts = {b.scheduled_at for b in booked}
-
-    slots = []
-    for sched in schedules:
-        cursor = datetime.combine(target_date, sched.start_time)
-        block_end = datetime.combine(target_date, sched.end_time)
-        while cursor + duration <= block_end:
-            if cursor not in booked_starts:
-                slots.append(schemas.AvailableSlot(start=cursor, end=cursor + duration))
-            cursor += duration
-
-    return slots
+    service = clinic.get_bookable_service(db, doctor, service_id)
+    duration = service.effective_duration if service else None
+    return [
+        schemas.AvailableSlot(start=start, end=end)
+        for start, end in free_slots(db, doctor, target_date, duration_minutes=duration)
+    ]

@@ -24,8 +24,12 @@
 
 .content {
   flex: 1;
-  padding: $space-6;
+  padding: $space-7 $space-7 $space-9;
   max-width: $content-max-width;
+
+  @include mobile {
+    padding: $space-5 $space-4 $space-8;
+  }
   width: 100%;
   margin: 0 auto;
 }

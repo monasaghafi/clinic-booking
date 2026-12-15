@@ -7,7 +7,16 @@ export type IconName =
   | 'profile'
   | 'logout'
   | 'bell'
-  | 'chart';
+  | 'chart'
+  | 'plus'
+  | 'clock'
+  | 'tag'
+  | 'today'
+  | 'settings'
+  | 'services'
+  | 'phone'
+  | 'pin'
+  | 'check';
 
 @Component({
   selector: 'app-icon',

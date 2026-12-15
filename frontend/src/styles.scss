@@ -7,7 +7,7 @@
 @use 'styles/mixins' as *;
 @use 'styles/typography' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
@@ -24,7 +24,23 @@ body {
   background: $color-bone;
   color: $color-ink;
   font-family: $font-body;
+  font-size: $fs-base;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: $color-pine;
+}
+
+::selection {
+  background: $color-primary-tint;
 }
 
 h1,
@@ -38,8 +54,23 @@ p {
   margin: 0;
 }
 
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Buttons otherwise take the browser's own text colour, which turns white
+// when the system or the host page is in dark mode (invisible on our light
+// buttons). The app is light-only, so say so and inherit the text colour.
+:root {
+  color-scheme: light;
+}
+
 button {
   font-family: inherit;
+  color: inherit;
 }
 
 // Respect reduced-motion preference — disables the screen transition
@@ -53,6 +84,30 @@ button {
 
 // Visible keyboard focus outline everywhere — accessibility baseline
 :focus-visible {
-  outline: 2px solid $color-bronze;
+  outline: 2px solid $color-pine;
   outline-offset: 2px;
+}
+
+// The logo image inside the brand marks (nav, rail, auth pages).
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-mark:has(img) {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+// Scroll-reveal (see shared/reveal/reveal.directive.ts)
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
 }

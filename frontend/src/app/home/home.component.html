@@ -1,50 +1,202 @@
-<div class="nav">
-  <div class="brand">
-    <div class="brand-mark">C</div>
-    <span>Clinic Booking</span>
-  </div>
-  <div class="nav-actions">
-    <a routerLink="/login" class="btn-ghost">ورود</a>
-    <a routerLink="/register" class="btn-primary">ثبت‌نام</a>
-  </div>
-</div>
+@if (clinic.primaryDoctor(); as doctor) {
+  <app-practice-home [settings]="clinic.settings()" [doctor]="doctor" />
+} @else {
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" routerLink="/home">
+        <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+        <span>{{ clinic.clinicName() }}</span>
+      </a>
+      <nav class="nav-links">
+        <a href="javascript:void(0)" (click)="scrollTo('specialties')">تخصص‌ها</a>
+        <a href="javascript:void(0)" (click)="scrollTo('doctors')">پزشکان</a>
+        <a href="javascript:void(0)" (click)="scrollTo('how')">راهنما</a>
+        <a href="javascript:void(0)" (click)="scrollTo('faq')">سوالات متداول</a>
+      </nav>
+      <div class="nav-actions">
+        <a routerLink="/login" class="btn-ghost">ورود</a>
+        <a routerLink="/register" class="btn-primary">ثبت‌نام</a>
+      </div>
+    </div>
+  </header>
 
-<div class="hero">
-  <span class="eyebrow">نوبت‌دهی آنلاین کلینیک</span>
-  <h1>ویزیت پزشک، بدون معطلی پشت خط تلفن</h1>
-  <p class="tag">پزشک مورد نظرتان را پیدا کنید، نوبت آزاد را انتخاب کنید و آنلاین پرداخت کنید.</p>
-  <a routerLink="/register" class="btn-hero">همین حالا ثبت‌نام کنید</a>
-</div>
+  <section class="hero">
+    <img class="hero-bg" src="images/illustrations/hero-pattern.svg" alt="" />
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="badge"><i class="pulse"></i> نوبت‌دهی آنلاین، بدون تماس تلفنی</span>
+        <h1>سلامت شما،<br /><span class="grad">در دستان متخصصان</span></h1>
+        <p class="lead">
+          پزشک مورد نظرتان را پیدا کنید، از بین ساعت‌های خالی نوبت بگیرید و همان‌جا آنلاین پرداخت کنید.
+          یادآوری نوبت هم خودکار برایتان ارسال می‌شود.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/register" class="btn-hero">شروع رزرو نوبت</a>
+          <a href="javascript:void(0)" (click)="scrollTo('doctors')" class="btn-hero-ghost">مشاهده پزشکان</a>
+        </div>
+        <dl class="stats">
+          <div><dt>{{ doctors().length || '—' }}</dt><dd>پزشک فعال</dd></div>
+          <div><dt>{{ specialtyCount() || '—' }}</dt><dd>تخصص</dd></div>
+          <div><dt>۲۴/۷</dt><dd>رزرو آنلاین</dd></div>
+        </dl>
+      </div>
 
-<div class="section">
-  <div class="topline">
-    <span class="eyebrow">پزشکان کلینیک</span>
-    <h2>پزشک مورد نظر خود را پیدا کنید</h2>
-  </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="arch">
+          <img class="arch-main" [src]="mainAvatar()" alt="" />
+        </div>
+        @if (heroDoctors()[1]; as second) {
+          <img class="float-avatar a1" [src]="second.user.avatar_url || 'images/doctors/doctor-2.svg'" alt="" />
+        }
+        @if (heroDoctors()[2]; as third) {
+          <img class="float-avatar a2" [src]="third.user.avatar_url || 'images/doctors/doctor-3.svg'" alt="" />
+        }
+        <div class="chip c-slots">
+          <span class="chip-ico"><app-icon name="clock" [size]="18" /></span>
+          <div><b>ساعت‌های خالی</b><small>به‌روز و در لحظه</small></div>
+        </div>
+        <div class="chip c-pay">
+          <span class="chip-ico green"><app-icon name="check" [size]="18" /></span>
+          <div><b>پرداخت امن</b><small>درگاه بانکی</small></div>
+        </div>
+        <div class="chip c-bell">
+          <span class="chip-ico amber"><app-icon name="bell" [size]="18" /></span>
+          <div><b>یادآوری نوبت</b><small>پیامک خودکار</small></div>
+        </div>
+      </div>
+    </div>
+    <img class="wave" src="images/illustrations/wave.svg" alt="" />
+  </section>
 
-  <app-pill-toggle
-    [options]="specialtyOptions()"
-    [selected]="selectedSpecialty()"
-    (selectedChange)="selectedSpecialty.set($event)"
-  />
+  @if (specialties().length) {
+    <section class="section specialties" id="specialties">
+      <div class="wrap">
+        <div class="topline" [appReveal]="0">
+          <span class="eyebrow">تخصص‌ها</span>
+          <h2>بر اساس تخصص جست‌وجو کنید</h2>
+          <p class="text-muted">روی تخصص مورد نظر بزنید تا پزشکان همان رشته را ببینید.</p>
+        </div>
+        <div class="spec-grid">
+          @for (item of specialties(); track item.specialty.id; let i = $index) {
+            <button
+              type="button"
+              class="spec-tile"
+              [class.on]="selectedSpecialty() === item.specialty.id"
+              [appReveal]="i * 70"
+              (click)="selectedSpecialty.set(item.specialty.id); scrollTo('doctors')"
+            >
+              <app-service-icon [name]="item.specialty.name" [size]="54" />
+              <strong>{{ item.specialty.name }}</strong>
+              <small>{{ item.doctors }} پزشک</small>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+  }
 
-  @if (loading()) {
-    <p class="text-muted">در حال بارگذاری...</p>
-  } @else if (filteredDoctors().length === 0) {
-    <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
-  } @else {
-    <div class="grid">
-      @for (doctor of filteredDoctors(); track doctor.id) {
-        <div class="card">
-          <app-avatar-circle [name]="doctor.user.full_name" [size]="52" />
-          <div class="doc-name">{{ doctor.user.full_name }}</div>
-          <div class="doc-spec">{{ doctor.specialty.name }}</div>
-          <div class="doc-meta">
-            <span class="doc-price text-mono">{{ doctor.visit_price | number }} تومان</span>
-            <button type="button" class="btn-ghost" (click)="bookWith(doctor.id)">رزرو نوبت</button>
-          </div>
+  <section class="section" id="doctors">
+    <div class="wrap">
+      <div class="topline" [appReveal]="0">
+        <span class="eyebrow">پزشکان</span>
+        <h2>پزشکان کلینیک</h2>
+        <p class="text-muted">پزشک را انتخاب کنید و نوبت بگیرید.</p>
+      </div>
+
+      <app-pill-toggle
+        [options]="specialtyOptions()"
+        [selected]="selectedSpecialty()"
+        (selectedChange)="selectedSpecialty.set($event)"
+      />
+
+      @if (loading()) {
+        <p class="text-muted">در حال بارگذاری...</p>
+      } @else if (filteredDoctors().length === 0) {
+        <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
+      } @else {
+        <div class="grid">
+          @for (doctor of filteredDoctors(); track doctor.id; let i = $index) {
+            <article class="doc-card" [appReveal]="(i % 4) * 80">
+              <div class="doc-banner"></div>
+              <div class="doc-portrait">
+                <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="84" />
+              </div>
+              <div class="doc-body">
+                <div class="doc-name">{{ doctor.user.full_name }}</div>
+                <div class="doc-spec">{{ doctor.specialty.name }}</div>
+                @if (doctor.bio) {
+                  <p class="doc-bio">{{ doctor.bio }}</p>
+                }
+                <div class="doc-meta">
+                  <span class="doc-chip"><app-icon name="clock" [size]="16" /> {{ doctor.visit_duration_minutes }} دقیقه</span>
+                  <span class="doc-price">{{ doctor.visit_price | number }} <small>تومان</small></span>
+                </div>
+                <button type="button" class="btn-book" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+              </div>
+            </article>
+          }
         </div>
       }
     </div>
-  }
-</div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="topline center" [appReveal]="0">
+        <span class="eyebrow">راهنما</span>
+        <h2>نوبت گرفتن در سه قدم</h2>
+      </div>
+      <div class="steps-inner">
+        @for (step of steps; track step.title; let i = $index) {
+          <div class="step" [appReveal]="i * 120">
+            <span class="step-num">{{ i + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="wrap faq-inner">
+      <div class="topline" [appReveal]="0">
+        <span class="eyebrow">سوالات متداول</span>
+        <h2>جواب سوال‌های رایج</h2>
+        <p class="text-muted">اگر سوال دیگری دارید، هنگام رزرو در بخش توضیحات بنویسید.</p>
+      </div>
+      <div class="faq-list">
+        @for (item of faqs; track item.q; let i = $index) {
+          <details class="faq-item" [appReveal]="i * 70">
+            <summary>{{ item.q }}</summary>
+            <p>{{ item.a }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <img class="hero-bg" src="images/illustrations/hero-pattern.svg" alt="" />
+    <div class="wrap cta-inner">
+      <div>
+        <h2>جهت رزرو نوبت</h2>
+      </div>
+      <a routerLink="/register" class="btn-hero">ثبت‌نام و رزرو نوبت</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand light" routerLink="/home">
+        <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+        <span>{{ clinic.clinicName() }}</span>
+      </a>
+      <span>نوبت‌دهی، پرداخت و پرونده پزشکی در یک‌جا</span>
+    </div>
+  </footer>
+}
+
+@if (isDemo) {
+  <app-demo-mode-switch />
+}

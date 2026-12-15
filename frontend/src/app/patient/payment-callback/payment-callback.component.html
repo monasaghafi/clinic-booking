@@ -1,0 +1,29 @@
+<div class="callback">
+  @switch (state()) {
+    @case ('verifying') {
+      <p class="title">در حال بررسی پرداخت...</p>
+      <p class="text-muted">لطفاً این صفحه را نبندید.</p>
+    }
+    @case ('failed') {
+      <p class="title error">پرداخت انجام نشد</p>
+      <p class="text-muted">
+        نوبت شما ثبت شده ولی هنوز پرداخت نشده است. اگر مبلغی از حساب‌تان کم شده، حداکثر تا ۷۲ ساعت
+        بعد به حساب‌تان برمی‌گردد.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn-ghost" (click)="viewAppointments()">نوبت‌های من</button>
+        @if (appointmentId() !== null) {
+          <button type="button" class="btn-primary" [disabled]="retrying()" (click)="retry()">
+            {{ retrying() ? 'در حال انتقال...' : 'تلاش دوباره برای پرداخت' }}
+          </button>
+        }
+      </div>
+    }
+    @case ('invalid') {
+      <p class="title error">اطلاعات بازگشت از درگاه ناقص است</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" (click)="viewAppointments()">نوبت‌های من</button>
+      </div>
+    }
+  }
+</div>

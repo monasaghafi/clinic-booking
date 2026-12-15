@@ -1,0 +1,105 @@
+<div class="editor">
+  <form class="service-form" (ngSubmit)="save()">
+    <h4>{{ editingId() ? 'ویرایش خدمت' : 'افزودن خدمت جدید' }}</h4>
+    <div class="field">
+      <label for="svc-name">نام خدمت</label>
+      <input
+        id="svc-name"
+        name="name"
+        type="text"
+        placeholder="مثلاً: اکوکاردیوگرافی"
+        [ngModel]="form().name"
+        (ngModelChange)="patchForm({ name: $event })"
+      />
+    </div>
+    <div class="field">
+      <label for="svc-desc">توضیح کوتاه (اختیاری)</label>
+      <textarea
+        id="svc-desc"
+        name="description"
+        rows="2"
+        [ngModel]="form().description"
+        (ngModelChange)="patchForm({ description: $event })"
+      ></textarea>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="svc-duration">مدت (دقیقه)</label>
+        <input
+          id="svc-duration"
+          name="duration"
+          type="number"
+          min="5"
+          [placeholder]="defaultDuration() + ' (پیش‌فرض)'"
+          [ngModel]="form().duration"
+          (ngModelChange)="patchForm({ duration: $event })"
+        />
+      </div>
+      <div class="field">
+        <label for="svc-price">هزینه (تومان)</label>
+        <input
+          id="svc-price"
+          name="price"
+          type="number"
+          min="0"
+          [placeholder]="(defaultPrice() | number) + ' (پیش‌فرض)'"
+          [ngModel]="form().price"
+          (ngModelChange)="patchForm({ price: $event })"
+        />
+      </div>
+    </div>
+    <p class="hint">اگر مدت یا هزینه را خالی بگذارید، مقدار ویزیت عادی پزشک استفاده می‌شود.</p>
+    <div class="actions">
+      @if (editingId()) {
+        <button type="button" class="btn-outline-muted" (click)="cancelEdit()">انصراف</button>
+      }
+      <button type="submit" class="btn-primary" [disabled]="!form().name.trim() || saving()">
+        {{ saving() ? 'در حال ذخیره...' : editingId() ? 'ذخیره تغییرات' : 'افزودن خدمت' }}
+      </button>
+    </div>
+  </form>
+
+  <div class="service-list">
+    @if (loading()) {
+      <p class="text-muted">در حال بارگذاری...</p>
+    } @else if (services().length === 0) {
+      <div class="empty">
+        <strong>هنوز خدمتی تعریف نشده است.</strong>
+        <span>بدون خدمت، بیمار مستقیم «ویزیت» با مدت و هزینه پیش‌فرض پزشک رزرو می‌کند.</span>
+      </div>
+    } @else {
+      @for (service of services(); track service.id; let first = $first; let last = $last) {
+        <div class="service-row" [class.inactive]="!service.is_active" [class.editing]="editingId() === service.id">
+          <div class="order">
+            <button type="button" title="بالاتر" [disabled]="first" (click)="move(service, -1)">▲</button>
+            <button type="button" title="پایین‌تر" [disabled]="last" (click)="move(service, 1)">▼</button>
+          </div>
+          <div class="info">
+            <div class="name">
+              {{ service.name }}
+              @if (!service.is_active) {
+                <span class="tag-off">غیرفعال</span>
+              }
+            </div>
+            @if (service.description) {
+              <div class="desc">{{ service.description }}</div>
+            }
+            <div class="meta">
+              {{ service.effective_duration }} دقیقه · {{ service.effective_price | number }} تومان
+              @if (service.duration_minutes == null || service.price == null) {
+                <span class="muted">(بخشی از مقادیر پیش‌فرض)</span>
+              }
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="link" (click)="startEdit(service)">ویرایش</button>
+            <button type="button" class="link" (click)="toggleActive(service)">
+              {{ service.is_active ? 'غیرفعال کردن' : 'فعال کردن' }}
+            </button>
+            <button type="button" class="link danger" (click)="remove(service)">حذف</button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

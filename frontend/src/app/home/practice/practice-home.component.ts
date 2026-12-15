@@ -30,6 +30,21 @@ export class PracticeHomeComponent implements OnInit {
   readonly services = signal<Service[]>([]);
   readonly loading = signal(true);
 
+  readonly expanded = signal<number | null>(null);
+  readonly phoneHref = computed(() => 'tel:' + (this.settings().phone || '').replace(/[^\d+]/g, ''));
+  readonly whatsappHref = computed(() => {
+    const digits = (this.settings().phone || '').replace(/\D/g, '').replace(/^0/, '98');
+    return 'https://wa.me/' + digits;
+  });
+
+  scrollTop(): void {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  toggle(id: number): void {
+    this.expanded.set(this.expanded() === id ? null : id);
+  }
+
   readonly about = computed(() => this.settings().about || this.doctor().bio || '');
 
   readonly highlights = [

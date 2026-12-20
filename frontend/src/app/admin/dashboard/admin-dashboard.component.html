@@ -1,30 +1,63 @@
 <div class="topline">
   <h2>داشبورد</h2>
+  <p class="sub">خلاصه‌ی وضعیت کلینیک</p>
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
-} @else {
-  <dl class="stat-grid">
-    @for (card of cards(); track card.label) {
-      <div class="stat-card">
-        <dt class="stat-label">{{ card.label }}</dt>
-        <dd class="stat-value text-mono">{{ card.value | faNum }}</dd>
-      </div>
+  <div class="stat-grid">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <div class="sk-card stat-sk"><span class="sk sk-circle"></span><span class="sk sk-line w60"></span></div>
     }
-  </dl>
+  </div>
+} @else {
+  <div class="stat-grid">
+    @for (card of cards(); track card.label) {
+      @if (card.link) {
+        <a class="stat-card" [class]="'tone-' + card.tone" [routerLink]="card.link">
+          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-body">
+            <span class="stat-label">{{ card.label }}</span>
+            <span class="stat-value">{{ card.value | faNum }}</span>
+          </span>
+          <app-icon class="stat-go" name="arrow" />
+        </a>
+      } @else {
+        <div class="stat-card static" [class]="'tone-' + card.tone">
+          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-body">
+            <span class="stat-label">{{ card.label }}</span>
+            <span class="stat-value">{{ card.value | faNum }}</span>
+          </span>
+        </div>
+      }
+    }
+  </div>
 
-  <div class="revenue-card card">
-    <div>
+  <div class="revenue-card">
+    <span class="stat-icon tone-green"><app-icon name="wallet" /></span>
+    <div class="revenue-text">
       <div class="revenue-label">درآمد کل</div>
       <div class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</div>
     </div>
-    <div class="revenue-value text-mono">{{ stats()!.total_revenue | faNum }} <small>تومان</small></div>
+    <div class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></div>
   </div>
 
+  <h3 class="section-title">دسترسی سریع</h3>
   <div class="quick-links">
-    <a routerLink="/admin/appointments" class="btn-ghost">مشاهده همه‌ی نوبت‌ها</a>
-    <a routerLink="/admin/doctors" class="btn-ghost">مدیریت پزشکان</a>
-    <a routerLink="/admin/specialties" class="btn-ghost">مدیریت تخصص‌ها</a>
+    <a routerLink="/admin/appointments" class="quick tone-blue">
+      <span class="stat-icon"><app-icon name="appointments" /></span>
+      <span>مشاهده همه‌ی نوبت‌ها</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
+    <a routerLink="/admin/doctors" class="quick tone-violet">
+      <span class="stat-icon"><app-icon name="doctors" /></span>
+      <span>مدیریت پزشکان</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
+    <a routerLink="/admin/specialties" class="quick tone-amber">
+      <span class="stat-icon"><app-icon name="tag" /></span>
+      <span>مدیریت تخصص‌ها</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
   </div>
 }

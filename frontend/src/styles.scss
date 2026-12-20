@@ -126,3 +126,25 @@ button {
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }
+
+// Anything you can press shows the hand cursor; disabled controls say so.
+a[href],
+button,
+select,
+summary,
+label[for],
+[role='button'],
+[role='radio'],
+[role='tab'],
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'],
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}

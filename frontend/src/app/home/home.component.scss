@@ -12,7 +12,9 @@
 
 // ---- hero ----
 .hero {
+  position: relative;
   padding: 80px 0 $space-section;
+  @include hero-gradient;
 
   @include mobile {
     padding: $space-8 0 $space-10;
@@ -69,11 +71,12 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard, transform 0.2s $ease-standard;
 
   &:hover {
-    border-color: $color-line-strong;
-    box-shadow: $shadow-card-hover;
+    border-color: rgba(31, 63, 140, 0.45);
+    box-shadow: 0 18px 36px -22px rgba(31, 63, 140, 0.45);
+    transform: translateY(-3px);
   }
 }
 
@@ -159,16 +162,56 @@ h1 {
   }
 }
 
+.tone-blue   { --tone: #1F3F8C; --tone-bg: #E8EEFB; }
+.tone-violet { --tone: #6741C9; --tone-bg: #EFEAFC; }
+.tone-green  { --tone: #17784A; --tone-bg: #E3F4EA; }
+
 .step {
+  position: relative;
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $radius-md;
+  border-radius: $radius-lg;
   padding: $space-5;
+  transition: border-color 0.2s $ease-standard, box-shadow 0.2s $ease-standard, transform 0.2s $ease-standard;
+
+  &:hover {
+    border-color: var(--tone);
+    box-shadow: 0 18px 36px -24px rgba(17, 21, 28, 0.35);
+    transform: translateY(-3px);
+  }
 
   h3 {
     @include title-sm;
-    margin-top: $space-5;
+    margin-top: $space-2;
   }
+}
+
+.step-badge {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-top: $space-5;
+  color: var(--tone);
+  font-size: $fs-sm;
+  font-weight: 700;
+
+  .ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    background: var(--tone-bg);
+
+    app-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.step {
 
   p {
     margin-top: $space-1;

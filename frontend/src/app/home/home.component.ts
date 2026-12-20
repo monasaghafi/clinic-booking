@@ -16,6 +16,7 @@ import { bookingUrl } from '../shared/booking-url';
 import { NextSlotService } from '../services/next-slot.service';
 import { FaNumberPipe, FaSlotPipe } from '../shared/fa-format';
 import { AsyncPipe } from '@angular/common';
+import { IconComponent } from '../shared/icon/icon.component';
 
 const ALL_SPECIALTIES = -1;
 
@@ -28,7 +29,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, FaNumberPipe, FaSlotPipe, AsyncPipe],
+  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, FaNumberPipe, FaSlotPipe, AsyncPipe, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

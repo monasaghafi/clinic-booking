@@ -11,7 +11,9 @@
 
 // ---- hero ----
 .hero {
+  position: relative;
   padding: 80px 0 $space-section;
+  @include hero-gradient;
 
   @include mobile {
     padding: $space-8 0 $space-10;
@@ -157,16 +159,17 @@ h1 {
 
   dt {
     font-size: $fs-xs;
-    color: $color-sage;
+    color: rgba(255, 255, 255, 0.7);
   }
 
   dd {
     margin: 0;
     font-size: $fs-md;
+    color: $color-white;
   }
 
   a {
-    color: $color-ink;
+    color: $color-white;
   }
 }
 

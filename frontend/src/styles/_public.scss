@@ -139,7 +139,10 @@
     }
 
     &.tint {
-      background: $color-bone;
+      background:
+        radial-gradient(700px 360px at 100% 0%, rgba(31, 63, 140, 0.08), transparent 70%),
+        radial-gradient(640px 360px at 0% 100%, rgba(103, 65, 201, 0.07), transparent 70%),
+        $color-bone;
       border-block: 1px solid $color-line;
     }
   }
@@ -236,6 +239,15 @@
 
   .cta {
     @include well;
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    color: $color-white;
+    background:
+      radial-gradient(460px 260px at 8% 120%, rgba(45, 212, 191, 0.35), transparent 70%),
+      radial-gradient(380px 240px at 100% -20%, rgba(255, 255, 255, 0.16), transparent 70%),
+      linear-gradient(120deg, #1F3F8C 0%, #3B4FC4 55%, #6741C9 100%);
+    box-shadow: 0 24px 48px -28px rgba(31, 63, 140, 0.7);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -245,16 +257,50 @@
 
     h2 {
       @include display-sm;
+      color: $color-white;
     }
 
     p {
       margin-top: $space-2;
-      color: $color-sage;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    a:not(.btn-primary):not(.btn-secondary) {
+      color: $color-white;
+    }
+
+    .btn-primary {
+      background: $color-white;
+      border-color: $color-white;
+      color: #1F3F8C;
+
+      &:hover {
+        background: #EEF2FC;
+        border-color: #EEF2FC;
+      }
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: $color-white;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
     }
 
     @include mobile {
       padding: $space-7 $space-5;
     }
+  }
+
+  // A phrase in the headline picked out in the brand gradient.
+  .grad-text {
+    background: linear-gradient(100deg, #1F3F8C 0%, #4F46E5 50%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .cta-actions {
@@ -360,5 +406,32 @@
       background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid $color-line;
     }
+  }
+}
+
+// Hero wash shared by both home pages: three soft colour glows, a faint
+// dot grid that fades out, and a hairline under it.
+@mixin hero-gradient {
+  background:
+    radial-gradient(760px 420px at 0% 10%, rgba(103, 65, 201, 0.14), transparent 70%),
+    radial-gradient(820px 460px at 100% 0%, rgba(31, 63, 140, 0.16), transparent 70%),
+    radial-gradient(600px 340px at 55% 100%, rgba(15, 122, 128, 0.10), transparent 70%),
+    linear-gradient(180deg, #F4F6FC 0%, $color-white 100%);
+  border-bottom: 1px solid $color-line;
+
+  // faint dot grid, fading out towards the bottom
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(31, 63, 140, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+    pointer-events: none;
+  }
+
+  > .wrap {
+    position: relative;
   }
 }

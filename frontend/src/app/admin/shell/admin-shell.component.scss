@@ -17,7 +17,11 @@
 
 .main {
   flex: 1;
-  background: $color-white;
+  // A soft blue-grey canvas so the white panels sit on something, with a
+  // faint wash of the brand blue at the top.
+  background:
+    linear-gradient(180deg, rgba(31, 63, 140, 0.06) 0, rgba(31, 63, 140, 0) 360px),
+    $color-canvas;
   display: flex;
   flex-direction: column;
   min-width: 0;

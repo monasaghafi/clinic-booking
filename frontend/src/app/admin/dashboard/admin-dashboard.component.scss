@@ -91,6 +91,7 @@
 
 .quick-links {
   display: flex;
+  align-items: center;
   gap: $space-3;
   flex-wrap: wrap;
 }
@@ -98,5 +99,4 @@
 .btn-ghost {
   @include btn-ghost;
   text-decoration: none;
-  display: inline-block;
 }

@@ -1,5 +1,6 @@
+import { FaDatePipe } from '../../shared/fa-format';
 import { Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 
 import { MedicalRecordsService } from '../../services/medical-records.service';
 import { MedicalRecord } from '../../models/models';
@@ -7,7 +8,7 @@ import { MedicalRecord } from '../../models/models';
 @Component({
   selector: 'app-medical-records-list',
   standalone: true,
-  imports: [DatePipe],
+  imports: [FaDatePipe],
   templateUrl: './medical-records-list.component.html',
   styleUrl: './medical-records-list.component.scss'
 })

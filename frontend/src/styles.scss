@@ -100,3 +100,29 @@ button {
   box-shadow: none !important;
 }
 
+
+// Skeleton placeholders shown while a list or profile loads.
+.sk {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #EEF0F3 0%, #F6F7F9 50%, #EEF0F3 100%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+.sk-line { height: 14px; }
+.sk-line.w60 { width: 60%; }
+.sk-line.w40 { width: 40%; }
+.sk-circle { width: 56px; height: 56px; border-radius: 50%; }
+.sk-block { height: 120px; border-radius: 12px; }
+.sk-card {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid $color-line;
+  border-radius: 12px;
+  background: $color-white;
+}
+@keyframes sk-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}

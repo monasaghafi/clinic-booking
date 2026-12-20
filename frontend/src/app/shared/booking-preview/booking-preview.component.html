@@ -13,9 +13,9 @@
         } @else {
           <strong>{{ d.user.full_name }}</strong>
         }
-        <span>{{ d.specialty.name }} · ویزیت {{ d.visit_duration_minutes }} دقیقه</span>
+        <span>{{ d.specialty.name }} · ویزیت {{ d.visit_duration_minutes | faNum }} دقیقه</span>
       </div>
-      <span class="price">{{ d.visit_price | number }} <small>تومان</small></span>
+      <span class="price">{{ d.visit_price | faNum }} <small>تومان</small></span>
     </div>
 
     <div class="body">
@@ -32,7 +32,7 @@
 
     <div class="foot">
       <span class="hint">{{ selected() ? 'برای ثبت این ساعت وارد حساب‌تان می‌شوید.' : 'یک ساعت انتخاب کنید.' }}</span>
-      <button type="button" class="btn-primary" [disabled]="!selected()" (click)="book.emit(d.id)">ادامه رزرو</button>
+      <button type="button" class="btn-primary" [disabled]="!selected()" (click)="book.emit({ doctorId: d.id, date: date(), slot: selected()?.start ?? null })">ادامه رزرو</button>
     </div>
   </div>
 }

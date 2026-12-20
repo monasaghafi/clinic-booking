@@ -1,9 +1,11 @@
+import { FaNumberPipe } from '../../shared/fa-format';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 
 import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
+import { bookingUrl } from '../../shared/booking-url';
 import { BookingPreviewComponent } from '../../shared/booking-preview/booking-preview.component';
 
 /**
@@ -13,7 +15,7 @@ import { BookingPreviewComponent } from '../../shared/booking-preview/booking-pr
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [BookingPreviewComponent, DecimalPipe, RouterLink],
+  imports: [BookingPreviewComponent, RouterLink, FaNumberPipe],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })
@@ -55,8 +57,8 @@ export class PracticeHomeComponent implements OnInit {
     });
   }
 
-  book(service?: Service): void {
-    const target = `/patient/doctors/${this.doctor().id}${service ? `?service=${service.id}` : ''}`;
+  book(service?: Service, date?: string, slot?: string | null): void {
+    const target = bookingUrl(this.doctor().id, { service: service?.id, date, slot });
     this.router.navigate(['/login'], { queryParams: { returnUrl: target } });
   }
 }

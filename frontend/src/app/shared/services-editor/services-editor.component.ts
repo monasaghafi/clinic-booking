@@ -1,5 +1,6 @@
+import { FaNumberPipe } from '../fa-format';
 import { Component, effect, inject, input, signal, untracked } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 
@@ -25,7 +26,7 @@ const EMPTY_FORM: ServiceForm = { name: '', description: '', duration: null, pri
 @Component({
   selector: 'app-services-editor',
   standalone: true,
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, FaNumberPipe],
   templateUrl: './services-editor.component.html',
   styleUrl: './services-editor.component.scss'
 })

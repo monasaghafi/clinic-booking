@@ -318,4 +318,47 @@
       text-align: end;
     }
   }
+
+  // ---- real, checkable reassurance under a primary action ----
+  .assure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-5;
+    margin-top: $space-6;
+
+    li {
+      position: relative;
+      padding-inline-start: 20px;
+      font-size: $fs-sm;
+      color: $color-body;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 2px;
+        top: 6px;
+        width: 9px;
+        height: 5px;
+        border-left: 2px solid $color-success;
+        border-bottom: 2px solid $color-success;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  // ---- sticky booking button on phones ----
+  .mobile-cta {
+    display: none;
+
+    @include mobile {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: $space-3 $space-4 calc(#{$space-3} + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid $color-line;
+    }
+  }
 }

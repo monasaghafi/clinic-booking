@@ -13,7 +13,7 @@
         <span class="record-dot"></span>
         <div class="record-body">
           <h4>{{ record.diagnosis || 'یادداشت پزشک' }}</h4>
-          <div class="meta text-mono">{{ record.created_at | date: 'yyyy/MM/dd' }}</div>
+          <div class="meta text-mono">{{ record.created_at | faDate: 'date' }}</div>
           @if (record.notes) {
             <p>{{ record.notes }}</p>
           }

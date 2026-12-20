@@ -1,6 +1,7 @@
+import { FaNumberPipe } from '../../shared/fa-format';
 import { IconName } from '../../shared/icon/icon.component';
 import { Component, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 
 import { AdminService } from '../../services/admin.service';
@@ -16,7 +17,7 @@ interface StatCard {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [DecimalPipe, RouterLink],
+  imports: [RouterLink, FaNumberPipe],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })

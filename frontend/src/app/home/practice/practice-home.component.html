@@ -35,15 +35,15 @@
           <a href="#services" class="btn-secondary lg">خدمات و هزینه‌ها</a>
         </div>
         <dl class="card-facts">
-          <div><dt>مدت ویزیت</dt><dd>{{ doctor().visit_duration_minutes }} دقیقه</dd></div>
-          <div><dt>هزینه ویزیت</dt><dd>{{ doctor().visit_price | number }} تومان</dd></div>
+          <div><dt>مدت ویزیت</dt><dd>{{ doctor().visit_duration_minutes | faNum }} دقیقه</dd></div>
+          <div><dt>هزینه ویزیت</dt><dd>{{ doctor().visit_price | faNum }} تومان</dd></div>
           @if (settings().phone) {
             <div><dt>تلفن مطب</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
           }
         </dl>
       </div>
       <div class="hero-product">
-        <app-booking-preview [doctors]="[doctor()]" (book)="book()" />
+        <app-booking-preview [doctors]="[doctor()]" (book)="book(undefined, $event.date, $event.slot)" />
       </div>
     </div>
   </section>
@@ -65,8 +65,8 @@
             <div class="what">
               <h3>ویزیت {{ doctor().specialty.name }}</h3>
             </div>
-            <span class="dur">{{ doctor().visit_duration_minutes }} دقیقه</span>
-            <span class="price">{{ doctor().visit_price | number }} تومان</span>
+            <span class="dur">{{ doctor().visit_duration_minutes | faNum }} دقیقه</span>
+            <span class="price">{{ doctor().visit_price | faNum }} تومان</span>
             <button type="button" class="btn-secondary" (click)="book()">گرفتن نوبت</button>
           </li>
         </ul>
@@ -80,8 +80,8 @@
                   <p>{{ service.description }}</p>
                 }
               </div>
-              <span class="dur">{{ service.effective_duration }} دقیقه</span>
-              <span class="price">{{ service.effective_price | number }} تومان</span>
+              <span class="dur">{{ service.effective_duration | faNum }} دقیقه</span>
+              <span class="price">{{ service.effective_price | faNum }} تومان</span>
               <button type="button" class="btn-secondary" (click)="book(service)">گرفتن نوبت</button>
             </li>
           }

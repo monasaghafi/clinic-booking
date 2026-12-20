@@ -10,16 +10,16 @@
   @if (service(); as chosen) {
     <div class="ps-row">
       <span>خدمت</span>
-      <span>{{ chosen.name }} ({{ chosen.effective_duration }} دقیقه)</span>
+      <span>{{ chosen.name }} ({{ chosen.effective_duration | faNum }} دقیقه)</span>
     </div>
   }
   <div class="ps-row">
     <span>زمان نوبت</span>
-    <span class="text-mono">{{ slot()?.start | date: 'yyyy/MM/dd HH:mm' }}</span>
+    <span class="text-mono">{{ slot()?.start | faDate: 'datetime' }}</span>
   </div>
   <div class="ps-row total">
     <span>مبلغ قابل پرداخت</span>
-    <span class="text-mono">{{ amount() | number }} تومان</span>
+    <span class="text-mono">{{ amount() | faNum }} تومان</span>
   </div>
 </div>
 

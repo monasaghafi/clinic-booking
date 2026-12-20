@@ -1,5 +1,5 @@
 <div class="timeline-row">
-  <div class="timeline-time text-mono">{{ appointment().scheduled_at | date: 'yyyy/MM/dd HH:mm' }}</div>
+  <div class="timeline-time text-mono">{{ appointment().scheduled_at | faDate: 'datetime' }}</div>
   <div class="timeline-name">
     {{ appointment().patient.full_name }}
     @if (appointment().service) {

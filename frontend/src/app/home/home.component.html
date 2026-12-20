@@ -32,13 +32,17 @@
             <a href="javascript:void(0)" class="btn-primary lg" (click)="scrollTo('doctors')">دیدن پزشکان</a>
             <a routerLink="/login" class="btn-secondary lg">ورود به حساب</a>
           </div>
-          @if (!loading() && doctors().length) {
-            <p class="facts">{{ doctors().length }} پزشک در {{ specialtyOptions().length - 1 }} تخصص</p>
-          }
+          <ul class="assure">
+            @if (!loading() && doctors().length) {
+              <li>{{ doctors().length | faNum }} پزشک در {{ specialtyOptions().length - 1 | faNum }} تخصص</li>
+            }
+            <li>پرداخت آنلاین یا در کلینیک</li>
+            <li>لغو نوبت از حساب کاربری</li>
+          </ul>
         </div>
         <div class="hero-product">
           @if (doctors().length) {
-            <app-booking-preview [doctors]="doctors()" (book)="bookWith($event)" />
+            <app-booking-preview [doctors]="doctors()" (book)="bookWith($event.doctorId, $event.date, $event.slot)" />
           }
         </div>
       </div>
@@ -61,7 +65,11 @@
         </div>
 
         @if (loading()) {
-          <p class="state">فهرست پزشکان در حال بارگذاری است…</p>
+          <div class="doc-grid" aria-busy="true" aria-label="در حال بارگذاری فهرست پزشکان">
+            @for (i of [1, 2, 3]; track i) {
+              <div class="sk-card"><span class="sk sk-circle"></span><span class="sk sk-line w60"></span><span class="sk sk-line w40"></span></div>
+            }
+          </div>
         } @else if (filteredDoctors().length === 0) {
           <p class="state">در این تخصص پزشکی ثبت نشده است.</p>
         } @else {
@@ -71,18 +79,25 @@
                 <div class="doc-top">
                   <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
                   <div>
-                    <h3>{{ doctor.user.full_name }}</h3>
+                    <h3><a [routerLink]="['/doctors', doctor.id]">{{ doctor.user.full_name }}</a></h3>
                     <span class="badge">{{ doctor.specialty.name }}</span>
                   </div>
                 </div>
                 @if (doctor.bio) {
                   <p class="bio">{{ doctor.bio }}</p>
                 }
+                <p class="next">
+                  @if (nextOf(doctor.id) | async; as next) {
+                    <span class="dot"></span>نزدیک‌ترین نوبت: <b>{{ next.start | faSlot }}</b>
+                  } @else {
+                    <span class="dot off"></span>نوبت خالی این هفته را از صفحه پزشک ببینید
+                  }
+                </p>
                 <dl class="doc-facts">
-                  <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes }} دقیقه</dd></div>
-                  <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | number }} تومان</dd></div>
+                  <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes | faNum }} دقیقه</dd></div>
+                  <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | faNum }} تومان</dd></div>
                 </dl>
-                <button type="button" class="btn-secondary block" (click)="bookWith(doctor.id)">دیدن ساعت‌های خالی</button>
+                <a class="btn-secondary block" [routerLink]="['/doctors', doctor.id]">پروفایل و ساعت‌های خالی</a>
               </article>
             }
           </div>
@@ -164,6 +179,10 @@
       </div>
     </section>
   </main>
+
+  <div class="mobile-cta">
+    <a href="javascript:void(0)" class="btn-primary lg block" (click)="scrollTo('doctors')">انتخاب پزشک و گرفتن نوبت</a>
+  </div>
 
   <footer class="footer">
     <div class="wrap footer-inner">

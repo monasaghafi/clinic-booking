@@ -79,3 +79,28 @@
   @include btn-ghost;
   width: 100%;
 }
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $fs-sm;
+  color: $color-body;
+
+  b {
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-success;
+    flex: none;
+
+    &.off {
+      background: $color-line-strong;
+    }
+  }
+}

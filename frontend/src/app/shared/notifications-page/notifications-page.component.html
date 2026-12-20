@@ -12,7 +12,7 @@
       <div class="notif-row">
         <div class="notif-message">{{ n.message }}</div>
         <div class="notif-meta">
-          <span class="notif-time text-mono">{{ n.created_at | date: 'yyyy/MM/dd HH:mm' }}</span>
+          <span class="notif-time text-mono">{{ n.created_at | faDate: 'datetime' }}</span>
           <app-status-tag [status]="n.status" />
         </div>
       </div>

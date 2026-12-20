@@ -9,7 +9,7 @@
     @for (card of cards(); track card.label) {
       <div class="stat-card">
         <dt class="stat-label">{{ card.label }}</dt>
-        <dd class="stat-value text-mono">{{ card.value | number }}</dd>
+        <dd class="stat-value text-mono">{{ card.value | faNum }}</dd>
       </div>
     }
   </dl>
@@ -19,7 +19,7 @@
       <div class="revenue-label">درآمد کل</div>
       <div class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</div>
     </div>
-    <div class="revenue-value text-mono">{{ stats()!.total_revenue | number }} <small>تومان</small></div>
+    <div class="revenue-value text-mono">{{ stats()!.total_revenue | faNum }} <small>تومان</small></div>
   </div>
 
   <div class="quick-links">

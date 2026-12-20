@@ -1,5 +1,6 @@
+import { FaDatePipe } from '../../shared/fa-format';
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 import { forkJoin } from 'rxjs';
 
 import { AdminService } from '../../services/admin.service';
@@ -21,7 +22,7 @@ const STATUS_OPTIONS: PillOption<StatusFilter>[] = [
 @Component({
   selector: 'app-admin-appointments',
   standalone: true,
-  imports: [DatePipe, StatusTagComponent, PillToggleComponent],
+  imports: [StatusTagComponent, PillToggleComponent, FaDatePipe],
   templateUrl: './admin-appointments.component.html',
   styleUrl: './admin-appointments.component.scss'
 })

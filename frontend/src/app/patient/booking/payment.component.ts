@@ -1,5 +1,6 @@
+import { FaNumberPipe, FaDatePipe } from '../../shared/fa-format';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { map, of, switchMap } from 'rxjs';
 
@@ -12,7 +13,7 @@ import { ToastService } from '../../shared/toast/toast.service';
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [DatePipe, DecimalPipe],
+  imports: [FaNumberPipe, FaDatePipe],
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.scss'
 })

@@ -8,30 +8,32 @@
     <div class="doc-name">{{ doctor().user.full_name }}</div>
     <div class="doc-spec">
       {{ doctor().specialty.name }}
-      @if (!needsService()) { · {{ doctor().visit_duration_minutes }} دقیقه }
+      @if (!needsService()) { · {{ doctor().visit_duration_minutes | faNum }} دقیقه }
     </div>
   </div>
 </div>
 
 @if (needsService()) {
   <h3><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h3>
-  <div class="services">
+  <div class="services" role="radiogroup" aria-label="خدمت">
     @for (service of services(); track service.id) {
       <button
         type="button"
+        role="radio"
         class="service"
+        [attr.aria-checked]="selectedService()?.id === service.id"
         [class.selected]="selectedService()?.id === service.id"
         (click)="pickService(service)"
       >
-        <app-service-icon [name]="service.name" [size]="40" />
-        <span class="service-name">{{ service.name }}</span>
-        @if (service.description) {
-          <span class="service-desc">{{ service.description }}</span>
-        }
-        <span class="service-meta">
-          <span>{{ service.effective_duration }} دقیقه</span>
-          <span class="service-price">{{ service.effective_price | number }} تومان</span>
+        <span class="radio" aria-hidden="true"></span>
+        <span class="service-text">
+          <span class="service-name">{{ service.name }}</span>
+          @if (service.description) {
+            <span class="service-desc">{{ service.description }}</span>
+          }
         </span>
+        <span class="service-dur">{{ service.effective_duration | faNum }} دقیقه</span>
+        <span class="service-price">{{ service.effective_price | faNum }} تومان</span>
       </button>
     }
   </div>
@@ -44,7 +46,11 @@
 @if (needsService() && !selectedService()) {
   <p class="text-muted">اول خدمت مورد نظر را انتخاب کنید تا ساعت‌های خالی نمایش داده شود.</p>
 } @else if (loadingSlots() || loadingServices()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="slot-skeleton" aria-busy="true" aria-label="در حال خواندن ساعت‌های خالی">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <span class="sk"></span>
+    }
+  </div>
 } @else {
   <app-slot-grid [slots]="slots()" [selected]="selectedSlot()" (selectedChange)="pickSlot($event)" />
 }
@@ -60,6 +66,13 @@
 </div>
 
 <div class="confirm-bar">
+  <p class="summary">
+    @if (selectedSlot(); as slot) {
+      <b>{{ selectedService()?.name ?? 'ویزیت' }}</b>، {{ slot.start | faDate: 'datetime' }}
+    } @else {
+      هنوز ساعتی انتخاب نشده است.
+    }
+  </p>
   <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
   <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">
     ادامه و پرداخت

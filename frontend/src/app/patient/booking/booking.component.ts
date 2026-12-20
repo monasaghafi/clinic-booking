@@ -1,11 +1,11 @@
+import { FaDatePipe, FaNumberPipe } from '../../shared/fa-format';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router } from '@angular/router';
 
 import { DoctorsService } from '../../services/doctors.service';
 import { AvailableSlot, Doctor, Service } from '../../models/models';
 import { ClinicSettingsService } from '../../services/clinic-settings.service';
-import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
 import { BookingFlowService } from './booking-flow.service';
 import { DateChip, DateChipStripComponent } from '../../shared/date-chip-strip/date-chip-strip.component';
 import { SlotGridComponent } from '../../shared/slot-grid/slot-grid.component';
@@ -17,7 +17,7 @@ const DAYS_AHEAD = 14;
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, ServiceIconComponent, DecimalPipe],
+  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, FaNumberPipe, FaDatePipe],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss'
 })
@@ -30,6 +30,10 @@ export class BookingComponent implements OnInit {
   readonly doctor = input.required<Doctor>();
   /** ?service=<id> preselects a service (links from the public home page). */
   readonly serviceParam = input<string | undefined>(undefined, { alias: 'service' });
+  /** ?date=YYYY-MM-DD&slot=<start ISO> carry a time picked on a public page through sign-in. */
+  readonly dateParam = input<string | undefined>(undefined, { alias: 'date' });
+  readonly slotParam = input<string | undefined>(undefined, { alias: 'slot' });
+  private pendingSlot: string | null = null;
 
   readonly services = signal<Service[]>([]);
   readonly loadingServices = signal(true);
@@ -51,12 +55,26 @@ export class BookingComponent implements OnInit {
 
   ngOnInit(): void {
     this.bookingFlow.setDoctor(this.doctor());
+    const wantedDate = this.dateParam();
+    if (wantedDate && this.dates.some((d) => d.iso === wantedDate)) {
+      this.bookingFlow.setDate(wantedDate);
+      this.pendingSlot = this.slotParam() ?? null;
+    }
     this.doctorsService.listServices(this.doctor().id).subscribe({
       next: (services) => {
         this.services.set(services);
         this.loadingServices.set(false);
         const wanted = Number(this.serviceParam()) || this.bookingFlow.service()?.id;
-        const preselected = services.find((service) => service.id === wanted) ?? null;
+        let preselected = services.find((service) => service.id === wanted) ?? null;
+        if (!preselected && this.pendingSlot) {
+          // A time picked on a public page was sized for the doctor's standard
+          // visit, so start from the service that is that visit.
+          const d = this.doctor();
+          preselected =
+            services.find((s) => s.effective_duration === d.visit_duration_minutes && s.effective_price === d.visit_price) ??
+            services.find((s) => s.effective_duration === d.visit_duration_minutes) ??
+            null;
+        }
         this.bookingFlow.setService(preselected);
         this.pickDate(this.bookingFlow.date() ?? this.dates[0].iso);
       },
@@ -85,6 +103,13 @@ export class BookingComponent implements OnInit {
       .subscribe((slots) => {
         this.slots.set(slots);
         this.loadingSlots.set(false);
+        if (this.pendingSlot) {
+          const match = slots.find((slot) => slot.start.slice(0, 16) === this.pendingSlot!.slice(0, 16));
+          if (match) {
+            this.bookingFlow.setSlot(match);
+            this.pendingSlot = null;
+          }
+        }
       });
   }
 

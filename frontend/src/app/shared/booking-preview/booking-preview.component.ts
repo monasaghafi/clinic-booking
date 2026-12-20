@@ -1,5 +1,6 @@
+import { FaNumberPipe } from '../fa-format';
 import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 
 import { AvailableSlot, Doctor } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
@@ -17,7 +18,7 @@ import { upcomingDateChips } from '../dates';
 @Component({
   selector: 'app-booking-preview',
   standalone: true,
-  imports: [AvatarCircleComponent, DateChipStripComponent, SlotGridComponent, DecimalPipe],
+  imports: [AvatarCircleComponent, DateChipStripComponent, SlotGridComponent, FaNumberPipe],
   templateUrl: './booking-preview.component.html',
   styleUrl: './booking-preview.component.scss'
 })
@@ -25,7 +26,8 @@ export class BookingPreviewComponent {
   private readonly doctorsService = inject(DoctorsService);
 
   readonly doctors = input.required<Doctor[]>();
-  readonly book = output<number>();
+  /** The doctor, day and (if picked) time to carry into the booking page. */
+  readonly book = output<{ doctorId: number; date: string; slot: string | null }>();
 
   readonly dates = upcomingDateChips(7);
   readonly doctorId = signal<number | null>(null);
@@ -48,11 +50,17 @@ export class BookingPreviewComponent {
     });
   }
 
+  /** Until the visitor picks a day, skip ahead past days with almost no free time. */
+  private userPickedDate = false;
+
   pickDoctor(id: string): void {
+    this.userPickedDate = false;
+    this.date.set(this.dates[0].iso);
     this.doctorId.set(Number(id));
   }
 
   pickDate(iso: string): void {
+    this.userPickedDate = true;
     this.date.set(iso);
   }
 
@@ -61,6 +69,11 @@ export class BookingPreviewComponent {
     this.selected.set(null);
     this.doctorsService.getAvailability(doctorId, date).subscribe({
       next: (slots) => {
+        const index = this.dates.findIndex((d) => d.iso === date);
+        if (!this.userPickedDate && slots.length < 3 && index >= 0 && index < this.dates.length - 1) {
+          this.date.set(this.dates[index + 1].iso);
+          return;
+        }
         this.slots.set(slots.slice(0, 12));
         this.loading.set(false);
       },

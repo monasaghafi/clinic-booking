@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../services/auth.service';
@@ -12,6 +12,10 @@ import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
+import { bookingUrl } from '../shared/booking-url';
+import { NextSlotService } from '../services/next-slot.service';
+import { FaNumberPipe, FaSlotPipe } from '../shared/fa-format';
+import { AsyncPipe } from '@angular/common';
 
 const ALL_SPECIALTIES = -1;
 
@@ -24,7 +28,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
+  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, FaNumberPipe, FaSlotPipe, AsyncPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -32,6 +36,11 @@ export class HomeComponent {
   private readonly authService = inject(AuthService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
+  private readonly nextSlots = inject(NextSlotService);
+
+  nextOf(doctorId: number) {
+    return this.nextSlots.next(doctorId);
+  }
   readonly clinic = inject(ClinicSettingsService);
   readonly isDemo = environment.demo;
 
@@ -90,7 +99,8 @@ export class HomeComponent {
     });
   }
 
-  bookWith(doctorId: number): void {
-    this.router.navigate(['/login'], { queryParams: { returnUrl: `/patient/doctors/${doctorId}` } });
+  /** Public pages send visitors through sign-in, keeping the time they picked. */
+  bookWith(doctorId: number, date?: string, slot?: string | null): void {
+    this.router.navigate(['/login'], { queryParams: { returnUrl: bookingUrl(doctorId, { date, slot }) } });
   }
 }

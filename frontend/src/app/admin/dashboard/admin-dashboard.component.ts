@@ -1,4 +1,4 @@
-import { FaNumberPipe } from '../../shared/fa-format';
+import { FaDatePipe, FaNumberPipe } from '../../shared/fa-format';
 import { IconComponent, IconName } from '../../shared/icon/icon.component';
 import { Component, inject, signal } from '@angular/core';
 
@@ -18,13 +18,14 @@ interface StatCard {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, FaNumberPipe, IconComponent],
+  imports: [RouterLink, FaNumberPipe, FaDatePipe, IconComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })
 export class AdminDashboardComponent {
   private readonly adminService = inject(AdminService);
 
+  readonly today = new Date();
   readonly loading = signal(true);
   readonly stats = signal<AdminStats | null>(null);
 

@@ -11,18 +11,88 @@
 .tone-violet { --tone: #6741C9; --tone-bg: #EFEAFC; }
 .tone-teal   { --tone: #0F7A80; --tone-bg: #E1F3F3; }
 
-.topline {
+.welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-5;
   margin-bottom: $space-6;
+  padding: $space-7 $space-7;
+  border-radius: $radius-xl;
+  color: $color-white;
+  background:
+    radial-gradient(420px 220px at 10% 120%, rgba(45, 212, 191, 0.35), transparent 70%),
+    linear-gradient(120deg, #1F3F8C 0%, #3B4FC4 55%, #6741C9 100%);
+  box-shadow: 0 18px 40px -22px rgba(31, 63, 140, 0.65);
 
   h2 {
     @include display-font;
     font-size: 28px;
+    margin: 2px 0 0;
+    color: $color-white;
   }
 
-  .sub {
-    margin: $space-1 0 0;
-    color: $color-sage;
-    font-size: $fs-sm;
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: $space-6 $space-5;
+  }
+}
+
+.welcome-art {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 360px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+
+  @include mobile {
+    opacity: 0.45;
+  }
+}
+
+.welcome-text {
+  position: relative;
+}
+
+.welcome-date {
+  margin: 0;
+  font-size: $fs-sm;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.welcome-sub {
+  margin: $space-2 0 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.welcome-btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 42px;
+  padding: 0 $space-5;
+  border-radius: $radius-sm;
+  background: $color-white;
+  color: #1F3F8C;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s $ease-standard, box-shadow 0.18s $ease-standard;
+
+  app-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
   }
 }
 

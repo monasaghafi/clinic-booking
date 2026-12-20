@@ -1,0 +1,121 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.preview {
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-float;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-5 $space-6;
+  border-bottom: 1px solid $color-line;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  strong,
+  select {
+    font-size: $fs-md;
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  select {
+    font-family: $font-body;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0 4px;
+    cursor: pointer;
+    max-width: 100%;
+    field-sizing: content;
+    align-self: flex-start;
+    border-radius: $radius-xs;
+  }
+
+  span {
+    font-size: $fs-sm;
+    color: $color-sage;
+  }
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-weight: 400;
+    color: $color-sage;
+  }
+}
+
+.body {
+  padding: $space-4 $space-6 $space-5;
+}
+
+.label {
+  font-size: $fs-sm;
+  font-weight: 600;
+  color: $color-ink;
+  margin: $space-3 0 $space-2;
+}
+
+.state {
+  color: $color-sage;
+  font-size: $fs-sm;
+  min-height: 44px;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-4 $space-6;
+  background: $color-bone;
+  border-top: 1px solid $color-line;
+}
+
+.hint {
+  font-size: $fs-sm;
+  color: $color-sage;
+}
+
+.btn-primary {
+  @include btn-primary;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@include mobile {
+  .head,
+  .body,
+  .foot {
+    padding-inline: $space-4;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

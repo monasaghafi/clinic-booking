@@ -2,8 +2,9 @@ import { Component, input, output } from '@angular/core';
 
 export interface DateChip {
   iso: string; // 'YYYY-MM-DD'
-  dow: string; // short weekday label
-  day: number;
+  dow: string; // weekday label
+  day: number | string;
+  month?: string;
 }
 
 @Component({

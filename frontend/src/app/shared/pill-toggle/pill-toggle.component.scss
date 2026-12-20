@@ -1,14 +1,26 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+:host {
+  display: block;
+  max-width: 100%;
+}
+
+// Segmented control: one pill-shaped grey track, the chosen option sits
+// on it as a white pill.
 .pills {
-  display: flex;
-  gap: $space-2;
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 4px;
+  border-radius: $radius-pill;
+  background: $color-surface;
   overflow-x: auto;
-  padding-bottom: 2px;
+  scrollbar-width: none;
 }
 
 .pill {
   @include pill;
   white-space: nowrap;
+  flex: none;
 }

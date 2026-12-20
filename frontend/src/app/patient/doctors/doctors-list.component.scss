@@ -3,67 +3,65 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include display-sm;
   }
 
   .sub {
+    margin-top: $space-1;
     color: $color-sage;
   }
 }
 
-.rows {
-  margin-top: $space-5;
-  background: $color-white;
-  border: 1px solid $color-line;
-  border-radius: $radius-md;
+.doc-grid {
+  margin-top: $space-6;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-5;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+.doc-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+
+  &:hover {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.doc-top {
+  display: flex;
   align-items: center;
-  gap: $space-5;
-  padding: $space-5;
-
-  & + & {
-    border-top: 1px solid $color-line;
-  }
-
-  @include mobile {
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: $space-3 $space-4;
-
-    .facts,
-    .btn-book {
-      grid-column: 1 / -1;
-    }
-  }
+  gap: $space-3;
 }
 
 .doc-name {
-  font-weight: 700;
-  font-size: $fs-md;
+  @include title-sm;
+  margin-bottom: 4px;
 }
 
-.doc-spec {
-  color: $color-pine;
-  font-size: $fs-sm;
-  font-weight: 500;
+.badge {
+  @include status-tag($color-surface, $color-body);
 }
 
 .doc-bio {
-  color: $color-sage;
+  flex: 1;
+  color: $color-body;
   font-size: $fs-sm;
 }
 
 .facts {
   display: flex;
-  gap: $space-6;
+  gap: $space-7;
   margin: 0;
+  padding-top: $space-4;
+  border-top: 1px solid $color-line;
 
   dt {
     font-size: $fs-xs;
@@ -71,18 +69,13 @@
   }
 
   dd {
-    margin: 0;
+    margin: 2px 0 0;
     font-weight: 600;
-    white-space: nowrap;
     font-variant-numeric: tabular-nums;
-  }
-
-  .money {
-    color: $color-bronze;
   }
 }
 
 .btn-book {
-  @include btn-primary;
-  white-space: nowrap;
+  @include btn-ghost;
+  width: 100%;
 }

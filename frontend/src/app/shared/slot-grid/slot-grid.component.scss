@@ -2,7 +2,7 @@
 
 .slots {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: $space-2;
 }
 
@@ -10,10 +10,10 @@
 // appointment book; the chosen one is filled with pen blue.
 .slot {
   padding: $space-3 0;
-  border: 1px solid $color-line-strong;
+  border: 1px solid $color-line;
   border-radius: $radius-sm;
   background: $color-white;
-  color: $color-ink;
+  color: $color-pine;
   font-family: inherit;
   font-size: $fs-base;
   font-weight: 600;
@@ -23,7 +23,6 @@
 
   &:hover {
     border-color: $color-pine;
-    color: $color-pine;
   }
 
   &.selected {

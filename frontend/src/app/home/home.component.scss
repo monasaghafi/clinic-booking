@@ -1,245 +1,109 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'typography' as *;
+@use 'public' as *;
 
-// Public home, multi-doctor clinic.
-// The page is the clinic's appointment book: a short intro, then the list
-// of doctors as ruled rows you can book straight from.
+// Public home, multi-doctor clinic. Structure follows the Cal.com system
+// (see DESIGN.md): a white hero where the product itself (live free times)
+// is the picture, white doctor cards, a grey band of feature cards that
+// show the real UI in miniature, FAQ, a light CTA well and a dark footer.
 
-:host {
-  display: block;
-  background: $color-bone;
-  color: $color-ink;
-}
+@include public-page;
 
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 $space-7;
+// ---- hero ----
+.hero {
+  padding: 80px 0 $space-section;
 
   @include mobile {
-    padding: 0 $space-4;
+    padding: $space-8 0 $space-10;
   }
 }
 
-h2 {
-  font-size: $fs-2xl;
-  line-height: 1.4;
-}
-
-// ---- nav ----
-.nav {
-  background: $color-white;
-  border-bottom: 1px solid $color-line;
-}
-
-.nav-inner {
-  display: flex;
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: $space-10;
   align-items: center;
-  gap: $space-7;
-  height: 68px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: $fs-md;
-  color: $color-ink;
-  text-decoration: none;
-}
-
-.brand-mark {
-  width: 32px;
-  height: 32px;
-}
-
-.nav-links {
-  display: flex;
-  gap: $space-6;
-
-  a {
-    color: $color-sage;
-    text-decoration: none;
-    font-size: $fs-base;
-
-    &:hover {
-      color: $color-ink;
-    }
-  }
 
   @include mobile {
-    display: none;
-  }
-}
-
-.nav-actions {
-  margin-inline-start: auto;
-  display: flex;
-  align-items: center;
-  gap: $space-5;
-}
-
-.link-quiet {
-  color: $color-ink;
-  font-weight: 500;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
-.btn-primary {
-  @include btn-primary;
-  display: inline-block;
-  text-decoration: none;
-  padding: 10px 18px;
-}
-
-// ---- intro ----
-.intro {
-  background: $color-white;
-  border-bottom: 1px solid $color-line;
-}
-
-.intro-inner {
-  padding-top: 72px;
-  padding-bottom: 56px;
-
-  @include mobile {
-    padding-top: 40px;
-    padding-bottom: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-8;
   }
 }
 
 h1 {
-  font-size: 52px;
-  line-height: 1.3;
-  max-width: 18ch;
-  color: $color-ink;
+  @include display-xl;
+  max-width: 12ch;
 
   @include mobile {
-    font-size: 34px;
+    font-size: 38px;
   }
 }
 
 .lead {
   margin-top: $space-5;
-  max-width: 56ch;
+  max-width: 46ch;
   font-size: $fs-lg;
   line-height: 1.8;
-  color: $color-sage;
-
-  @include mobile {
-    font-size: $fs-md;
-  }
+  color: $color-body;
 }
 
-// ---- doctor directory ----
-.directory {
-  padding: 56px 0 72px;
-}
-
-.dir-head {
-  display: flex;
-  align-items: baseline;
-  gap: $space-4;
-}
-
-.count {
-  color: $color-sage;
-  font-size: $fs-sm;
-}
-
-.tabs {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: $space-1 $space-5;
-  margin-top: $space-5;
-  border-bottom: 1px solid $color-line-strong;
-}
-
-.tab {
-  background: none;
-  border: 0;
-  padding: 10px 0;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  font-size: $fs-base;
-  color: $color-sage;
-  cursor: pointer;
-
-  &:hover {
-    color: $color-ink;
-  }
-
-  &.on {
-    color: $color-pine;
-    font-weight: 600;
-    border-bottom-color: $color-pine;
-  }
-}
-
-.state {
-  padding: $space-8 0;
-  color: $color-sage;
-}
-
-.rows {
-  margin-top: $space-6;
-  background: $color-white;
-  border: 1px solid $color-line;
-  border-radius: $radius-md;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: $space-6;
-  padding: $space-6;
-
-  & + & {
-    border-top: 1px solid $color-line;
-  }
-
-  @include mobile {
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: $space-3 $space-4;
-    padding: $space-5 $space-4;
-
-    .facts,
-    .book {
-      grid-column: 1 / -1;
-    }
-  }
-}
-
-.who {
-  h3 {
-    font-family: $font-body;
-    font-size: $fs-lg;
-    font-weight: 700;
-  }
-
-  .spec {
-    color: $color-pine;
-    font-weight: 500;
-  }
-
-  .bio {
-    margin-top: 2px;
-    color: $color-sage;
-    font-size: $fs-sm;
-  }
+  gap: $space-3;
+  margin-top: $space-7;
 }
 
 .facts {
+  margin-top: $space-6;
+  font-size: $fs-sm;
+  color: $color-sage;
+}
+
+// ---- doctor cards ----
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $space-5;
+}
+
+.doc-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+
+  &:hover {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.doc-top {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+
+  h3 {
+    @include title-sm;
+    margin-bottom: 4px;
+  }
+}
+
+.bio {
+  color: $color-body;
+  font-size: $fs-sm;
+  flex: 1;
+}
+
+.doc-facts {
   display: flex;
   gap: $space-7;
   margin: 0;
+  padding-top: $space-4;
+  border-top: 1px solid $color-line;
 
   dt {
     font-size: $fs-xs;
@@ -247,169 +111,166 @@ h1 {
   }
 
   dd {
-    margin: 0;
+    margin: 2px 0 0;
     font-weight: 600;
-    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-
-  .money {
-    color: $color-bronze;
-  }
 }
 
-.book {
-  white-space: nowrap;
-
-  @include mobile {
-    width: 100%;
-  }
-}
-
-// ---- how it works ----
-.how {
-  background: $color-white;
-  border-top: 1px solid $color-line;
-  border-bottom: 1px solid $color-line;
-}
-
-.how-inner {
+// ---- how it works: feature cards with UI fragments ----
+.steps {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: $space-8;
-  padding-top: 64px;
-  padding-bottom: 64px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-5;
 
   @include mobile {
     grid-template-columns: 1fr;
-    gap: $space-5;
-    padding-top: 40px;
-    padding-bottom: 40px;
   }
 }
 
-.steps {
-  counter-reset: step;
-  display: grid;
-  gap: $space-6;
-
-  li {
-    counter-increment: step;
-    position: relative;
-    padding-inline-start: 44px;
-  }
-
-  li::before {
-    content: counter(step, persian);
-    position: absolute;
-    inset-inline-start: 0;
-    top: 0;
-    font-family: $font-display;
-    font-size: $fs-xl;
-    line-height: 1.2;
-    color: $color-pine;
-  }
+.step {
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  padding: $space-5;
 
   h3 {
-    font-family: $font-body;
-    font-size: $fs-md;
-    font-weight: 700;
-  }
-
-  p {
-    color: $color-sage;
-  }
-}
-
-// ---- faq ----
-.faq-inner {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: $space-8;
-  padding-top: 64px;
-  padding-bottom: 72px;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-    gap: $space-4;
-    padding-top: 40px;
-    padding-bottom: 48px;
-  }
-}
-
-.faq-list details {
-  border-bottom: 1px solid $color-line-strong;
-
-  &:first-child {
-    border-top: 1px solid $color-line-strong;
-  }
-
-  summary {
-    cursor: pointer;
-    list-style: none;
-    padding: $space-4 0;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    gap: $space-4;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &::after {
-      content: '+';
-      color: $color-sage;
-      font-weight: 400;
-      font-size: $fs-lg;
-      line-height: 1;
-    }
-  }
-
-  &[open] summary::after {
-    content: '−';
-  }
-
-  p {
-    padding-bottom: $space-5;
-    max-width: 62ch;
-    color: $color-sage;
-  }
-}
-
-// ---- footer ----
-.footer {
-  background: $color-pine-deep;
-  color: rgba(255, 255, 255, 0.78);
-  padding: $space-8 0 96px;
-  font-size: $fs-sm;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: $space-6;
-  flex-wrap: wrap;
-
-  strong {
-    color: $color-white;
-    font-size: $fs-md;
+    @include title-sm;
+    margin-top: $space-5;
   }
 
   p {
     margin-top: $space-1;
-  }
-
-  .phone {
-    text-align: end;
+    color: $color-sage;
+    font-size: $fs-sm;
   }
 }
 
-.footer-links {
+.fragment {
+  height: 132px;
+  border-radius: $radius-sm;
+  background: $color-bone;
+  border: 1px solid $color-line;
+  padding: $space-4;
   display: flex;
-  gap: $space-5;
+  flex-direction: column;
+  justify-content: center;
+  gap: $space-2;
+  font-size: $fs-xs;
+  overflow: hidden;
+}
 
-  a {
+.frag-chips {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: $radius-pill;
+  background: $color-surface;
+
+  span {
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    color: $color-sage;
+  }
+
+  .on {
+    background: $color-white;
+    color: $color-ink;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px $color-line;
+  }
+}
+
+.frag-row {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding: 6px 10px;
+
+  i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $color-primary-tint;
+  }
+
+  b {
+    width: 64px;
+    height: 6px;
+    border-radius: 3px;
+    background: $color-line-strong;
+  }
+
+  em {
+    margin-inline-start: auto;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  &.faint {
+    opacity: 0.55;
+  }
+}
+
+.frag-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+
+  span {
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 6px;
+    background: $color-white;
+    border: 1px solid $color-line;
+    color: $color-pine;
+    font-weight: 600;
+  }
+
+  .on {
+    background: $color-pine;
+    border-color: $color-pine;
     color: $color-white;
+  }
+
+  .off {
+    color: $color-line-strong;
+    text-decoration: line-through;
+  }
+}
+
+.frag-pay {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding: 8px 10px;
+  font-weight: 600;
+
+  small {
+    margin-inline-start: auto;
+    font-weight: 400;
+    color: $color-sage;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid $color-line-strong;
+  }
+
+  &.on {
+    border-color: $color-pine;
+
+    .dot {
+      border: 4px solid $color-pine;
+    }
   }
 }

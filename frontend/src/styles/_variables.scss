@@ -1,59 +1,65 @@
 // ============================================================
-// Design tokens — single source of truth for the visual identity.
-// Mirrors the palette used in the standalone HTML design preview,
-// so the real Angular app looks identical to what was approved.
+// Design tokens: the single source of truth for the visual identity.
+// See DESIGN.md at the repo root for how they are meant to be used.
+//
+// Structure borrowed from the Cal.com system in
+// .claude/skills/awesome-design-md (white canvas, one strong primary,
+// light-grey surfaces for grouped content, hierarchical radii, a dark
+// footer that closes long pages). Colour and type are this clinic's own.
 // ============================================================
 
-// ---- Color: "appointment book" palette ----
-// Ballpoint-blue ink on plain white paper, the colours of a paper
-// appointment book and a prescription pad. No gradients, no teal.
-// Variable names are kept from the first design (pine = brand primary,
-// bone = page background, bronze = accent, sage = muted text) so every
-// component picks up the look without renaming anything.
-$color-ink:        #1E2329;  // primary text
-$color-pine:       #1F3F8C;  // pen blue: buttons, links, active states
-$color-pine-soft:  #18326F;  // hover on pen-blue surfaces
-$color-pine-deep:  #142A5C;  // dark surfaces (ticket stub, footer)
-$color-sage:       #5D636C;  // secondary text, labels
-$color-bronze:     #8A5A12;  // warm accent, used only for money
-$color-bone:       #F2F2EF;  // page background (neutral paper grey)
-$color-parchment:  #E9EDF6;  // selected rows, ticket stub
-$color-white:      #FFFFFF;
-$color-primary-tint: #E9EDF6; // active nav, chosen chip
-$color-stamp:      #B0362B;  // the red of a clinic stamp: "today", warnings
+// ---- Colour ----
+// Variable names are kept from the first design so every component picks
+// up the new values: pine = primary, bone = app background, sage = muted
+// text, bronze = money, parchment / primary-tint = selected state.
+$color-ink:          #14171C;  // headings, primary text
+$color-body:         #3A4049;  // long-form body text
+$color-sage:         #6A707A;  // secondary text, labels
+$color-pine:         #1F3F8C;  // primary: buttons, links, focus, selection
+$color-pine-soft:    #18326F;  // primary pressed / hover
+$color-pine-deep:    #11151C;  // dark surface (footer, ticket stub)
+$color-primary-tint: #EBEFF8;  // selected row, active nav, chosen chip
+$color-parchment:    #EBEFF8;
+$color-bronze:       #14171C;  // prices are set in ink, weight 600
+$color-white:        #FFFFFF;  // canvas
+$color-bone:         #F7F8FA;  // app background, soft surface
+$color-surface:      #F3F4F6;  // grouped content (feature cards, wells)
 
-$color-line:        #E0E0DA; // ruled lines
-$color-line-strong: #C4C5BE; // input borders
-$color-bronze-soft: rgba(31, 63, 140, 0.18); // focus rings
+$color-line:        #E6E7EA;  // hairline
+$color-line-strong: #D3D5DA;  // input borders
+$color-bronze-soft: rgba(31, 63, 140, 0.20); // focus ring
 
-// ---- Status colors ----
-$color-success:   #2F6B3A;
-$color-success-bg: #E3EFE2;
-$color-pending:   #8A5A12;
-$color-pending-bg: #F5ECD9;
-$color-neutral-bg: #ECECE8;
-$color-danger:    #B0362B;
-$color-danger-bg: #F7E3E0;
+// ---- Status ----
+$color-success:    #17784A;
+$color-success-bg: #E5F4EC;
+$color-pending:    #965C00;
+$color-pending-bg: #FBF0DC;
+$color-neutral-bg: #F1F2F4;
+$color-danger:     #C0392B;
+$color-danger-bg:  #FBE9E7;
+$color-stamp:      #C0392B;
 
 // ---- Typography ----
-// Headings: Noto Naskh Arabic, the letterforms of printed Persian
-// (prescriptions, letterheads, books). Interface text: Vazirmatn, which
-// stays readable at small sizes and has proper Persian digits.
-$font-display: 'Noto Naskh Arabic', 'Vazirmatn', Tahoma, serif;
+// Display: Readex Pro, a geometric Arabic-script face with even strokes,
+// the role Cal Sans plays for Cal.com. Text: Vazirmatn, built for Persian
+// UI at small sizes. Persian is never letter-spaced.
+$font-display: 'Readex Pro', 'Vazirmatn', Tahoma, sans-serif;
 $font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // times, prices (tabular figures)
+$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // tabular figures
 
-$fs-xs:   12px;
-$fs-sm:   13.5px;
-$fs-base: 15px;
-$fs-md:   16px;
-$fs-lg:   19px;
-$fs-xl:   23px;
-$fs-2xl:  28px;
-$fs-3xl:  34px;
-$fs-4xl:  48px;
+// Type scale (px / line-height in _typography.scss)
+$fs-xs:   12px;   // caption-sm
+$fs-sm:   13px;   // caption
+$fs-base: 15px;   // body-sm, UI default
+$fs-md:   16px;   // body, title-sm
+$fs-lg:   18px;   // title-md
+$fs-xl:   22px;   // title-lg
+$fs-2xl:  28px;   // display-sm
+$fs-3xl:  36px;   // display-md
+$fs-4xl:  48px;   // display-lg
+$fs-5xl:  60px;   // display-xl (home hero)
 
-// ---- Spacing scale (multiples of 4px) ----
+// ---- Spacing (4px base) ----
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
@@ -62,25 +68,28 @@ $space-5: 20px;
 $space-6: 24px;
 $space-7: 32px;
 $space-8: 40px;
-$space-9: 56px;
-$space-10: 72px;
+$space-9: 48px;
+$space-10: 64px;
+$space-section: 96px;
 
-// ---- Radius & shadow ----
-// Small radii: controls 6px, panels 8px. Surfaces are separated by
-// lines, not by soft shadows. Only floating layers (modals) cast one.
-$radius-sm: 6px;
-$radius-md: 8px;
-$radius-lg: 8px;
-$radius-pill: 100px;
-
-$shadow-card: none;
-$shadow-card-hover: none;
-$shadow-modal: 0 18px 50px -12px rgba(20, 24, 30, 0.35);
+// ---- Radius (hierarchical) ----
+$radius-xs: 4px;    // tags inside dense tables
+$radius-sm: 8px;    // buttons, inputs, nav items
+$radius-md: 12px;   // cards, panels
+$radius-lg: 12px;
+$radius-xl: 16px;   // hero product card, modals
+$radius-pill: 9999px; // segmented control, badges
+// ---- Elevation ----
+$shadow-xs: 0 1px 2px rgba(17, 21, 28, 0.05);
+$shadow-card: 0 1px 2px rgba(17, 21, 28, 0.04);
+$shadow-card-hover: 0 1px 2px rgba(17, 21, 28, 0.04), 0 8px 24px -12px rgba(17, 21, 28, 0.18);
+$shadow-float: 0 1px 2px rgba(17, 21, 28, 0.05), 0 24px 48px -20px rgba(17, 21, 28, 0.25);
+$shadow-modal: 0 24px 60px -16px rgba(17, 21, 28, 0.35);
 
 // ---- Motion ----
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
 // ---- Layout ----
-$rail-width: 232px;
-$content-max-width: 1180px;
+$rail-width: 240px;
+$content-max-width: 1120px;
 $breakpoint-mobile: 760px;

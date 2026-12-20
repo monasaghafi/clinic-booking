@@ -1,0 +1,321 @@
+// ============================================================
+// Shared chrome for the public pages (clinic home, single-doctor home):
+// top nav, buttons, section rhythm, FAQ, CTA band and the dark footer.
+// Include once at the top of the page component's stylesheet:
+//   @use 'public' as *;  @include public-page;
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+@mixin public-page {
+  :host {
+    display: block;
+    background: $color-white;
+    color: $color-ink;
+  }
+
+  .wrap {
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: 0 $space-7;
+
+    @include mobile {
+      padding: 0 $space-4;
+    }
+  }
+
+  h2 {
+    @include display-md;
+
+    @include mobile {
+      font-size: $fs-2xl;
+    }
+  }
+
+  .muted {
+    color: $color-sage;
+  }
+
+  // ---- buttons ----
+  .btn-primary {
+    @include btn-primary;
+  }
+
+  .btn-secondary {
+    @include btn-ghost;
+  }
+
+  .btn-text {
+    @include btn-base;
+    background: transparent;
+    border: 1px solid transparent;
+    color: $color-ink;
+
+    &:hover {
+      background: $color-bone;
+    }
+  }
+
+  .lg {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: $fs-md;
+  }
+
+  .block {
+    width: 100%;
+  }
+
+  // ---- nav ----
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid $color-line;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: $space-7;
+    height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: $fs-md;
+    color: $color-ink;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: $space-1;
+
+    a {
+      color: $color-body;
+      text-decoration: none;
+      font-size: $fs-base;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: $radius-sm;
+
+      &:hover {
+        background: $color-bone;
+        color: $color-ink;
+      }
+    }
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  .nav-actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  // ---- sections ----
+  .section {
+    padding: $space-section 0;
+
+    @include mobile {
+      padding: $space-10 0;
+    }
+
+    &.tint {
+      background: $color-bone;
+      border-block: 1px solid $color-line;
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-5;
+    margin-bottom: $space-8;
+
+    p {
+      margin-top: $space-2;
+      color: $color-sage;
+      font-size: $fs-md;
+      max-width: 52ch;
+    }
+  }
+
+  .state {
+    padding: $space-8 0;
+    color: $color-sage;
+  }
+
+  .badge {
+    @include status-tag($color-surface, $color-body);
+  }
+
+  // ---- faq ----
+  .faq-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: $space-10;
+
+    .muted {
+      margin-top: $space-3;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $space-6;
+    }
+  }
+
+  .faq-list details {
+    border-bottom: 1px solid $color-line;
+
+    &:first-child {
+      border-top: 1px solid $color-line;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: $space-5 0;
+      font-size: $fs-md;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $space-4;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: '';
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-inline-end: 2px solid $color-sage;
+        border-bottom: 2px solid $color-sage;
+        transform: rotate(45deg) translateY(-3px);
+        transition: transform 0.2s $ease-standard;
+      }
+    }
+
+    &[open] summary::after {
+      transform: rotate(-135deg) translateY(-3px);
+    }
+
+    p {
+      padding-bottom: $space-5;
+      max-width: 62ch;
+      color: $color-body;
+    }
+  }
+
+  // ---- CTA band ----
+  .cta-wrap {
+    padding-top: 0;
+  }
+
+  .cta {
+    @include well;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-6;
+    padding: $space-9;
+
+    h2 {
+      @include display-sm;
+    }
+
+    p {
+      margin-top: $space-2;
+      color: $color-sage;
+    }
+
+    @include mobile {
+      padding: $space-7 $space-5;
+    }
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: $space-3;
+    flex-wrap: wrap;
+  }
+
+  // ---- footer ----
+  .footer {
+    background: $color-pine-deep;
+    color: #A3A9B4;
+    padding: $space-10 0 112px;
+    font-size: $fs-sm;
+
+    a {
+      color: #E4E6EA;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-8;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    strong {
+      color: $color-white;
+      font-size: $fs-md;
+    }
+  }
+
+  .footer-cols {
+    display: flex;
+    gap: $space-10;
+    flex-wrap: wrap;
+
+    h4 {
+      margin: 0 0 $space-3;
+      color: $color-white;
+      font-size: $fs-sm;
+      font-weight: 600;
+    }
+
+    p + p {
+      margin-top: $space-1;
+    }
+
+    .phone {
+      text-align: end;
+    }
+  }
+}

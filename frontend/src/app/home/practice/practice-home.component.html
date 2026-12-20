@@ -15,7 +15,7 @@
       }
     </nav>
     <div class="nav-actions">
-      <a routerLink="/login" class="link-quiet">ورود</a>
+      <a routerLink="/login" class="btn-text">ورود</a>
       <button type="button" class="btn-primary" (click)="book()">گرفتن نوبت</button>
     </div>
   </div>
@@ -25,34 +25,37 @@
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="specialty">{{ doctor().specialty.name }}</p>
+        <span class="badge">{{ doctor().specialty.name }}</span>
         <h1>{{ doctor().user.full_name }}</h1>
         @if (settings().tagline) {
-          <p class="tagline">{{ settings().tagline }}</p>
+          <p class="lead">{{ settings().tagline }}</p>
         }
         <div class="hero-actions">
-          <button type="button" class="btn-primary big" (click)="book()">گرفتن نوبت آنلاین</button>
-          @if (settings().phone) {
-            <a class="link-quiet" [href]="phoneHref()">یا تماس با مطب: <span dir="ltr">{{ settings().phone }}</span></a>
-          }
+          <button type="button" class="btn-primary lg" (click)="book()">گرفتن نوبت آنلاین</button>
+          <a href="#services" class="btn-secondary lg">خدمات و هزینه‌ها</a>
         </div>
         <dl class="card-facts">
           <div><dt>مدت ویزیت</dt><dd>{{ doctor().visit_duration_minutes }} دقیقه</dd></div>
           <div><dt>هزینه ویزیت</dt><dd>{{ doctor().visit_price | number }} تومان</dd></div>
-          @if (settings().address) {
-            <div class="wide"><dt>نشانی مطب</dt><dd>{{ settings().address }}</dd></div>
+          @if (settings().phone) {
+            <div><dt>تلفن مطب</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
           }
         </dl>
       </div>
-      <div class="portrait">
-        <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="300" />
+      <div class="hero-product">
+        <app-booking-preview [doctors]="[doctor()]" (book)="book()" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-title">
+  <section class="section tint" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <h2 id="services-title">خدمات و هزینه‌ها</h2>
+      <div class="section-head">
+        <div>
+          <h2 id="services-title">خدمات و هزینه‌ها</h2>
+          <p>هزینه هر خدمت پیش از رزرو مشخص است.</p>
+        </div>
+      </div>
 
       @if (loading()) {
         <p class="muted">فهرست خدمات در حال بارگذاری است…</p>
@@ -89,7 +92,7 @@
 
   @if (about()) {
     <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap split">
+      <div class="wrap faq-inner">
         <h2 id="about-title">درباره {{ doctor().user.full_name }}</h2>
         <p class="about-text">{{ about() }}</p>
       </div>
@@ -97,7 +100,7 @@
   }
 
   <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap split">
+    <div class="wrap faq-inner">
       <h2 id="faq-title">پرسش‌های رایج</h2>
       <div class="faq-list">
         @for (item of faqs; track item.q) {
@@ -111,10 +114,11 @@
   </section>
 
   @if (settings().address || settings().phone) {
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap split">
-        <h2 id="contact-title">نشانی و تلفن</h2>
+    <section class="section cta-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="cta">
         <div>
+          <h2 id="contact-title">نشانی و تلفن</h2>
           <dl class="contact-list">
             @if (settings().address) {
               <div><dt>نشانی</dt><dd>{{ settings().address }}</dd></div>
@@ -123,7 +127,8 @@
               <div><dt>تلفن</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
             }
           </dl>
-          <button type="button" class="btn-primary" (click)="book()">گرفتن نوبت آنلاین</button>
+        </div>
+        <button type="button" class="btn-primary lg" (click)="book()">گرفتن نوبت آنلاین</button>
         </div>
       </div>
     </section>
@@ -132,8 +137,17 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span>{{ settings().clinic_name }}</span>
-    <a routerLink="/login">ورود بیماران</a>
+    <div class="footer-brand">
+      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <strong>{{ settings().clinic_name }}</strong>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>بیماران</h4>
+        <p><a routerLink="/login">ورود</a></p>
+        <p><a routerLink="/register">ساخت حساب</a></p>
+      </div>
+    </div>
   </div>
 </footer>
 

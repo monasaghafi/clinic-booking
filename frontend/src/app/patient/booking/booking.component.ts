@@ -10,13 +10,9 @@ import { BookingFlowService } from './booking-flow.service';
 import { DateChip, DateChipStripComponent } from '../../shared/date-chip-strip/date-chip-strip.component';
 import { SlotGridComponent } from '../../shared/slot-grid/slot-grid.component';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
+import { upcomingDateChips } from '../../shared/dates';
 
 const DAYS_AHEAD = 14;
-const WEEKDAY_LABELS = ['یک', 'دو', 'سه', 'چهار', 'پنج', 'جمعه', 'شنبه'];
-
-function toIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 
 @Component({
   selector: 'app-booking',
@@ -44,11 +40,7 @@ export class BookingComponent implements OnInit {
     () => !!this.selectedSlot() && (!this.needsService() || !!this.selectedService())
   );
 
-  readonly dates: DateChip[] = Array.from({ length: DAYS_AHEAD }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() + i);
-    return { iso: toIsoDate(date), dow: WEEKDAY_LABELS[date.getDay()], day: date.getDate() };
-  });
+  readonly dates: DateChip[] = upcomingDateChips(DAYS_AHEAD);
 
   readonly loadingSlots = signal(true);
   readonly slots = signal<AvailableSlot[]>([]);

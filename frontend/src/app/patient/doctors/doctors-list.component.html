@@ -14,23 +14,25 @@
 } @else if (filteredDoctors().length === 0) {
   <p class="text-muted">در این تخصص پزشکی ثبت نشده است.</p>
 } @else {
-  <ul class="rows">
+  <div class="doc-grid">
     @for (doctor of filteredDoctors(); track doctor.id) {
-      <li class="row">
-        <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
-        <div class="who">
-          <div class="doc-name">{{ doctor.user.full_name }}</div>
-          <div class="doc-spec">{{ doctor.specialty.name }}</div>
-          @if (doctor.bio) {
-            <p class="doc-bio">{{ doctor.bio }}</p>
-          }
+      <article class="doc-card">
+        <div class="doc-top">
+          <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
+          <div>
+            <h3 class="doc-name">{{ doctor.user.full_name }}</h3>
+            <span class="badge">{{ doctor.specialty.name }}</span>
+          </div>
         </div>
+        @if (doctor.bio) {
+          <p class="doc-bio">{{ doctor.bio }}</p>
+        }
         <dl class="facts">
           <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes }} دقیقه</dd></div>
-          <div><dt>هزینه ویزیت</dt><dd class="money">{{ doctor.visit_price | number }} تومان</dd></div>
+          <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | number }} تومان</dd></div>
         </dl>
         <button type="button" class="btn-book" (click)="bookWith(doctor.id)">دیدن ساعت‌های خالی</button>
-      </li>
+      </article>
     }
-  </ul>
+  </div>
 }

@@ -5,7 +5,8 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { DoctorsService } from '../services/doctors.service';
 import { Doctor, Specialty } from '../models/models';
-import { PillOption } from '../shared/pill-toggle/pill-toggle.component';
+import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
+import { BookingPreviewComponent } from '../shared/booking-preview/booking-preview.component';
 import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
 import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
@@ -23,7 +24,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AvatarCircleComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
+  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

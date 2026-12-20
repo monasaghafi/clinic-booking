@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
-import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
+import { BookingPreviewComponent } from '../../shared/booking-preview/booking-preview.component';
 
 /**
  * Public home page of a single doctor's practice (clinic mode
@@ -13,7 +13,7 @@ import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [AvatarCircleComponent, DecimalPipe, RouterLink],
+  imports: [BookingPreviewComponent, DecimalPipe, RouterLink],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })

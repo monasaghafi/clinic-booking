@@ -1,8 +1,9 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'typography' as *;
 
-// Sign-in / sign-up: one quiet column on paper. The brand sits where a
-// letterhead would, the form is the only thing on the page.
+// Sign-in / sign-up, after the Cal.com auth screens: logo and title
+// centred above one white card on the soft grey app background.
 
 :host {
   display: block;
@@ -15,28 +16,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: $space-7 $space-5 $space-10;
+  padding: $space-10 $space-4;
+
+  @include mobile {
+    padding-top: $space-8;
+  }
 }
 
 .login-left {
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
+  text-align: center;
 
   h1 {
-    font-size: $fs-3xl;
-    line-height: 1.4;
-    margin-top: 72px;
-
-    @include mobile {
-      margin-top: $space-8;
-      font-size: $fs-2xl;
-    }
+    @include display-sm;
+    margin-top: $space-6;
   }
 
   .tag {
     margin-top: $space-2;
     color: $color-sage;
-    font-size: $fs-md;
   }
 }
 
@@ -57,21 +56,16 @@
 
 .login-right {
   width: 100%;
-  max-width: 440px;
-  margin-top: $space-6;
+  max-width: 420px;
+  margin-top: $space-7;
 }
 
 .login-card {
-  width: 100%;
-  max-width: 420px;
-  background: $color-white;
-  border: 1px solid $color-line;
-  border-radius: $radius-lg;
-  padding: $space-8 $space-7;
+  @include card;
+  padding: $space-7;
 
-  h2 {
-    font-size: $fs-xl;
-    margin-bottom: $space-6;
+  @include mobile {
+    padding: $space-6 $space-5;
   }
 }
 
@@ -80,10 +74,10 @@
 
   label {
     display: block;
-    color: $color-sage;
-    font-size: 13px;
+    color: $color-ink;
+    font-size: $fs-sm;
     font-weight: 600;
-    margin-bottom: $space-2;
+    margin-bottom: 6px;
   }
 
   input {
@@ -118,12 +112,12 @@ button.btn-primary {
   margin: -$space-2 0 $space-6;
   padding: $space-4;
   border-radius: $radius-md;
-  background: $color-primary-tint;
-  border: 1px dashed rgba(31, 63, 140, 0.35);
+  background: $color-bone;
+  border: 1px dashed $color-line-strong;
 
   p {
     font-size: $fs-sm;
-    color: $color-pine-deep;
+    color: $color-body;
     margin-bottom: $space-3;
   }
 }

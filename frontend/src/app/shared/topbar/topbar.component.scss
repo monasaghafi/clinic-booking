@@ -5,10 +5,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: $space-3 $space-7;
-  min-height: 68px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: saturate(180%) blur(12px);
+  padding: $space-2 $space-8;
+  min-height: 60px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid $color-line;
   position: sticky;
   top: 0;
@@ -21,10 +21,10 @@
 }
 
 .crumb {
-  font-family: $font-display;
-  font-weight: 700;
-  font-size: $fs-lg;
-  color: $color-ink;
+  font-family: $font-body;
+  font-weight: 500;
+  font-size: $fs-base;
+  color: $color-sage;
 }
 
 .topbar-actions {

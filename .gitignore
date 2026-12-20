@@ -23,3 +23,5 @@ postgres_data/
 .idea/
 .DS_Store
 Thumbs.db
+.claude/skills/design-taste-frontend/assets/
+.taste-skill/

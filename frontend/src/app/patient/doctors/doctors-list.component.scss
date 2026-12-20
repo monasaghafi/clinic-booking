@@ -7,91 +7,82 @@
 
   h2 {
     @include display-font;
-    font-size: 28px;
+    font-size: $fs-2xl;
   }
 
   .sub {
     color: $color-sage;
-    margin-top: $space-1;
   }
 }
 
-app-pill-toggle {
-  display: block;
-  margin-bottom: $space-6;
+.rows {
+  margin-top: $space-5;
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
 }
 
-.grid {
+.row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: $space-5;
-}
-
-.doc-card {
-  @include card;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  transition: transform 0.2s $ease-standard, box-shadow 0.2s $ease-standard;
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: $shadow-card-hover;
-  }
-}
-
-.doc-top {
-  display: flex;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: $space-3;
+  gap: $space-5;
+  padding: $space-5;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  @include mobile {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: $space-3 $space-4;
+
+    .facts,
+    .btn-book {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .doc-name {
-  font-weight: 800;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: $fs-md;
 }
 
 .doc-spec {
-  font-size: 13px;
   color: $color-pine;
-  font-weight: 600;
+  font-size: $fs-sm;
+  font-weight: 500;
 }
 
 .doc-bio {
-  font-size: 13.5px;
   color: $color-sage;
-  line-height: 1.8;
+  font-size: $fs-sm;
 }
 
-.doc-meta {
+.facts {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: $space-3;
-  border-top: 1px dashed $color-line;
-}
+  gap: $space-6;
+  margin: 0;
 
-.doc-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: $color-sage;
-}
-
-.doc-price {
-  font-weight: 800;
-  font-size: 16px;
-
-  small {
-    font-weight: 500;
-    font-size: 12px;
+  dt {
+    font-size: $fs-xs;
     color: $color-sage;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .money {
+    color: $color-bronze;
   }
 }
 
 .btn-book {
   @include btn-primary;
-  width: 100%;
+  white-space: nowrap;
 }

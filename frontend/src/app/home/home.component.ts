@@ -5,12 +5,9 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { DoctorsService } from '../services/doctors.service';
 import { Doctor, Specialty } from '../models/models';
-import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
+import { PillOption } from '../shared/pill-toggle/pill-toggle.component';
 import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
-import { IconComponent } from '../shared/icon/icon.component';
 import { ClinicSettingsService } from '../services/clinic-settings.service';
-import { RevealDirective } from '../shared/reveal/reveal.directive';
-import { ServiceIconComponent } from '../shared/service-icon/service-icon.component';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
@@ -26,7 +23,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [PillToggleComponent, AvatarCircleComponent, IconComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, RevealDirective, ServiceIconComponent],
+  imports: [AvatarCircleComponent, DecimalPipe, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -40,29 +37,13 @@ export class HomeComponent {
   readonly loading = signal(true);
   readonly doctors = signal<Doctor[]>([]);
   readonly selectedSpecialty = signal<number>(ALL_SPECIALTIES);
-  readonly specialtyCount = computed(() => this.specialtyOptions().length - 1);
-
-  /** One tile per specialty, with how many doctors practise it. */
-  readonly specialties = computed(() => {
-    const counts = new Map<number, { specialty: Specialty; doctors: number }>();
-    for (const doctor of this.doctors()) {
-      const entry = counts.get(doctor.specialty.id) ?? { specialty: doctor.specialty, doctors: 0 };
-      entry.doctors++;
-      counts.set(doctor.specialty.id, entry);
-    }
-    return [...counts.values()];
-  });
-
-  /** Up to three portraits for the hero collage. */
-  readonly heroDoctors = computed(() => this.doctors().slice(0, 3));
-  readonly mainAvatar = computed(() => (this.heroDoctors() as Array<{ user?: { avatar_url?: string | null } }>)[0]?.user?.avatar_url || 'images/doctors/doctor-1.svg');
 
   readonly faqs = [
-    { q: 'چطور نوبت بگیرم؟', a: 'پزشک یا خدمت مورد نظر را انتخاب کنید، از بین ساعت‌های خالی یکی را بزنید و رزرو را تایید کنید. کل کار چند دقیقه بیشتر طول نمی‌کشد.' },
-    { q: 'پرداخت چطور انجام می‌شود؟', a: 'می‌توانید آنلاین از درگاه امن بانکی پرداخت کنید تا نوبت فوری تایید شود، یا پرداخت را به زمان حضور در کلینیک بسپارید.' },
-    { q: 'اگر نتوانستم بیایم، نوبت را لغو کنم؟', a: 'بله. از بخش «نوبت‌های من» هر زمان که بخواهید نوبت را لغو می‌کنید و ساعت آن برای دیگران آزاد می‌شود.' },
-    { q: 'آیا قبل از نوبت یادآوری می‌گیرم؟', a: 'بله، پیش از زمان نوبت یک پیامک یادآوری برایتان ارسال می‌شود.' },
-    { q: 'پرونده و نسخه‌هایم کجا هستند؟', a: 'بعد از ویزیت، توصیه‌ها و نسخه پزشک در بخش «پرونده پزشکی» حساب شما ذخیره می‌شود و همیشه در دسترس است.' }
+    { q: 'برای نوبت گرفتن باید حساب بسازم؟', a: 'بله. با ایمیل و شماره موبایل یک حساب می‌سازید تا نوبت، رسید پرداخت و پرونده‌تان یک‌جا بماند.' },
+    { q: 'هزینه ویزیت را کی می‌پردازم؟', a: 'بعد از انتخاب ساعت، یا همان‌جا از درگاه بانکی می‌پردازید و نوبت فوری تایید می‌شود، یا پرداخت را به روز ویزیت در کلینیک می‌گذارید.' },
+    { q: 'اگر نتوانم بیایم چه کنم؟', a: 'از صفحه «نوبت‌های من» نوبت را لغو کنید تا ساعتش برای بیمار دیگری آزاد شود.' },
+    { q: 'یادآوری نوبت می‌فرستید؟', a: 'بله، پیش از وقت ویزیت یک پیامک یادآوری به شماره‌ای که ثبت کرده‌اید فرستاده می‌شود.' },
+    { q: 'نسخه و توصیه‌های پزشک را کجا ببینم؟', a: 'بعد از ویزیت، آن‌چه پزشک ثبت می‌کند در صفحه «پرونده پزشکی» حساب شما می‌ماند.' }
   ];
 
   scrollTo(id: string): void {
@@ -70,9 +51,9 @@ export class HomeComponent {
   }
 
   readonly steps = [
-    { title: 'پزشک را انتخاب کنید', text: 'بر اساس تخصص جست‌وجو کنید و هزینه ویزیت را از قبل ببینید.' },
-    { title: 'زمان آزاد را رزرو کنید', text: 'نوبت‌های خالی هر روز به‌روز هستند؛ ساعتی را که مناسب شماست بزنید.' },
-    { title: 'آنلاین پرداخت کنید', text: 'با درگاه امن پرداخت کنید و بلیت نوبت و یادآوری پیامکی بگیرید.' }
+    { title: 'پزشک را انتخاب کنید', text: 'تخصص، مدت و هزینه ویزیت هر پزشک در همین صفحه آمده است.' },
+    { title: 'یک ساعت خالی بزنید', text: 'فقط ساعت‌هایی را می‌بینید که هنوز کسی رزرو نکرده است.' },
+    { title: 'نحوه پرداخت را انتخاب کنید', text: 'پرداخت آنلاین نوبت را فوری تایید می‌کند؛ پرداخت در کلینیک هم ممکن است.' }
   ];
 
   readonly specialtyOptions = computed<PillOption<number>[]>(() => {

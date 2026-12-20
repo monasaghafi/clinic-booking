@@ -1,4 +1,3 @@
-import { IconComponent } from '../../shared/icon/icon.component';
 import { environment } from '../../../environments/environment';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +16,7 @@ const HOME_BY_ROLE: Record<string, string[]> = {
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [IconComponent, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })

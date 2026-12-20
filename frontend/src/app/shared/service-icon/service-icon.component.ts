@@ -56,9 +56,9 @@ const KEYWORDS: [Kind, RegExp][] = [
       .tile {
         display: grid;
         place-items: center;
-        border-radius: 14px;
-        color: #0b6e79;
-        background: linear-gradient(135deg, #e6f3f4, #d2ecee);
+        border-radius: 8px;
+        color: #1f3f8c;
+        background: #e9edf6;
       }
 
       svg {

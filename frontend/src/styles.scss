@@ -7,7 +7,7 @@
 @use 'styles/mixins' as *;
 @use 'styles/typography' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -25,7 +25,7 @@ body {
   color: $color-ink;
   font-family: $font-body;
   font-size: $fs-base;
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -100,14 +100,3 @@ button {
   box-shadow: none !important;
 }
 
-// Scroll-reveal (see shared/reveal/reveal.directive.ts)
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.reveal-in {
-  opacity: 1;
-  transform: none;
-}

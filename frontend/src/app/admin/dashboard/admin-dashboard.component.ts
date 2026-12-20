@@ -1,4 +1,4 @@
-import { IconComponent, IconName } from '../../shared/icon/icon.component';
+import { IconName } from '../../shared/icon/icon.component';
 import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -16,7 +16,7 @@ interface StatCard {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [IconComponent, DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })

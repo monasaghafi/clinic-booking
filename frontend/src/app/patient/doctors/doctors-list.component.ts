@@ -1,4 +1,3 @@
-import { IconComponent } from '../../shared/icon/icon.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -13,7 +12,7 @@ const ALL_SPECIALTIES = -1;
 @Component({
   selector: 'app-doctors-list',
   standalone: true,
-  imports: [IconComponent, PillToggleComponent, AvatarCircleComponent, DecimalPipe],
+  imports: [PillToggleComponent, AvatarCircleComponent, DecimalPipe],
   templateUrl: './doctors-list.component.html',
   styleUrl: './doctors-list.component.scss'
 })

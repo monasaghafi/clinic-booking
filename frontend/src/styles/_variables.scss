@@ -4,50 +4,54 @@
 // so the real Angular app looks identical to what was approved.
 // ============================================================
 
-// ---- Color: clean clinical palette (cool neutrals + deep teal) ----
-// The variable names are kept from the first design (pine = brand primary,
+// ---- Color: "appointment book" palette ----
+// Ballpoint-blue ink on plain white paper, the colours of a paper
+// appointment book and a prescription pad. No gradients, no teal.
+// Variable names are kept from the first design (pine = brand primary,
 // bone = page background, bronze = accent, sage = muted text) so every
-// component picks up the new look without renaming anything.
-$color-ink:        #0F172A;  // primary text
-$color-pine:       #0B6E79;  // brand primary (buttons, active states, headings accents)
-$color-pine-soft:  #095A63;  // hover state for primary surfaces
-$color-pine-deep:  #073B42;  // dark brand surfaces (hero, ticket stub)
-$color-sage:       #64748B;  // secondary text, labels, muted UI
-$color-bronze:     #F59E0B;  // sparing warm accent — prices, highlights
-$color-bone:       #F4F7FA;  // page background
-$color-parchment:  #E8F4F5;  // tinted surface (selected items, ticket stub)
+// component picks up the look without renaming anything.
+$color-ink:        #1E2329;  // primary text
+$color-pine:       #1F3F8C;  // pen blue: buttons, links, active states
+$color-pine-soft:  #18326F;  // hover on pen-blue surfaces
+$color-pine-deep:  #142A5C;  // dark surfaces (ticket stub, footer)
+$color-sage:       #5D636C;  // secondary text, labels
+$color-bronze:     #8A5A12;  // warm accent, used only for money
+$color-bone:       #F2F2EF;  // page background (neutral paper grey)
+$color-parchment:  #E9EDF6;  // selected rows, ticket stub
 $color-white:      #FFFFFF;
-$color-primary-tint: #E6F3F4; // soft primary fill (active nav, chips)
+$color-primary-tint: #E9EDF6; // active nav, chosen chip
+$color-stamp:      #B0362B;  // the red of a clinic stamp: "today", warnings
 
-$color-line:        #E5EAF0; // hairline borders
-$color-line-strong: #CBD5E1; // input borders, stronger dividers
-$color-bronze-soft: rgba(11, 110, 121, 0.16); // focus rings
+$color-line:        #E0E0DA; // ruled lines
+$color-line-strong: #C4C5BE; // input borders
+$color-bronze-soft: rgba(31, 63, 140, 0.18); // focus rings
 
 // ---- Status colors ----
-$color-success:   #047857;
-$color-success-bg: #D1FAE5;
-$color-pending:   #B45309;
-$color-pending-bg: #FEF3C7;
-$color-neutral-bg: #EEF2F6;
-$color-danger:    #BE123C;
-$color-danger-bg: #FFE4E6;
+$color-success:   #2F6B3A;
+$color-success-bg: #E3EFE2;
+$color-pending:   #8A5A12;
+$color-pending-bg: #F5ECD9;
+$color-neutral-bg: #ECECE8;
+$color-danger:    #B0362B;
+$color-danger-bg: #F7E3E0;
 
 // ---- Typography ----
-// Vazirmatn has proper Persian glyphs (the previous Latin-only fonts made
-// the browser fall back to a system font for all Persian text).
-$font-display: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+// Headings: Noto Naskh Arabic, the letterforms of printed Persian
+// (prescriptions, letterheads, books). Interface text: Vazirmatn, which
+// stays readable at small sizes and has proper Persian digits.
+$font-display: 'Noto Naskh Arabic', 'Vazirmatn', Tahoma, serif;
 $font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // times, codes, prices (tabular figures)
+$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // times, prices (tabular figures)
 
 $fs-xs:   12px;
-$fs-sm:   13px;
-$fs-base: 14.5px;
+$fs-sm:   13.5px;
+$fs-base: 15px;
 $fs-md:   16px;
 $fs-lg:   19px;
-$fs-xl:   22px;
-$fs-2xl:  26px;
-$fs-3xl:  32px;
-$fs-4xl:  44px;
+$fs-xl:   23px;
+$fs-2xl:  28px;
+$fs-3xl:  34px;
+$fs-4xl:  48px;
 
 // ---- Spacing scale (multiples of 4px) ----
 $space-1: 4px;
@@ -62,14 +66,16 @@ $space-9: 56px;
 $space-10: 72px;
 
 // ---- Radius & shadow ----
-$radius-sm: 10px;
-$radius-md: 14px;
-$radius-lg: 20px;
+// Small radii: controls 6px, panels 8px. Surfaces are separated by
+// lines, not by soft shadows. Only floating layers (modals) cast one.
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 8px;
 $radius-pill: 100px;
 
-$shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-$shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 16px 32px -12px rgba(15, 23, 42, 0.16);
-$shadow-modal: 0 24px 60px -12px rgba(15, 23, 42, 0.3);
+$shadow-card: none;
+$shadow-card-hover: none;
+$shadow-modal: 0 18px 50px -12px rgba(20, 24, 30, 0.35);
 
 // ---- Motion ----
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);

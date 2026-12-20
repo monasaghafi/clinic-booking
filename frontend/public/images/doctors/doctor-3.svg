@@ -5,9 +5,9 @@
 <circle cx="190" cy="52" r="34" fill="#fff" opacity=".18"/><circle cx="40" cy="70" r="18" fill="#fff" opacity=".14"/>
 <rect x="105" y="138" width="30" height="40" rx="12" fill="#dfa985"/>
 <path d="M22 240 C24 192 64 170 120 170 C176 170 216 192 218 240 Z" fill="#fff"/>
-<path d="M96 171 L120 206 L144 171 C136 169 128 168 120 168 C112 168 104 169 96 171 Z" fill="#0b6e79"/>
+<path d="M96 171 L120 206 L144 171 C136 169 128 168 120 168 C112 168 104 169 96 171 Z" fill="#1F3F8C"/>
 <path d="M96 171 L120 206 L106 240 M144 171 L120 206 L134 240" stroke="#d6dfe6" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
-<rect x="150" y="204" width="30" height="9" rx="3" fill="#0b6e79" opacity=".85"/>
+<rect x="150" y="204" width="30" height="9" rx="3" fill="#1F3F8C" opacity=".85"/>
 <path d="M80 150 C92 178 148 178 160 150 L170 192 C146 210 94 210 70 192 Z" fill="#682538"/>
 <path d="M72 112 C70 68 94 48 120 48 C146 48 170 68 168 112 C168 142 160 162 150 178 C132 186 108 186 90 178 C80 162 72 142 72 112 Z" fill="#7b2d42"/>
 <path d="M100 174 C94 200 102 216 114 218 M140 174 C146 200 138 216 126 218" stroke="#475569" stroke-width="3.5" fill="none" stroke-linecap="round"/>

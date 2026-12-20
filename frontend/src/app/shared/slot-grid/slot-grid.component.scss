@@ -6,30 +6,29 @@
   gap: $space-2;
 }
 
-// Each time is a tinted chip with its own border and dark text, so it stands
-// out from the white card behind it (and stays readable in dark mode).
+// Each free time is a ruled box with dark text, like a line in an
+// appointment book; the chosen one is filled with pen blue.
 .slot {
   padding: $space-3 0;
-  border: 1.5px solid #bcdde0;
+  border: 1px solid $color-line-strong;
   border-radius: $radius-sm;
-  background: $color-primary-tint;
-  color: $color-pine-deep;
+  background: $color-white;
+  color: $color-ink;
   font-family: inherit;
   font-size: $fs-base;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard, transform 0.15s $ease-standard;
+  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard;
 
   &:hover {
-    background: #d3ebee;
     border-color: $color-pine;
-    transform: translateY(-1px);
+    color: $color-pine;
   }
 
   &.selected {
     background: $color-pine;
     border-color: $color-pine;
     color: $color-white;
-    box-shadow: 0 6px 14px -6px rgba(11, 110, 121, 0.7);
   }
 }

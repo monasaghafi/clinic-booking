@@ -20,26 +20,16 @@
   font-size: $fs-base;
   font-weight: 600;
   font-family: $font-body;
-  box-shadow: 0 1px 2px rgba(11, 110, 121, 0.2), 0 6px 16px -6px rgba(11, 110, 121, 0.45);
-  transition: transform 0.18s $ease-standard, box-shadow 0.18s $ease-standard,
-    background 0.18s $ease-standard;
+  transition: background 0.15s $ease-standard;
   cursor: pointer;
 
   &:hover {
     background: $color-pine-soft;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(11, 110, 121, 0.2), 0 10px 22px -8px rgba(11, 110, 121, 0.55);
-  }
-
-  &:active {
-    transform: translateY(0);
   }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
   }
 }
 
@@ -86,15 +76,14 @@
   background: $color-white;
   border: 1px solid $color-line;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card;
   padding: $space-6;
 }
 
 @mixin pill {
   border: 1px solid $color-line;
   background: $color-white;
-  padding: 8px 18px;
-  border-radius: $radius-pill;
+  padding: 7px 14px;
+  border-radius: $radius-sm;
   font-size: $fs-sm;
   font-weight: 500;
   font-family: $font-body;
@@ -118,8 +107,8 @@
 // ---- Status tag ----
 @mixin status-tag($bg, $fg) {
   font-size: 12px;
-  padding: 4px 12px;
-  border-radius: $radius-pill;
+  padding: 3px 10px;
+  border-radius: 4px;
   font-weight: 600;
   background: $bg;
   color: $fg;
@@ -154,7 +143,7 @@
   width: $size;
   height: $size;
   border-radius: 50%;
-  background: linear-gradient(135deg, #12909C, $color-pine-deep);
+  background: $color-pine;
   color: $color-white;
   display: flex;
   align-items: center;

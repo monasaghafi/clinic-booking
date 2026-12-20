@@ -1,117 +1,64 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+// Sign-in / sign-up: one quiet column on paper. The brand sits where a
+// letterhead would, the form is the only thing on the page.
+
 :host {
   display: block;
   min-height: 100vh;
+  background: $color-bone;
 }
 
 .login {
-  display: flex;
   min-height: 100vh;
-
-  @include mobile {
-    flex-direction: column;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $space-7 $space-5 $space-10;
 }
 
 .login-left {
-  flex: 1.05;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(700px 360px at 90% -10%, rgba(18, 144, 156, 0.55), transparent 60%),
-    radial-gradient(500px 300px at 0% 110%, rgba(245, 158, 11, 0.18), transparent 60%),
-    linear-gradient(160deg, #0B4F58 0%, $color-pine-deep 75%);
-  color: $color-white;
-  padding: $space-9 $space-9;
-  display: flex;
-  flex-direction: column;
-  gap: $space-5;
-  justify-content: center;
+  width: 100%;
+  max-width: 440px;
 
   h1 {
-    font-size: clamp(28px, 3.4vw, 42px);
-    line-height: 1.35;
-    max-width: 480px;
-    color: $color-white;
-    margin-top: $space-6;
+    font-size: $fs-3xl;
+    line-height: 1.4;
+    margin-top: 72px;
+
+    @include mobile {
+      margin-top: $space-8;
+      font-size: $fs-2xl;
+    }
   }
 
   .tag {
-    color: rgba(255, 255, 255, 0.75);
+    margin-top: $space-2;
+    color: $color-sage;
     font-size: $fs-md;
-    max-width: 420px;
-    line-height: 1.9;
-  }
-
-  @include mobile {
-    padding: $space-7 $space-5;
-
-    .perks {
-      display: none;
-    }
   }
 }
 
 .brand {
-  position: absolute;
-  top: $space-7;
-  inset-inline-start: $space-9;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: $space-3;
-  font-weight: 800;
-  font-size: 17px;
-  color: $color-white;
+  gap: 10px;
+  font-weight: 700;
+  font-size: $fs-md;
+  color: $color-ink;
   text-decoration: none;
 
   .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  @include mobile {
-    position: static;
-  }
-}
-
-.perks {
-  display: flex;
-  flex-direction: column;
-  gap: $space-3;
-  margin-top: $space-4;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: $space-3;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 14.5px;
-  }
-
-  app-icon {
-    width: 34px !important;
-    height: 34px !important;
-    padding: 8px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #9EE7EC;
+    width: 32px;
+    height: 32px;
   }
 }
 
 .login-right {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: $space-7;
-  background: $color-bone;
+  width: 100%;
+  max-width: 440px;
+  margin-top: $space-6;
 }
 
 .login-card {
@@ -120,7 +67,6 @@
   background: $color-white;
   border: 1px solid $color-line;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card-hover;
   padding: $space-8 $space-7;
 
   h2 {
@@ -173,7 +119,7 @@ button.btn-primary {
   padding: $space-4;
   border-radius: $radius-md;
   background: $color-primary-tint;
-  border: 1px dashed rgba(11, 110, 121, 0.35);
+  border: 1px dashed rgba(31, 63, 140, 0.35);
 
   p {
     font-size: $fs-sm;

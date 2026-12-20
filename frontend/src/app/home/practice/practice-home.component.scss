@@ -1,103 +1,411 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-$navy: #0B2A6F;
-$cyan: #0A9FD0;
-$cyan-dark: #0786B2;
-$hero-bg: #E9EEFF;
-$band-bg: #E6F5FC;
+// Public home of a single doctor's practice: reads like the doctor's
+// letterhead. Name first, then what the visit costs and how long it takes,
+// then services as a price list.
 
-:host { display: block; background: #fff; color: $navy; }
-.wrap { max-width: $content-max-width; margin: 0 auto; padding: 0 $space-6; @include mobile { padding: 0 $space-4; } }
-a { text-decoration: none; }
-.muted { color: #5B6B8C; }
-.center { text-align: center; }
+:host {
+  display: block;
+  background: $color-bone;
+  color: $color-ink;
+}
 
-// top bar
-.topbar { background: #DDF1FB; font-size: 13px; color: $navy; }
-.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: $space-4; padding-block: 12px; flex-wrap: wrap; }
-.signature { font-weight: 700; font-style: italic; opacity: .85; }
-.topbar-contacts { display: flex; gap: $space-6; flex-wrap: wrap;
-  a, span { display: inline-flex; align-items: center; gap: 6px; color: $navy; } }
-.topbar-contacts app-icon { color: $cyan; }
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 $space-7;
 
-// nav
-.nav { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 2px 14px -8px rgba(11,42,111,.35); }
-.nav-inner { display: flex; align-items: center; gap: $space-6; height: 74px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: $navy; }
-.brand-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
-.nav-links { display: flex; gap: $space-5; flex: 1; margin-inline-start: $space-6;
-  a { color: $navy; font-weight: 600; font-size: 14px; padding: 8px 4px; &:hover { color: $cyan; } }
-  .pill-link { background: $cyan; color: #fff; border-radius: 999px; padding: 8px 18px; &:hover { color: #fff; background: $cyan-dark; } }
-  @include mobile { display: none; } }
-.nav-actions { display: flex; gap: $space-3; align-items: center; margin-inline-start: auto; }
-.btn-ghost { color: $navy; font-weight: 600; padding: 8px 14px; }
-.btn-primary { border: 0; border-radius: 999px; background: $navy; color: #fff; font: inherit; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+  @include mobile {
+    padding: 0 $space-4;
+  }
+}
 
-// hero
-.hero { background: $hero-bg; overflow: hidden; }
-.hero-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: $space-8; align-items: center; padding-block: 56px;
-  @include mobile { grid-template-columns: 1fr; padding-block: 32px; } }
-.chip-label { display: inline-block; background: $cyan; color: #fff; font-size: 34px; font-weight: 800; padding: 6px 26px; border-radius: 8px; margin-bottom: 10px; @include mobile { font-size: 26px; } }
-.split { margin: 0 0 $space-5; font-size: 44px; line-height: 1.3; @include mobile { font-size: 30px; } }
-.split-a { display: inline-block; background: #fff; color: $cyan; border-radius: 8px; padding: 6px 22px; box-shadow: 0 10px 28px -14px rgba(11,42,111,.4); }
-.tagline { font-size: 18px; font-weight: 600; color: $navy; margin: 0 0 6px; }
-.sub { margin: 0 0 $space-6; color: #3C4B70; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: $space-3; }
-.btn-cyan { border: 0; border-radius: 999px; background: $cyan; color: #fff; font: inherit; font-weight: 700; min-height: 48px; padding: 0 28px; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(10,159,208,.8); transition: transform .18s, background .18s; display: inline-flex; align-items: center;
-  &:hover { background: $cyan-dark; transform: translateY(-2px); }
-  &.white { background: #fff; color: $navy; box-shadow: none; } }
-.btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; border: 2px solid $navy; color: $navy; font-weight: 700; &:hover { background: $navy; color: #fff; } }
+h2 {
+  font-size: $fs-2xl;
+  line-height: 1.4;
+}
 
-.hero-photo { position: relative; display: grid; justify-items: center; gap: $space-4; padding: $space-6 0; }
-.photo-bg { position: absolute; width: 400px; height: 400px; max-width: 90%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #CFE0FF 70%); top: 10px; }
-.hero-photo app-avatar-circle { position: relative; filter: drop-shadow(0 24px 30px rgba(11,42,111,.25)); }
-.photo-caption { position: relative; text-align: center; display: grid; gap: 2px;
-  strong { font-size: 18px; } span { color: #3C4B70; font-size: 13px; } }
+.muted {
+  color: $color-sage;
+}
 
-// sections
-.section { padding-block: 72px; @include mobile { padding-block: 48px; } }
-.section-title { text-align: center; font-size: 34px; font-weight: 800; margin: 0 0 $space-8; color: #000; &.start { text-align: start; margin-bottom: $space-5; } @include mobile { font-size: 26px; } }
+.btn-primary {
+  @include btn-primary;
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 18px;
 
-.services { background: $band-bg; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: $space-6; align-items: start;
-  @media (max-width: 960px) { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  @include mobile { grid-template-columns: 1fr; } }
-.service-card { background: linear-gradient(#fff, #F1F1F1); border: 1px solid #E3E8EF; border-radius: 4px; padding: 36px 28px 32px; text-align: center; display: grid; justify-items: center; gap: $space-3; transition: transform .2s, box-shadow .2s;
-  &:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -22px rgba(11,42,111,.5); }
-  h3 { margin: 6px 0 0; font-size: 22px; font-weight: 800; color: $navy; }
-  .desc { margin: 0; color: #2F3FA8; line-height: 2; font-size: 15px; text-align: justify; &.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } }
-  app-service-icon { color: $cyan; } }
-.service-meta { display: flex; justify-content: space-between; gap: $space-5; width: 100%; color: #3C4B70; font-size: 14px;
-  span { display: inline-flex; align-items: center; gap: 6px; } .price { font-weight: 800; color: $navy; } small { font-weight: 400; } }
-.btn-more { border: 0; border-radius: 999px; background: $cyan; color: #fff; font: inherit; font-weight: 700; padding: 12px 30px; cursor: pointer; margin-top: $space-3; &:hover { background: $cyan-dark; } }
+  &.big {
+    padding: 13px 24px;
+    font-size: $fs-md;
+  }
+}
 
-.about-inner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: $space-8; align-items: center; @include mobile { grid-template-columns: 1fr; } }
-.about-art { width: 100%; border-radius: 16px; }
-.about-text { line-height: 2.1; color: #2F3A5C; margin: 0 0 $space-5; white-space: pre-line; }
+.btn-secondary {
+  @include btn-ghost;
+  white-space: nowrap;
+  border-color: $color-pine;
+  color: $color-pine;
+}
 
-.highlights { background: $hero-bg; padding-block: 48px; }
-.highlights-inner { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: $space-5; @media (max-width: 960px) { grid-template-columns: repeat(2, 1fr); } @include mobile { grid-template-columns: 1fr; } }
-.highlight { display: flex; gap: 12px; align-items: flex-start; h3 { margin: 0 0 4px; font-size: 16px; } p { margin: 0; color: #3C4B70; font-size: 14px; line-height: 1.8; } }
-.tick { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: $cyan; color: #fff; }
+.link-quiet {
+  color: $color-ink;
+  text-decoration: none;
 
-.faq-inner { max-width: 780px; margin-inline: auto; }
-.faq-list { display: grid; gap: $space-3; }
-.faq-item { background: #fff; border: 1px solid #D6E4F5; border-radius: 10px; padding: 0 20px;
-  summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; &::-webkit-details-marker { display: none; } }
-  &[open] summary { color: $cyan; }
-  p { margin: 0 0 16px; color: #3C4B70; line-height: 1.9; } }
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
 
-.contact { background: $band-bg; }
-.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: $space-8; align-items: center; @include mobile { grid-template-columns: 1fr; } }
-.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: $space-3; li { display: flex; gap: 10px; align-items: center; } app-icon { color: $cyan; } }
-.cta-box { background: $navy; color: #fff; border-radius: 16px; padding: 36px; text-align: center; display: grid; gap: $space-4; justify-items: center; h3 { margin: 0; font-size: 22px; } }
+// ---- nav ----
+.nav {
+  background: $color-white;
+  border-bottom: 1px solid $color-line;
+}
 
-.footer { background: $navy; color: #C9D6F5; font-size: 13px; }
-.footer-inner { display: flex; justify-content: space-between; gap: $space-4; padding-block: 20px; flex-wrap: wrap; }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: $space-7;
+  height: 68px;
+}
 
-// floating buttons
-.float-btns { position: fixed; inset-inline-start: 24px; bottom: 24px; z-index: 30; display: grid; gap: 12px; }
-.fb { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 0; cursor: pointer; box-shadow: 0 8px 18px -8px rgba(0,0,0,.5); transition: transform .18s; &:hover { transform: scale(1.1); }
-  &.phone { background: #12B8D8; } &.wa { background: #25D366; } &.up { background: #3F51D0; border-radius: 8px; } }
-.float-btns .up { position: fixed; inset-inline-end: 24px; inset-inline-start: auto; bottom: 24px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: $color-ink;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-links {
+  display: flex;
+  gap: $space-6;
+
+  a {
+    color: $color-sage;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-ink;
+    }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.nav-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+}
+
+// ---- hero ----
+.hero {
+  background: $color-white;
+  border-bottom: 1px solid $color-line;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: $space-9;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    padding-top: 32px;
+    padding-bottom: 40px;
+
+    .portrait {
+      order: -1;
+      width: 140px;
+    }
+  }
+}
+
+.specialty {
+  color: $color-pine;
+  font-weight: 600;
+  font-size: $fs-md;
+}
+
+h1 {
+  font-size: 52px;
+  line-height: 1.3;
+  margin-top: $space-1;
+
+  @include mobile {
+    font-size: 34px;
+  }
+}
+
+.tagline {
+  margin-top: $space-3;
+  font-size: $fs-lg;
+  color: $color-sage;
+  max-width: 48ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-5;
+  margin-top: $space-7;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4 $space-8;
+  margin: $space-8 0 0;
+  padding-top: $space-5;
+  border-top: 1px solid $color-line;
+
+  dt {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .wide dd {
+    font-weight: 500;
+  }
+}
+
+.portrait {
+  width: 300px;
+  max-width: 100%;
+
+  ::ng-deep .avatar-photo,
+  ::ng-deep .avatar-circle {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    border-radius: $radius-md !important;
+    font-size: 72px !important;
+    background: $color-parchment;
+  }
+}
+
+// ---- sections ----
+.section {
+  padding: 64px 0;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  @include mobile {
+    padding: 40px 0;
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $space-8;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-4;
+  }
+}
+
+// ---- services price list ----
+.rows {
+  margin-top: $space-6;
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 150px auto;
+  align-items: center;
+  gap: $space-6;
+  padding: $space-5 $space-6;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    gap: $space-2 $space-4;
+    padding: $space-5 $space-4;
+
+    .what {
+      grid-column: 1 / -1;
+    }
+
+    .btn-secondary {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.what {
+  h3 {
+    font-family: $font-body;
+    font-size: $fs-md;
+    font-weight: 700;
+  }
+
+  p {
+    color: $color-sage;
+    font-size: $fs-sm;
+    max-width: 60ch;
+  }
+}
+
+.dur {
+  color: $color-sage;
+  white-space: nowrap;
+}
+
+.price {
+  font-weight: 600;
+  color: $color-bronze;
+  white-space: nowrap;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+
+  @include mobile {
+    text-align: start;
+  }
+}
+
+// ---- about ----
+.about-text {
+  font-size: $fs-md;
+  line-height: 2;
+  max-width: 62ch;
+  white-space: pre-line;
+}
+
+// ---- faq ----
+.faq-list details {
+  border-bottom: 1px solid $color-line-strong;
+
+  &:first-child {
+    border-top: 1px solid $color-line-strong;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: $space-4 0;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      color: $color-sage;
+      font-weight: 400;
+      font-size: $fs-lg;
+      line-height: 1;
+    }
+  }
+
+  &[open] summary::after {
+    content: '−';
+  }
+
+  p {
+    padding-bottom: $space-5;
+    max-width: 62ch;
+    color: $color-sage;
+  }
+}
+
+// ---- contact ----
+.contact {
+  background: $color-white;
+}
+
+.contact-list {
+  margin: 0 0 $space-6;
+  display: grid;
+  gap: $space-4;
+
+  dt {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $fs-md;
+  }
+
+  a {
+    color: $color-ink;
+  }
+}
+
+// ---- footer ----
+.footer {
+  background: $color-pine-deep;
+  color: rgba(255, 255, 255, 0.8);
+  padding: $space-7 0 $space-9;
+  font-size: $fs-sm;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-4;
+
+  a {
+    color: $color-white;
+  }
+}
+
+// ---- call / message buttons (bottom corner, phones mostly) ----
+.float-btns {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 84px;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+}
+
+.fb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $color-white;
+  color: $color-pine;
+  border: 1px solid $color-line-strong;
+  box-shadow: 0 4px 14px -6px rgba(20, 24, 30, 0.35);
+}

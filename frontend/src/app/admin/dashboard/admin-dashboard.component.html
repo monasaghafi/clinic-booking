@@ -1,22 +1,18 @@
 <div class="topline">
-  <span class="eyebrow">مدیریت کلینیک</span>
   <h2>داشبورد</h2>
 </div>
 
 @if (loading()) {
   <p class="text-muted">در حال بارگذاری...</p>
 } @else {
-  <div class="stat-grid">
+  <dl class="stat-grid">
     @for (card of cards(); track card.label) {
-      <div class="stat-card card" [attr.data-tone]="card.tone">
-        <span class="stat-icon"><app-icon [name]="card.icon" [size]="22" /></span>
-        <div>
-          <div class="stat-value text-mono">{{ card.value | number }}</div>
-          <div class="stat-label">{{ card.label }}</div>
-        </div>
+      <div class="stat-card">
+        <dt class="stat-label">{{ card.label }}</dt>
+        <dd class="stat-value text-mono">{{ card.value | number }}</dd>
       </div>
     }
-  </div>
+  </dl>
 
   <div class="revenue-card card">
     <div>

@@ -28,4 +28,13 @@ describe('BookingFlowService', () => {
     flow.setDate('2026-12-21');
     expect(flow.slot()).toBeNull();
   });
+
+  it('visits are in person unless the patient picks online, and a new doctor resets it', () => {
+    flow.setDoctor(makeDoctor());
+    expect(flow.visitType()).toBe('in_person');
+    flow.setVisitType('online');
+    expect(flow.visitType()).toBe('online');
+    flow.setDoctor(makeDoctor({ id: 99 }));
+    expect(flow.visitType()).toBe('in_person');
+  });
 });

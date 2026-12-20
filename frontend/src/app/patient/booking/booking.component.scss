@@ -190,3 +190,83 @@ h3 {
     color: $color-ink;
   }
 }
+
+// ---- visit type: two option cards ----
+.visit-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-3;
+  margin-bottom: $space-6;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.visit-type {
+  --tone: #1F3F8C;
+  --tone-bg: #E8EEFB;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: $color-white;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  transition: border-color 0.18s $ease-standard, box-shadow 0.18s $ease-standard;
+
+  &.online {
+    --tone: #6741C9;
+    --tone-bg: #EFEAFC;
+  }
+
+  &:hover {
+    border-color: var(--tone);
+  }
+
+  &.selected {
+    border-color: var(--tone);
+    box-shadow: 0 0 0 3px var(--tone-bg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-bronze-soft;
+    outline-offset: 2px;
+  }
+}
+
+.vt-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: var(--tone-bg);
+  color: var(--tone);
+
+  app-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.vt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vt-name {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.vt-desc {
+  font-size: $fs-sm;
+  color: $color-sage;
+}

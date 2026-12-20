@@ -35,6 +35,7 @@
           <dl class="facts">
             <div><dt>هزینه ویزیت</dt><dd>{{ d.visit_price | faNum }} تومان</dd></div>
             <div><dt>مدت ویزیت</dt><dd>{{ d.visit_duration_minutes | faNum }} دقیقه</dd></div>
+            <div><dt>نوع ویزیت</dt><dd>حضوری یا آنلاین</dd></div>
             <div>
               <dt>نزدیک‌ترین نوبت خالی</dt>
               <dd>
@@ -83,6 +84,7 @@
         <aside class="side">
           <app-booking-preview [doctors]="[d]" (book)="book({ date: $event.date, slot: $event.slot })" />
           <ul class="assure">
+            <li>ویزیت حضوری در مطب، یا آنلاین با تماس تصویری</li>
             <li>پرداخت آنلاین با درگاه بانکی، یا پرداخت در کلینیک</li>
             <li>لغو نوبت از حساب کاربری</li>
             <li>یادآوری پیامکی پیش از وقت ویزیت</li>

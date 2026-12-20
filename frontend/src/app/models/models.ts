@@ -108,9 +108,12 @@ export interface AvailableSlot {
   end: string;
 }
 
+export type VisitType = 'in_person' | 'online';
+
 export interface AppointmentCreatePayload {
   doctor_id: number;
   scheduled_at: string; // ISO datetime string, e.g. "2026-08-24T09:00:00"
+  visit_type?: VisitType;
   reason?: string;
   service_id?: number;
 }
@@ -179,6 +182,7 @@ export interface Appointment {
   scheduled_at: string;
   duration_minutes: number;
   status: AppointmentStatus;
+  visit_type?: VisitType;
   reason?: string | null;
   service_id?: number | null;
   service?: { id: number; name: string } | null;

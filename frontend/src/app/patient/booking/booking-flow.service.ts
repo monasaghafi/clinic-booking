@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-import { AvailableSlot, Doctor, Service } from '../../models/models';
+import { AvailableSlot, Doctor, Service, VisitType } from '../../models/models';
 
 export type PayMethod = 'online' | 'clinic';
 
@@ -15,6 +15,7 @@ export class BookingFlowService {
   readonly slot = signal<AvailableSlot | null>(null);
   readonly reason = signal('');
   readonly payMethod = signal<PayMethod>('online');
+  readonly visitType = signal<VisitType>('in_person');
 
   setDoctor(doctor: Doctor): void {
     if (this.doctor()?.id !== doctor.id) {
@@ -44,6 +45,10 @@ export class BookingFlowService {
     this.reason.set(reason);
   }
 
+  setVisitType(type: VisitType): void {
+    this.visitType.set(type);
+  }
+
   setPayMethod(method: PayMethod): void {
     this.payMethod.set(method);
   }
@@ -55,5 +60,6 @@ export class BookingFlowService {
     this.slot.set(null);
     this.reason.set('');
     this.payMethod.set('online');
+    this.visitType.set('in_person');
   }
 }

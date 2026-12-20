@@ -7,6 +7,12 @@
       <span>{{ detailLabel() }}</span>
       <span>{{ specialtyName() }}</span>
     </div>
+    @if (visitTypeName()) {
+      <div class="ticket-row">
+        <span>نوع ویزیت</span>
+        <span>{{ visitTypeName() }}</span>
+      </div>
+    }
     <div class="ticket-row">
       <span>تاریخ</span>
       <span class="text-mono">{{ scheduledAt() | faDate: 'date' }}</span>

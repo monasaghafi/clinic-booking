@@ -22,7 +22,7 @@ interface DUser {
 interface DSpecialty { id: number; name: string; description: string | null }
 interface DDoctor { id: number; user_id: number; specialty_id: number; bio: string | null; visit_duration_minutes: number; visit_price: number }
 interface DSchedule { id: number; doctor_id: number; day_of_week: number; start_time: string; end_time: string }
-interface DAppointment { id: number; patient_id: number; doctor_id: number; scheduled_at: string; duration_minutes: number; status: string; reason: string | null; service_id: number | null; price: number | null }
+interface DAppointment { id: number; patient_id: number; doctor_id: number; scheduled_at: string; duration_minutes: number; status: string; visit_type: 'in_person' | 'online'; reason: string | null; service_id: number | null; price: number | null }
 interface DService { id: number; doctor_id: number; name: string; description: string | null; duration_minutes: number | null; price: number | null; is_active: boolean; sort_order: number }
 interface DSettings { mode: 'multi_doctor' | 'single_doctor'; clinic_name: string; tagline: string | null; about: string | null; address: string | null; phone: string | null; primary_doctor_id: number | null }
 interface DRecord { id: number; patient_id: number; doctor_id: number; appointment_id: number | null; diagnosis: string | null; notes: string | null; prescription: string | null; visibility: string; created_at: string; updated_at: string }
@@ -159,15 +159,15 @@ function seed(): void {
     user('maryam.k@example.com', 'مریم کاظمی', 'patient', 'demo12345', '09122222222')
   ];
   const ahmadi = db.doctors[0];
-  const book = (p: DUser, d: DDoctor, when: string, status: string, reason: string | null) => {
-    const a: DAppointment = { id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: when, duration_minutes: d.visit_duration_minutes, status, reason, service_id: null, price: d.visit_price };
+  const book = (p: DUser, d: DDoctor, when: string, status: string, reason: string | null, visit_type: 'in_person' | 'online' = 'in_person') => {
+    const a: DAppointment = { id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: when, duration_minutes: d.visit_duration_minutes, status, visit_type, reason, service_id: null, price: d.visit_price };
     db.appointments.push(a);
     return a;
   };
   const past = book(patient, ahmadi, at(-7, 10), 'completed', 'تپش قلب');
-  book(others[0], ahmadi, at(0, 9), 'confirmed', 'درد قفسه سینه');
+  book(others[0], ahmadi, at(0, 9), 'confirmed', 'درد قفسه سینه', 'online');
   book(others[1], ahmadi, at(0, 10, 30), 'pending', 'چکاپ دوره‌ای');
-  book(patient, ahmadi, at(0, 12), 'confirmed', 'پیگیری آزمایش');
+  book(patient, ahmadi, at(0, 12), 'confirmed', 'پیگیری آزمایش', 'online');
   book(patient, db.doctors[2], at(2, 16), 'pending', null);
 
   db.records.push({
@@ -387,7 +387,7 @@ const routes: [string, RegExp, Handler][] = [
     if (!freeSlots(d, parse(start), duration).some((s) => s.start === start)) fail(409, 'This time slot is already booked');
     const a: DAppointment = {
       id: id(), patient_id: p.id, doctor_id: d.id, scheduled_at: start,
-      duration_minutes: duration, status: 'pending', reason: req.body.reason ?? null,
+      duration_minutes: duration, status: 'pending', visit_type: req.body.visit_type === 'online' ? 'online' : 'in_person', reason: req.body.reason ?? null,
       service_id: sv ? sv.id : null, price: sv ? serviceOut(sv).effective_price : d.visit_price
     };
     db.appointments.push(a);
@@ -483,6 +483,8 @@ const routes: [string, RegExp, Handler][] = [
   // ---- video (no signaling server in the demo) ----
   ['POST', /^\/video-sessions\/(\d+)\/start$/, (req, m) => {
     authUser(req);
+    const appt = db.appointments.find((x) => x.id === +m[1]) ?? fail(404, 'Appointment not found');
+    if (appt.visit_type !== 'online') fail(400, 'This is an in-person visit');
     let v = db.videos.find((x) => x.appointment_id === +m[1]);
     if (!v) {
       v = { id: id(), appointment_id: +m[1], room_code: `demo-${m[1]}`, status: 'active', started_at: iso(new Date()), ended_at: null };

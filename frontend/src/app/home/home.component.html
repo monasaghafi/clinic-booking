@@ -36,6 +36,7 @@
             @if (!loading() && doctors().length) {
               <li>{{ doctors().length | faNum }} پزشک در {{ specialtyOptions().length - 1 | faNum }} تخصص</li>
             }
+            <li>ویزیت حضوری یا آنلاین</li>
             <li>پرداخت آنلاین یا در کلینیک</li>
             <li>لغو نوبت از حساب کاربری</li>
           </ul>
@@ -96,6 +97,7 @@
                 <dl class="doc-facts">
                   <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes | faNum }} دقیقه</dd></div>
                   <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | faNum }} تومان</dd></div>
+                  <div><dt>نوع ویزیت</dt><dd>حضوری · آنلاین</dd></div>
                 </dl>
                 <a class="btn-secondary block" [routerLink]="['/doctors', doctor.id]">پروفایل و ساعت‌های خالی</a>
               </article>

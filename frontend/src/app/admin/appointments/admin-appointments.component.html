@@ -27,7 +27,10 @@
             </div>
           </div>
         </div>
-        <app-status-tag [status]="appointment.status" />
+        <div class="appt-tags">
+          <app-visit-type-tag [type]="appointment.visit_type" />
+          <app-status-tag [status]="appointment.status" />
+        </div>
       </div>
     }
   </div>

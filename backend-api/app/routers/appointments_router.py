@@ -63,6 +63,7 @@ def book_appointment(
         duration_minutes=duration,
         service_id=service.id if service else None,
         price=price,
+        visit_type=payload.visit_type,
         reason=payload.reason,
         status=models.AppointmentStatus.pending,
     )

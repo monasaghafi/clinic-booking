@@ -16,6 +16,7 @@ export class TicketCardComponent {
   readonly detailLabel = input<string>('تخصص');
   readonly scheduledAt = input.required<string>();
   readonly price = input.required<number>();
+  readonly visitTypeName = input<string | null>(null);
   readonly paid = input.required<boolean>();
   readonly code = input.required<string>();
 }

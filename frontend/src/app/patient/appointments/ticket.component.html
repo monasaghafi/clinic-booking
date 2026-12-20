@@ -14,6 +14,7 @@
       [detailLabel]="appointment()!.service ? 'خدمت' : 'تخصص'"
       [scheduledAt]="appointment()!.scheduled_at"
       [price]="appointment()!.price ?? doctor()!.visit_price"
+      [visitTypeName]="visitTypeName(appointment()!.visit_type)"
       [paid]="payment()?.status === 'paid'"
       [code]="'APT-' + appointment()!.id"
     />

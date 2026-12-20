@@ -65,7 +65,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: $space-7 0 0;
   border: 1px solid $color-line;
   border-radius: $radius-md;
@@ -74,8 +74,12 @@
     padding: $space-4 $space-5;
   }
 
-  > div + div {
+  > div:nth-child(even) {
     border-inline-start: 1px solid $color-line;
+  }
+
+  > div:nth-child(n + 3) {
+    border-top: 1px solid $color-line;
   }
 
   dt {
@@ -91,7 +95,8 @@
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
 
-    > div + div {
+    > div + div,
+    > div:nth-child(even) {
       border-inline-start: 0;
       border-top: 1px solid $color-line;
     }

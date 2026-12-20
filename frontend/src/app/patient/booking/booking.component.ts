@@ -4,7 +4,9 @@ import { Component, OnInit, computed, inject, input, signal } from '@angular/cor
 import { Router } from '@angular/router';
 
 import { DoctorsService } from '../../services/doctors.service';
-import { AvailableSlot, Doctor, Service } from '../../models/models';
+import { AvailableSlot, Doctor, Service, VisitType } from '../../models/models';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { visitTypeLabel } from '../../shared/visit-type/visit-type-tag.component';
 import { ClinicSettingsService } from '../../services/clinic-settings.service';
 import { BookingFlowService } from './booking-flow.service';
 import { DateChip, DateChipStripComponent } from '../../shared/date-chip-strip/date-chip-strip.component';
@@ -17,7 +19,7 @@ const DAYS_AHEAD = 14;
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, FaNumberPipe, FaDatePipe],
+  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, FaNumberPipe, FaDatePipe, IconComponent],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss'
 })
@@ -52,6 +54,17 @@ export class BookingComponent implements OnInit {
   readonly selectedDate = computed(() => this.bookingFlow.date());
   readonly selectedSlot = computed(() => this.bookingFlow.slot());
   readonly reason = computed(() => this.bookingFlow.reason());
+  readonly visitType = computed(() => this.bookingFlow.visitType());
+  readonly visitTypeName = computed(() => visitTypeLabel(this.visitType()));
+
+  /** Step numbers in Persian digits; the service step only shows when the doctor has services. */
+  stepNo(index: number): string {
+    return String(index + (this.needsService() ? 2 : 1)).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+  }
+
+  pickVisitType(type: VisitType): void {
+    this.bookingFlow.setVisitType(type);
+  }
 
   ngOnInit(): void {
     this.bookingFlow.setDoctor(this.doctor());

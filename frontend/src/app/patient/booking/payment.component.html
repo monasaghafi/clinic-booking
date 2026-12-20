@@ -14,6 +14,10 @@
     </div>
   }
   <div class="ps-row">
+    <span>نوع ویزیت</span>
+    <span>{{ visitTypeName() }}</span>
+  </div>
+  <div class="ps-row">
     <span>زمان نوبت</span>
     <span class="text-mono">{{ slot()?.start | faDate: 'datetime' }}</span>
   </div>

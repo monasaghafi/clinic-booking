@@ -134,7 +134,8 @@ h1 {
 
 .doc-facts {
   display: flex;
-  gap: $space-7;
+  gap: $space-5;
+  flex-wrap: wrap;
   margin: 0;
   padding-top: $space-4;
   border-top: 1px solid $color-line;

@@ -1,3 +1,4 @@
+import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
 import { FaDatePipe } from '../../shared/fa-format';
 import { Component, input, output } from '@angular/core';
 
@@ -8,7 +9,7 @@ import { StatusTagComponent } from '../../shared/status-tag/status-tag.component
 @Component({
   selector: 'app-doctor-appointment-row',
   standalone: true,
-  imports: [StatusTagComponent, FaDatePipe],
+  imports: [StatusTagComponent, FaDatePipe, VisitTypeTagComponent],
   templateUrl: './doctor-appointment-row.component.html',
   styleUrl: './doctor-appointment-row.component.scss'
 })

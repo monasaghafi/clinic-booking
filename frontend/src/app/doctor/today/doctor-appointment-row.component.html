@@ -2,6 +2,7 @@
   <div class="timeline-time text-mono">{{ appointment().scheduled_at | faDate: 'datetime' }}</div>
   <div class="timeline-name">
     {{ appointment().patient.full_name }}
+    <app-visit-type-tag [type]="appointment().visit_type" />
     @if (appointment().service) {
       <span class="timeline-service">{{ appointment().service!.name }}</span>
     }
@@ -14,7 +15,9 @@
       <button type="button" class="btn-ghost" (click)="confirm.emit()">تایید نوبت</button>
     }
     @if (appointment().status === 'confirmed') {
-      <button type="button" class="btn-ghost" (click)="startCall.emit()">ویزیت آنلاین</button>
+      @if (appointment().visit_type === 'online') {
+        <button type="button" class="btn-ghost" (click)="startCall.emit()">شروع تماس تصویری</button>
+      }
       <button type="button" class="btn-ghost" (click)="complete.emit()">پایان ویزیت</button>
     }
     @if (appointment().status === 'pending' || appointment().status === 'confirmed') {

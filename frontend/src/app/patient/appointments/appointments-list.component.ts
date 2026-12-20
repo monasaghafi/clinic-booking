@@ -1,3 +1,4 @@
+import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
 import { FaDatePipe } from '../../shared/fa-format';
 import { Component, inject, signal } from '@angular/core';
 
@@ -13,7 +14,7 @@ import { ToastService } from '../../shared/toast/toast.service';
 @Component({
   selector: 'app-appointments-list',
   standalone: true,
-  imports: [StatusTagComponent, FaDatePipe],
+  imports: [StatusTagComponent, FaDatePipe, VisitTypeTagComponent],
   templateUrl: './appointments-list.component.html',
   styleUrl: './appointments-list.component.scss'
 })

@@ -9,6 +9,7 @@ import { PaymentsService } from '../../services/payments.service';
 import { Doctor, Payment } from '../../models/models';
 import { BookingFlowService, PayMethod } from './booking-flow.service';
 import { ToastService } from '../../shared/toast/toast.service';
+import { visitTypeLabel } from '../../shared/visit-type/visit-type-tag.component';
 
 @Component({
   selector: 'app-payment',
@@ -30,6 +31,7 @@ export class PaymentComponent implements OnInit {
   readonly slot = computed(() => this.bookingFlow.slot());
   readonly payMethod = computed(() => this.bookingFlow.payMethod());
   readonly service = computed(() => this.bookingFlow.service());
+  readonly visitTypeName = computed(() => visitTypeLabel(this.bookingFlow.visitType()));
   readonly amount = computed(() => this.service()?.effective_price ?? this.doctor().visit_price);
 
   ngOnInit(): void {
@@ -56,7 +58,8 @@ export class PaymentComponent implements OnInit {
         doctor_id: this.doctor().id,
         scheduled_at: slot.start,
         reason: this.bookingFlow.reason() || undefined,
-        service_id: this.service()?.id
+        service_id: this.service()?.id,
+        visit_type: this.bookingFlow.visitType()
       })
       .pipe(
         switchMap((appointment) => {

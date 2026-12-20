@@ -1,3 +1,4 @@
+import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
 import { FaDatePipe } from '../../shared/fa-format';
 import { Component, computed, inject, signal } from '@angular/core';
 
@@ -22,7 +23,7 @@ const STATUS_OPTIONS: PillOption<StatusFilter>[] = [
 @Component({
   selector: 'app-admin-appointments',
   standalone: true,
-  imports: [StatusTagComponent, PillToggleComponent, FaDatePipe],
+  imports: [StatusTagComponent, PillToggleComponent, FaDatePipe, VisitTypeTagComponent],
   templateUrl: './admin-appointments.component.html',
   styleUrl: './admin-appointments.component.scss'
 })

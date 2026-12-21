@@ -76,9 +76,16 @@ describe('SpecialtyPageComponent', () => {
     const robots = TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')!.getAttribute('content');
     expect(robots).toBe('noindex, nofollow');
   });
+});
 
+describe('groupBySpecialty', () => {
   it('groups doctors by specialty', () => {
-    const groups = groupBySpecialty([...doctors, makeDoctor({ id: 5, specialty: heart })]);
+    const heart = { id: 1, name: 'قلب' };
+    const groups = groupBySpecialty([
+      makeDoctor({ id: 3, specialty: heart }),
+      makeDoctor({ id: 4, specialty: { id: 2, name: 'پوست' } }),
+      makeDoctor({ id: 5, specialty: heart })
+    ]);
     expect(groups.find((g) => g.specialty.id === 1)!.doctors.map((d) => d.id)).toEqual([3, 5]);
   });
 });

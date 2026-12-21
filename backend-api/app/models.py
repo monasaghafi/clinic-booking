@@ -141,6 +141,8 @@ class ClinicSettings(Base):
     tagline = Column(String, nullable=True)
     about = Column(Text, nullable=True)
     address = Column(Text, nullable=True)
+    # City the clinic is in: used in page titles such as "cardiologist in Tehran".
+    city = Column(String, nullable=True)
     phone = Column(String, nullable=True)
     # The doctor the site is about in single_doctor mode.
     primary_doctor_id = Column(Integer, ForeignKey("doctors.id"), nullable=True)

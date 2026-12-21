@@ -17,6 +17,7 @@ from app.routers import (
     payments_router,
     video_router,
     settings_router,
+    seo_router,
 )
 
 RUN_MIGRATIONS_ON_STARTUP = os.getenv("RUN_MIGRATIONS_ON_STARTUP", "true").lower() in (
@@ -78,6 +79,7 @@ app.include_router(admin_router.router)
 app.include_router(medical_records_router.router)
 app.include_router(notifications_router.router)
 app.include_router(payments_router.router)
+app.include_router(seo_router.router)
 app.include_router(video_router.router)
 app.include_router(settings_router.router)
 

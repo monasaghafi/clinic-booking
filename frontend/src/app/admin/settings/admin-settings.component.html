@@ -56,6 +56,11 @@
         <label for="address">آدرس (اختیاری)</label>
         <input id="address" name="address" type="text" [ngModel]="address()" (ngModelChange)="address.set($event)" />
       </div>
+      <div class="field">
+        <label for="city">شهر (اختیاری)</label>
+        <input id="city" name="city" type="text" placeholder="مثلاً تهران" [ngModel]="city()" (ngModelChange)="city.set($event)" />
+        <small class="hint">در عنوان صفحه‌ها برای موتورهای جست‌وجو می‌آید، مثل «نوبت متخصص قلب در تهران».</small>
+      </div>
       <div class="field wide">
         <label for="about">درباره (اختیاری)</label>
         <textarea id="about" name="about" rows="5" [ngModel]="about()" (ngModelChange)="about.set($event)"></textarea>
@@ -64,7 +69,7 @@
   </section>
 
   <div class="save-bar">
-    <a routerLink="/home" target="_blank" class="btn-outline-muted">مشاهده سایت</a>
+    <a routerLink="/" target="_blank" class="btn-outline-muted">مشاهده سایت</a>
     <button type="submit" class="btn-primary" [disabled]="saving() || !clinicName().trim()">
       {{ saving() ? 'در حال ذخیره...' : 'ذخیره تنظیمات' }}
     </button>

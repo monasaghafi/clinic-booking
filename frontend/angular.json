@@ -39,7 +39,12 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "server": "src/main.server.ts",
+            "prerender": false,
+            "ssr": {
+              "entry": "server.ts"
+            }
           },
           "configurations": {
             "production": {
@@ -89,7 +94,8 @@
                   "inlineCritical": false
                 },
                 "fonts": false
-              }
+              },
+              "ssr": false
             }
           },
           "defaultConfiguration": "production"

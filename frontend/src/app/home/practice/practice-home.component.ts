@@ -7,6 +7,9 @@ import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
 import { bookingUrl } from '../../shared/booking-url';
 import { BookingPreviewComponent } from '../../shared/booking-preview/booking-preview.component';
+import { SeoService } from '../../seo/seo.service';
+import { doctorPath } from '../../seo/slug';
+import { clinicSchema, faqSchema, physicianSchema } from '../../seo/structured-data';
 
 /**
  * Public home page of a single doctor's practice (clinic mode
@@ -22,6 +25,7 @@ import { BookingPreviewComponent } from '../../shared/booking-preview/booking-pr
 export class PracticeHomeComponent implements OnInit {
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
+  private readonly seo = inject(SeoService);
 
   readonly settings = input.required<ClinicSettings>();
   readonly doctor = input.required<Doctor>();
@@ -52,8 +56,37 @@ export class PracticeHomeComponent implements OnInit {
       next: (services) => {
         this.services.set(services);
         this.loading.set(false);
+        this.describe(services);
       },
-      error: () => this.loading.set(false)
+      error: () => {
+        this.loading.set(false);
+        this.describe([]);
+      }
+    });
+  }
+
+  private describe(services: Service[]): void {
+    const settings = this.settings();
+    const doctor = this.doctor();
+    const city = settings.city ? ` در ${settings.city}` : '';
+    const home = this.seo.absoluteUrl('/');
+    this.seo.setPage({
+      title: `نوبت‌دهی آنلاین ${doctor.user.full_name}، ${doctor.specialty.name}${city}`,
+      description:
+        settings.tagline ||
+        this.about() ||
+        `نوبت ${doctor.user.full_name}، ${doctor.specialty.name}${city}: ${services.map((s) => s.name).join('، ')}.`,
+      path: '/',
+      image: doctor.user.avatar_url,
+      jsonLd: [
+        physicianSchema(doctor, settings, this.seo.absoluteUrl(doctorPath(doctor)), {
+          image: doctor.user.avatar_url ? this.seo.absoluteUrl(doctor.user.avatar_url) : null,
+          services,
+          clinicUrl: home
+        }),
+        clinicSchema(settings, home),
+        faqSchema(this.faqs)
+      ]
     });
   }
 

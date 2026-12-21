@@ -1,0 +1,92 @@
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span>{{ clinic.clinicName() }}</span>
+    </a>
+    <nav class="nav-links" aria-label="مسیر">
+      <a routerLink="/">ساعت‌های خالی</a>
+      <a routerLink="/specialties">تخصص‌ها</a>
+    </nav>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn-text">ورود</a>
+      <a routerLink="/register" class="btn-primary">ساخت حساب</a>
+    </div>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <nav class="crumb" aria-label="مسیر صفحه">
+      <a routerLink="/">{{ clinic.clinicName() }}</a>
+      <span aria-hidden="true"> / </span>
+      @if (current()) {
+        <a routerLink="/specialties">تخصص‌ها</a>
+      } @else {
+        <span>تخصص‌ها</span>
+      }
+    </nav>
+
+    @if (loading()) {
+      <p class="state" aria-busy="true">در حال بارگذاری…</p>
+    } @else if (notFound()) {
+      <h1 class="title">این تخصص پیدا نشد</h1>
+      <p class="muted">شاید پزشک فعالی در این تخصص نمانده باشد.</p>
+      <a routerLink="/specialties" class="btn-secondary back">همه تخصص‌ها</a>
+    } @else if (current()) {
+      @let c = current()!;
+      <h1 class="title">نوبت {{ c.specialty.name }}{{ inCity() }}</h1>
+      <p class="lead">
+        @if (c.specialty.description) {
+          {{ c.specialty.description }}
+        } @else {
+          {{ c.doctors.length | faNum }} پزشک {{ c.specialty.name }} در {{ clinic.clinicName() }}.
+          صفحه هر پزشک را باز کنید تا ساعت‌های خالی و هزینه ویزیت را ببینید.
+        }
+      </p>
+
+      <ul class="doctors">
+        @for (d of c.doctors; track d.id) {
+          <li>
+            <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="64" />
+            <div class="who">
+              <h2><a [routerLink]="doctorPath(d)">{{ d.user.full_name }}</a></h2>
+              @if (d.bio) {
+                <p>{{ d.bio }}</p>
+              }
+            </div>
+            <dl class="facts">
+              <div><dt>هزینه ویزیت</dt><dd>{{ d.visit_price | faNum }} تومان</dd></div>
+              <div><dt>مدت</dt><dd>{{ d.visit_duration_minutes | faNum }} دقیقه</dd></div>
+            </dl>
+            <a class="btn-secondary sm" [routerLink]="doctorPath(d)">ساعت‌های خالی</a>
+          </li>
+        }
+      </ul>
+
+      @if (others().length) {
+        <h2 class="others-title">تخصص‌های دیگر</h2>
+        <ul class="chips">
+          @for (g of others(); track g.specialty.id) {
+            <li><a [routerLink]="specialtyPath(g.specialty)">{{ g.specialty.name }}</a></li>
+          }
+        </ul>
+      }
+    } @else {
+      <h1 class="title">تخصص‌های پزشکی{{ inCity() }}</h1>
+      <p class="lead">تخصص را انتخاب کنید تا پزشکان آن و ساعت‌های خالی‌شان را ببینید.</p>
+      <ul class="specialties">
+        @for (g of groups(); track g.specialty.id) {
+          <li>
+            <a [routerLink]="specialtyPath(g.specialty)">
+              <strong>{{ g.specialty.name }}</strong>
+              <span>{{ g.doctors.length | faNum }} پزشک</span>
+            </a>
+          </li>
+        } @empty {
+          <li class="state">هنوز پزشکی ثبت نشده است.</li>
+        }
+      </ul>
+    }
+  </div>
+</main>

@@ -53,7 +53,7 @@ clinic-booking/
 │       └── routers/                   ← auth, doctors, appointments, admin, medical records,
 │                                         notifications, payments, video (+ WebRTC signaling)
 └── frontend/                       ← Angular 18 app (standalone components, lazy routes, Persian RTL UI)
-    ├── Dockerfile, nginx.conf
+    ├── Dockerfile, server.ts          ← Node server: renders public pages (SSR), serves the app
     ├── karma.conf.js
     └── src/app/
         ├── home/, auth/                    ← landing page, login, register
@@ -131,9 +131,17 @@ clinic-booking/
 - Service cards get a matching line icon automatically from words in the service name (heart, echo, ECG, laser, injection, hair, eye, ...)
 - **Real photos**: the admin uploads a doctor's photo from **پزشکان → ویرایش**, and a doctor from their own profile. The browser crops it to a square and shrinks it to 400×400 JPEG (about 30–60 KB) before saving it on the user's `avatar_url`. A link (`https://...`) also works. SVG uploads and non-image links are rejected by the API
 
+### Search engines (SEO) (done)
+- **Server rendering**: public pages (home, doctor pages, specialty pages) are rendered by a small Node server (`frontend/server.ts`, Angular SSR) so search engines and link previews get the whole page, not an empty shell; the browser then takes over (hydration). Signed-in areas (`/patient`, `/doctor`, `/admin`, `/call`) and login/register are still drawn in the browser and are sent with `X-Robots-Tag: noindex`
+- **Readable addresses**: `/doctors/3-دکتر-سارا-احمدی` and `/specialties/1-قلب-و-عروق`. Only the leading number is used to find the doctor, so renaming a doctor never breaks an old link (and `/doctors/3` still works); the canonical link always points at the current name
+- **Specialty pages**: `/specialties` lists every specialty with an active doctor, and each specialty page lists its doctors under a title such as «نوبت قلب و عروق در تهران». The city comes from the new **شهر** field in the admin's site settings
+- **Title, description, Open Graph and Twitter tags** for every public page, plus a canonical link; every other page is marked `noindex, nofollow`
+- **Schema.org (JSON-LD)**: `MedicalClinic` (address, phone, doctors) and `FAQPage` on the home page, `Physician` (specialty, price, services as offers, address) with a `BreadcrumbList` on doctor pages, `ItemList` + `BreadcrumbList` on specialty pages. There is no patient review data yet, so no `Review`/`AggregateRating`
+- **`/sitemap.xml` and `/robots.txt`** are built by the API from the database (`GET /seo/sitemap.xml`, `GET /seo/robots.txt`) and served on the site's own address by the Node server. Set `SITE_URL` (API and frontend) to the public address of the site
+
 ### Tests (done)
 - Backend: pytest suite covering every router, including the access-control edge cases, booking rules, payments (mock and a faked ZarinPal), reminders, migrations and the seed script. Also passes against PostgreSQL (`TEST_DATABASE_URL=postgresql://...` pointing at a disposable database)
-- Frontend: Jasmine/Karma unit tests for the auth service, interceptor, guards, payment flow and the gateway callback page
+- Frontend: Jasmine/Karma unit tests for the auth service, interceptor, guards, payment flow, the gateway callback page, and the SEO pieces (addresses, meta tags, structured data, specialty pages)
 
 ### Design System (SCSS)
 A complete, reusable SCSS token system lives in `frontend/src/styles/`:
@@ -203,6 +211,9 @@ npm install
 npm start                         # http://localhost:4200
 ```
 
+`npm start` draws every page in the browser. To try the server-rendered pages as in production:
+`npx ng build && API_INTERNAL_URL=http://localhost:8000 SITE_URL=http://localhost:4000 npm run serve:ssr` (http://localhost:4000).
+
 ### Option C: PostgreSQL, without Docker for the app
 
 Install PostgreSQL yourself (or run only the database container: `docker compose up -d postgres`),
@@ -265,6 +276,8 @@ Every setting is listed with its default in `backend-api/.env.example`. The main
 | `ZARINPAL_MERCHANT_ID` / `ZARINPAL_SANDBOX` | — / `true` | ZarinPal credentials and sandbox switch |
 | `PAYMENT_CALLBACK_URL` | `http://localhost:4200/patient/payment/callback` | where the gateway sends the patient back |
 | `TZ` | server's zone (`Asia/Tehran` in Docker) | clinic time zone, used for "now" |
+| `SITE_URL` | `http://localhost:4200` | public address of the site, used in the sitemap, robots.txt and canonical links (set it on the frontend server too) |
+| `API_INTERNAL_URL` (frontend server) | `http://backend:8000` in Docker | where the page-rendering server reaches the API |
 
 ## API Overview
 

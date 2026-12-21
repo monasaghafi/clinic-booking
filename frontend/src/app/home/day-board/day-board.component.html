@@ -33,7 +33,7 @@
 
     @for (row of rows(); track row.doctor.id) {
       <div class="row">
-        <a class="who" [routerLink]="['/doctors', row.doctor.id]">
+        <a class="who" [routerLink]="doctorPath(row.doctor)">
           <app-avatar-circle [name]="row.doctor.user.full_name" [src]="row.doctor.user.avatar_url" [size]="44" />
           <span class="who-text">
             <strong>{{ row.doctor.user.full_name }}</strong>

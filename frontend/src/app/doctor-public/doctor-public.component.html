@@ -1,11 +1,11 @@
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" routerLink="/home">
+    <a class="brand" routerLink="/">
       <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
       <span>{{ clinic.clinicName() }}</span>
     </a>
     <nav class="nav-links" aria-label="مسیر">
-      <a routerLink="/home" fragment="doctors">همه پزشکان</a>
+      <a routerLink="/" fragment="doctors">همه پزشکان</a>
     </nav>
     <div class="nav-actions">
       <a routerLink="/login" class="btn-text">ورود</a>
@@ -19,12 +19,16 @@
     <section class="profile">
       <div class="wrap profile-inner">
         <div class="about">
-          <a routerLink="/home" class="crumb">پزشکان کلینیک</a>
+          <nav class="crumb" aria-label="مسیر صفحه">
+            <a routerLink="/">پزشکان کلینیک</a>
+            <span aria-hidden="true"> / </span>
+            <a [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
+          </nav>
           <div class="who">
             <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="96" />
             <div>
               <h1 class="title">{{ d.user.full_name }}</h1>
-              <span class="badge">{{ d.specialty.name }}</span>
+              <a class="badge" [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
             </div>
           </div>
 
@@ -97,7 +101,7 @@
       <div class="wrap">
         <h1 class="title">این پزشک پیدا نشد</h1>
         <p class="muted">ممکن است حساب پزشک غیرفعال شده باشد.</p>
-        <a routerLink="/home" class="btn-secondary back">بازگشت به فهرست پزشکان</a>
+        <a routerLink="/" class="btn-secondary back">بازگشت به فهرست پزشکان</a>
       </div>
     </section>
   } @else {

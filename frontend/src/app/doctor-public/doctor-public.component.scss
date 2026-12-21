@@ -28,15 +28,19 @@
 .crumb {
   font-size: $fs-sm;
   color: $color-sage;
-  text-decoration: none;
 
-  &::before {
-    content: '→ ';
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 
-  &:hover {
+  a:hover {
     color: $color-ink;
   }
+}
+
+a.badge {
+  text-decoration: none;
 }
 
 .who {

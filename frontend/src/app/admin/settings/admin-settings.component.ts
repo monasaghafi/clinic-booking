@@ -28,6 +28,7 @@ export class AdminSettingsComponent {
   readonly tagline = signal(this.clinic.settings().tagline ?? '');
   readonly about = signal(this.clinic.settings().about ?? '');
   readonly address = signal(this.clinic.settings().address ?? '');
+  readonly city = signal(this.clinic.settings().city ?? '');
   readonly phone = signal(this.clinic.settings().phone ?? '');
   readonly primaryDoctorId = signal<number | null>(
     this.clinic.settings().primary_doctor_id ?? this.clinic.settings().primary_doctor?.id ?? null
@@ -77,6 +78,7 @@ export class AdminSettingsComponent {
         tagline: this.tagline().trim() || null,
         about: this.about().trim() || null,
         address: this.address().trim() || null,
+        city: this.city().trim() || null,
         phone: this.phone().trim() || null,
         primary_doctor_id: this.primaryDoctorId()
       })

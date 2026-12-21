@@ -1,4 +1,5 @@
-import { Component, DestroyRef, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, PLATFORM_ID, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subscription, catchError, forkJoin, of } from 'rxjs';
 
@@ -7,6 +8,7 @@ import { DoctorsService } from '../../services/doctors.service';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { upcomingDateChips } from '../../shared/dates';
 import { FaNumberPipe, faDate, faNumber, parseLocal } from '../../shared/fa-format';
+import { doctorPath } from '../../seo/slug';
 
 const DAYS = 7;
 /** Below this many free times across the clinic, the board opens on the next day instead. */
@@ -49,6 +51,7 @@ export class DayBoardComponent {
   private readonly slotsByDoctor = signal<Map<number, AvailableSlot[]>>(new Map());
   /** Ticks once a minute so the "now" line and past times stay honest. */
   private readonly now = signal(Date.now());
+  readonly doctorPath = doctorPath;
   private userPickedDate = false;
   private request?: Subscription;
 
@@ -120,9 +123,10 @@ export class DayBoardComponent {
       untracked(() => this.load(doctors, date));
     });
 
-    const timer = setInterval(() => this.now.set(Date.now()), 60_000);
+    // Only in the browser: a running interval would keep a server render from ever finishing.
+    const timer = isPlatformBrowser(inject(PLATFORM_ID)) ? setInterval(() => this.now.set(Date.now()), 60_000) : null;
     inject(DestroyRef).onDestroy(() => {
-      clearInterval(timer);
+      if (timer) clearInterval(timer);
       this.request?.unsubscribe();
     });
   }

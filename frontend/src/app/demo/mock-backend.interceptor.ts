@@ -24,7 +24,7 @@ interface DDoctor { id: number; user_id: number; specialty_id: number; bio: stri
 interface DSchedule { id: number; doctor_id: number; day_of_week: number; start_time: string; end_time: string }
 interface DAppointment { id: number; patient_id: number; doctor_id: number; scheduled_at: string; duration_minutes: number; status: string; visit_type: 'in_person' | 'online'; reason: string | null; service_id: number | null; price: number | null }
 interface DService { id: number; doctor_id: number; name: string; description: string | null; duration_minutes: number | null; price: number | null; is_active: boolean; sort_order: number }
-interface DSettings { mode: 'multi_doctor' | 'single_doctor'; clinic_name: string; tagline: string | null; about: string | null; address: string | null; phone: string | null; primary_doctor_id: number | null }
+interface DSettings { mode: 'multi_doctor' | 'single_doctor'; clinic_name: string; tagline: string | null; about: string | null; address: string | null; city: string | null; phone: string | null; primary_doctor_id: number | null }
 interface DRecord { id: number; patient_id: number; doctor_id: number; appointment_id: number | null; diagnosis: string | null; notes: string | null; prescription: string | null; visibility: string; created_at: string; updated_at: string }
 interface DPayment { id: number; appointment_id: number; amount: number; status: string; provider: string; transaction_id: string; created_at: string; paid_at: string | null }
 interface DNotification { id: number; user_id: number; channel: string; message: string; status: string; created_at: string }
@@ -76,7 +76,7 @@ const db = {
   services: [] as DService[],
   settings: {
     mode: 'multi_doctor', clinic_name: 'کلینیک آنلاین', tagline: null, about: null,
-    address: null, phone: null, primary_doctor_id: null
+    address: null, city: null, phone: null, primary_doctor_id: null
   } as DSettings
 };
 
@@ -144,6 +144,7 @@ function seed(): void {
     'دکتر سارا احمدی، متخصص بیماری‌های قلب و عروق، بیش از ۱۲ سال سابقه درمان و پیگیری بیماران قلبی دارد.\n' +
     'در این مطب، علاوه بر ویزیت تخصصی، خدمات تشخیصی مثل اکوکاردیوگرافی، نوار قلب، تست ورزش و هولتر انجام می‌شود تا بیمار برای همه‌ی بررسی‌ها به یک‌جا مراجعه کند.';
   db.settings.address = 'تهران، خیابان ولیعصر، بالاتر از میدان ونک، ساختمان پزشکان سینا، طبقه ۳';
+  db.settings.city = 'تهران';
   db.settings.phone = '021-8800 0000';
 
   // A few appointments so every panel has something to show.

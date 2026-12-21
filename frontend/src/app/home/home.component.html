@@ -3,7 +3,7 @@
 } @else {
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" routerLink="/home">
+      <a class="brand" routerLink="/">
         <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
         <span>{{ clinic.clinicName() }}</span>
       </a>
@@ -107,11 +107,20 @@
           <div>
             <h4>تماس</h4>
             @if (clinic.settings().address) {
-              <p>{{ clinic.settings().address }}</p>
+              <p>{{ clinic.settings().address }}@if (clinic.settings().city) {، {{ clinic.settings().city }}}</p>
             }
             @if (clinic.settings().phone) {
               <p dir="ltr" class="phone">{{ clinic.settings().phone }}</p>
             }
+          </div>
+        }
+        @if (specialtyGroups().length) {
+          <div>
+            <h4>تخصص‌ها</h4>
+            @for (g of specialtyGroups(); track g.specialty.id) {
+              <p><a [routerLink]="specialtyPath(g.specialty)">نوبت {{ g.specialty.name }}</a></p>
+            }
+            <p><a routerLink="/specialties">همه تخصص‌ها</a></p>
           </div>
         }
         <div>

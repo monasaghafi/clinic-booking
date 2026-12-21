@@ -37,6 +37,8 @@ services:
       ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
       ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
       PAYMENT_CALLBACK_URL: http://localhost:4200/patient/payment/callback
+      # Public address of the site, used in sitemap.xml and robots.txt.
+      SITE_URL: ${SITE_URL:-http://localhost:4200}
       # Appointment times are clinic wall-clock times; this decides what "now"
       # is when hiding past slots and sending reminders.
       TZ: ${TZ:-Asia/Tehran}
@@ -48,8 +50,14 @@ services:
     container_name: clinic-booking-web
     depends_on:
       - backend
+    environment:
+      # Public pages are rendered on the server (for search engines); this is
+      # where that server reaches the API inside Docker.
+      API_INTERNAL_URL: http://backend:8000
+      SITE_URL: ${SITE_URL:-http://localhost:4200}
+      TZ: ${TZ:-Asia/Tehran}
     ports:
-      - "4200:80"
+      - "4200:4000"
 
 volumes:
   postgres_data:

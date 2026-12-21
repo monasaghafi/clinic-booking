@@ -61,6 +61,7 @@ def settings_out(db: Session, settings: models.ClinicSettings) -> schemas.Clinic
         tagline=settings.tagline,
         about=settings.about,
         address=settings.address,
+        city=settings.city,
         phone=settings.phone,
         primary_doctor_id=settings.primary_doctor_id,
         primary_doctor=schemas.DoctorOut.model_validate(doctor) if doctor else None,

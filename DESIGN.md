@@ -67,3 +67,15 @@ Plain, specific Persian. Buttons name the action ("دیدن ساعت‌های خ
 ## Avoid
 
 Gradients, glow, eyebrow labels above headings, floating badge chips, decorative stats, scroll-reveal on every section, emoji icons, one colour per number on dashboards.
+
+## Home page: the clinic's day
+
+The multi-doctor home opens on a timetable instead of a marketing hero (`home/day-board`):
+
+- one row per doctor on a shared time axis for the chosen day; every free time from the availability endpoint is a tile that opens the booking page for that doctor, day and time (through sign-in);
+- free tiles are **firuzeh** `#0B7A80` on a **mist** `#F3F6F7` track, laid edge to edge like tilework; hover and focus turn a tile lapis (the primary) and show its time in an ink tag;
+- a **saffron** `#C98A0B` line marks "now" on today's board; past times are not shown;
+- on phones each row becomes a strip of time tiles that scrolls sideways;
+- the only display type is the headline, in **Reem Kufi** 700, a Kufic face drawn on the same square grid as the tiles. Section titles stay in the system's display face.
+
+The gradient hero, gradient CTA band and doctor card grid were removed from this page; the board carries the doctors, and the account prompt sits under the FAQ intro.

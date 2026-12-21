@@ -159,6 +159,7 @@ export interface ClinicSettings {
   tagline?: string | null;
   about?: string | null;
   address?: string | null;
+  city?: string | null;
   phone?: string | null;
   primary_doctor_id?: number | null;
   primary_doctor?: Doctor | null;
@@ -170,6 +171,7 @@ export interface ClinicSettingsUpdatePayload {
   tagline?: string | null;
   about?: string | null;
   address?: string | null;
+  city?: string | null;
   phone?: string | null;
   primary_doctor_id?: number | null;
 }

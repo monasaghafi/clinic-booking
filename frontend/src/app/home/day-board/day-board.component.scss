@@ -1,0 +1,390 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// The clinic's day as one timetable. Free times are firuzeh (turquoise)
+// tiles on a pale track, the way the tilework of a Persian wall is laid
+// on a grid; the saffron line is "now". Lapis stays the colour of actions.
+$firuzeh: #0B7A80;
+$firuzeh-deep: #075E63;
+$firuzeh-tint: #E1F1F0;
+$saffron: #C98A0B;
+$mist: #F3F6F7;
+$who-width: 248px;
+
+:host {
+  display: block;
+}
+
+.board {
+  background: $color-white;
+  border: 1px solid $color-line-strong;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+// ---- day tabs ----
+.board-head {
+  border-bottom: 1px solid $color-line;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.days {
+  display: flex;
+  min-width: max-content;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 20px 11px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: $color-sage;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+
+  .dow {
+    font-size: $fs-base;
+    font-weight: 600;
+    color: $color-body;
+  }
+
+  .num {
+    font-size: $fs-xs;
+  }
+
+  &:hover .dow {
+    color: $color-ink;
+  }
+
+  &.on {
+    border-bottom-color: $color-ink;
+
+    .dow {
+      color: $color-ink;
+      font-weight: 700;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-bronze-soft;
+    outline-offset: -3px;
+  }
+}
+
+// ---- grid ----
+.grid {
+  position: relative;
+  padding: 0 0 8px;
+}
+
+.axis,
+.row {
+  display: grid;
+  grid-template-columns: $who-width minmax(0, 1fr);
+}
+
+.axis {
+  height: 40px;
+  align-items: center;
+}
+
+.axis-label {
+  padding-inline-start: 20px;
+  font-size: $fs-sm;
+  font-weight: 600;
+  color: $firuzeh-deep;
+}
+
+.axis-track,
+.track {
+  position: relative;
+  margin-inline-end: 28px;
+}
+
+.axis-track {
+  height: 100%;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  transform: translate(50%, -50%);
+  font-size: $fs-xs;
+  color: $color-sage;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  min-height: 68px;
+  align-items: center;
+  border-top: 1px solid $color-line;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $fs-base;
+    font-weight: 700;
+    color: $color-ink;
+  }
+
+  span span,
+  .who-text > span {
+    display: block;
+    font-size: $fs-xs;
+    color: $color-sage;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .who-text {
+    min-width: 0;
+  }
+
+  &:hover strong {
+    color: $color-pine;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-bronze-soft;
+    outline-offset: -3px;
+    border-radius: 8px;
+  }
+}
+
+.track {
+  height: 40px;
+  background: $mist;
+  border-radius: 4px;
+}
+
+.rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(20, 23, 28, 0.07);
+}
+
+.slot {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 6px;
+  padding: 0;
+  margin-inline-start: 1px;
+  border: 0;
+  border-radius: 3px;
+  background: $firuzeh;
+  color: $color-white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  transition: background-color 0.12s $ease-standard;
+
+  // Slots sit back to back; a hairline of the track keeps each tile its own.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    background: $mist;
+  }
+
+  // Tiles are too narrow for their time on a full day's axis; the time
+  // shows in a tag above the tile under the pointer or keyboard focus.
+  overflow: visible;
+
+  span {
+    display: none;
+  }
+
+  &::before {
+    content: attr(data-time);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    inset-inline-start: 50%;
+    transform: translate(50%, 4px);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: $color-ink;
+    color: $color-white;
+    font-size: $fs-xs;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s $ease-standard, transform 0.12s $ease-standard;
+    z-index: 3;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $color-pine;
+    z-index: 2;
+
+    &::before {
+      opacity: 1;
+      transform: translate(50%, 0);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-pine;
+    outline-offset: 2px;
+  }
+}
+
+.none {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $fs-sm;
+  color: $color-sage;
+}
+
+.skeleton {
+  position: absolute;
+  inset: 12px 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, $mist, #E6ECEE, $mist);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+// ---- now ----
+.now {
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: $saffron;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.now-foot {
+  position: relative;
+  height: 26px;
+  margin-inline-start: $who-width;
+  margin-inline-end: 28px;
+
+  span {
+    position: absolute;
+    top: 6px;
+    transform: translateX(50%);
+    font-size: $fs-xs;
+    font-weight: 600;
+    color: $saffron;
+    white-space: nowrap;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+
+  .slot::before {
+    transition: none;
+  }
+}
+
+// ---- phones: each doctor's free times as a row of tiles to scroll ----
+@include mobile {
+  .axis,
+  .now-foot,
+  .rule,
+  .now {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 0 14px;
+  }
+
+  .who {
+    padding: 0 16px 10px;
+  }
+
+  .track {
+    height: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    background: transparent;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .slot {
+    position: static;
+    flex: none;
+    width: auto !important;
+    height: 40px;
+    padding: 0 14px;
+    margin: 0;
+    font-size: $fs-sm;
+
+    &::after,
+    &::before {
+      display: none;
+    }
+
+    span {
+      display: block;
+    }
+  }
+
+  .none,
+  .skeleton {
+    position: static;
+    transform: none;
+    display: block;
+    align-self: center;
+  }
+
+  .skeleton {
+    width: 100%;
+    height: 40px;
+  }
+}

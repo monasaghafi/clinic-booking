@@ -255,6 +255,7 @@ class ClinicSettingsUpdate(BaseModel):
     tagline: Optional[str] = None
     about: Optional[str] = None
     address: Optional[str] = None
+    city: Optional[str] = None
     phone: Optional[str] = None
     primary_doctor_id: Optional[int] = None
 
@@ -265,6 +266,7 @@ class ClinicSettingsOut(BaseModel):
     tagline: Optional[str] = None
     about: Optional[str] = None
     address: Optional[str] = None
+    city: Optional[str] = None
     phone: Optional[str] = None
     primary_doctor_id: Optional[int] = None
     # Filled in single_doctor mode: the doctor the site is about.

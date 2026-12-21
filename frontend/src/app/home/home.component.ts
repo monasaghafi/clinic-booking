@@ -6,17 +6,16 @@ import { AuthService } from '../services/auth.service';
 import { DoctorsService } from '../services/doctors.service';
 import { Doctor, Specialty } from '../models/models';
 import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
-import { BookingPreviewComponent } from '../shared/booking-preview/booking-preview.component';
-import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
+import { DayBoardComponent } from './day-board/day-board.component';
 import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
 import { bookingUrl } from '../shared/booking-url';
-import { NextSlotService } from '../services/next-slot.service';
-import { FaNumberPipe, FaSlotPipe } from '../shared/fa-format';
-import { AsyncPipe } from '@angular/common';
-import { IconComponent } from '../shared/icon/icon.component';
+import { SeoService } from '../seo/seo.service';
+import { doctorPath, specialtyPath } from '../seo/slug';
+import { clinicSchema, faqSchema } from '../seo/structured-data';
+import { groupBySpecialty } from '../specialties/specialty-page.component';
 
 const ALL_SPECIALTIES = -1;
 
@@ -29,7 +28,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, FaNumberPipe, FaSlotPipe, AsyncPipe, IconComponent],
+  imports: [DayBoardComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -37,11 +36,7 @@ export class HomeComponent {
   private readonly authService = inject(AuthService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
-  private readonly nextSlots = inject(NextSlotService);
-
-  nextOf(doctorId: number) {
-    return this.nextSlots.next(doctorId);
-  }
+  private readonly seo = inject(SeoService);
   readonly clinic = inject(ClinicSettingsService);
   readonly isDemo = environment.demo;
 
@@ -62,9 +57,9 @@ export class HomeComponent {
   }
 
   readonly steps = [
-    { title: 'پزشک را انتخاب کنید', text: 'تخصص، مدت و هزینه ویزیت هر پزشک در همین صفحه آمده است.' },
-    { title: 'یک ساعت خالی بزنید', text: 'فقط ساعت‌هایی را می‌بینید که هنوز کسی رزرو نکرده است.' },
-    { title: 'نحوه پرداخت را انتخاب کنید', text: 'پرداخت آنلاین نوبت را فوری تایید می‌کند؛ پرداخت در کلینیک هم ممکن است.' }
+    { title: 'وارد حساب شوید', text: 'اگر حساب ندارید با ایمیل و شماره موبایل یکی بسازید. ساعتی که زده‌اید سر جایش می‌ماند.' },
+    { title: 'حضوری یا آنلاین', text: 'ویزیت حضوری در کلینیک است. برای ویزیت آنلاین، سر ساعت در حساب‌تان دکمه تماس تصویری می‌آید.' },
+    { title: 'پرداخت', text: 'پرداخت آنلاین نوبت را همان لحظه تایید می‌کند. می‌توانید هزینه را روز ویزیت در کلینیک هم بپردازید.' }
   ];
 
   readonly specialtyOptions = computed<PillOption<number>[]>(() => {
@@ -94,9 +89,43 @@ export class HomeComponent {
     }
 
     // Loaded even in single-doctor mode: cheap, and the demo can switch modes live.
-    this.doctorsService.listDoctors().subscribe((doctors) => {
-      this.doctors.set(doctors);
-      this.loading.set(false);
+    this.doctorsService.listDoctors().subscribe({
+      next: (doctors) => {
+        this.doctors.set(doctors);
+        this.loading.set(false);
+        this.describe();
+      },
+      error: () => this.loading.set(false)
+    });
+  }
+
+  readonly specialtyPath = specialtyPath;
+  /** Footer links to each specialty page: helps visitors and search engines find them. */
+  readonly specialtyGroups = computed(() => groupBySpecialty(this.doctors()));
+
+  private describe(): void {
+    // A single doctor's practice describes itself (PracticeHomeComponent).
+    if (this.clinic.primaryDoctor()) return;
+    const settings = this.clinic.settings();
+    const city = settings.city ? ` در ${settings.city}` : '';
+    const home = this.seo.absoluteUrl('/');
+    const specialties = this.specialtyGroups().map((g) => g.specialty.name);
+    this.seo.setPage({
+      title: `نوبت‌دهی آنلاین پزشکان${city}`,
+      description:
+        settings.tagline ||
+        `نوبت آنلاین ${settings.clinic_name}${city}` +
+          (specialties.length ? ` در تخصص‌های ${specialties.join('، ')}` : '') +
+          '. ساعت خالی همه پزشکان روی یک صفحه؛ ویزیت حضوری یا آنلاین.',
+      path: '/',
+      jsonLd: [
+        clinicSchema(
+          settings,
+          home,
+          this.doctors().map((d) => ({ name: d.user.full_name, url: this.seo.absoluteUrl(doctorPath(d)) }))
+        ),
+        faqSchema(this.faqs)
+      ]
     });
   }
 

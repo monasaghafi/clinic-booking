@@ -1,6 +1,8 @@
-import { IconComponent } from '../../shared/icon/icon.component';
+import { AsyncPipe } from '@angular/common';
+import { NextSlotService } from '../../services/next-slot.service';
+import { FaNumberPipe, FaSlotPipe } from '../../shared/fa-format';
 import { Component, computed, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router } from '@angular/router';
 
 import { DoctorsService } from '../../services/doctors.service';
@@ -13,11 +15,17 @@ const ALL_SPECIALTIES = -1;
 @Component({
   selector: 'app-doctors-list',
   standalone: true,
-  imports: [IconComponent, PillToggleComponent, AvatarCircleComponent, DecimalPipe],
+  imports: [PillToggleComponent, AvatarCircleComponent, FaNumberPipe, FaSlotPipe, AsyncPipe],
   templateUrl: './doctors-list.component.html',
   styleUrl: './doctors-list.component.scss'
 })
 export class DoctorsListComponent {
+  private readonly nextSlots = inject(NextSlotService);
+
+  nextOf(doctorId: number) {
+    return this.nextSlots.next(doctorId);
+  }
+
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
 

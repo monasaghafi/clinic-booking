@@ -57,6 +57,8 @@ def start_video_session(
     appointment = _get_own_appointment(db, appointment_id, current_user)
     if appointment.status == models.AppointmentStatus.cancelled:
         raise HTTPException(status_code=400, detail="This appointment was cancelled")
+    if appointment.visit_type != models.VisitType.online:
+        raise HTTPException(status_code=400, detail="This is an in-person visit")
 
     session = (
         db.query(models.VideoSession)

@@ -7,7 +7,7 @@
 @use 'styles/mixins' as *;
 @use 'styles/typography' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -100,14 +100,51 @@ button {
   box-shadow: none !important;
 }
 
-// Scroll-reveal (see shared/reveal/reveal.directive.ts)
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+// Skeleton placeholders shown while a list or profile loads.
+.sk {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #EEF0F3 0%, #F6F7F9 50%, #EEF0F3 100%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+.sk-line { height: 14px; }
+.sk-line.w60 { width: 60%; }
+.sk-line.w40 { width: 40%; }
+.sk-circle { width: 56px; height: 56px; border-radius: 50%; }
+.sk-block { height: 120px; border-radius: 12px; }
+.sk-card {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid $color-line;
+  border-radius: 12px;
+  background: $color-white;
+}
+@keyframes sk-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 
-.reveal.reveal-in {
-  opacity: 1;
-  transform: none;
+// Anything you can press shows the hand cursor; disabled controls say so.
+a[href],
+button,
+select,
+summary,
+label[for],
+[role='button'],
+[role='radio'],
+[role='tab'],
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'],
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
 }

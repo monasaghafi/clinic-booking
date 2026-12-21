@@ -16,7 +16,10 @@ export type IconName =
   | 'services'
   | 'phone'
   | 'pin'
-  | 'check';
+  | 'check'
+  | 'wallet'
+  | 'users'
+  | 'arrow';
 
 @Component({
   selector: 'app-icon',

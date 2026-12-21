@@ -1,3 +1,4 @@
+import { visitTypeLabel } from '../../shared/visit-type/visit-type-tag.component';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -16,6 +17,8 @@ import { TicketCardComponent } from '../../shared/ticket-card/ticket-card.compon
   styleUrl: './ticket.component.scss'
 })
 export class TicketComponent implements OnInit {
+  readonly visitTypeName = visitTypeLabel;
+
   private readonly appointmentsService = inject(AppointmentsService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly paymentsService = inject(PaymentsService);

@@ -1,5 +1,4 @@
 <div class="topline">
-  <span class="eyebrow">پنل بیمار</span>
   <h2>نوبت‌های من</h2>
 </div>
 
@@ -12,14 +11,15 @@
     @for (appointment of appointments(); track appointment.id) {
       <div class="appt-row">
         <div class="appt-left">
-          <div class="appt-date text-mono">{{ appointment.scheduled_at | date: 'yyyy/MM/dd' }}<br />{{ appointment.scheduled_at | date: 'HH:mm' }}</div>
+          <div class="appt-date text-mono">{{ appointment.scheduled_at | faDate: 'date' }}<br />{{ appointment.scheduled_at | faDate: 'time' }}</div>
           <div>
             <div class="doc-name">{{ doctorFor(appointment)?.user?.full_name }}</div>
             <div class="doc-spec">{{ appointment.service?.name ?? doctorFor(appointment)?.specialty?.name }}</div>
+            <app-visit-type-tag class="vt-tag" [type]="appointment.visit_type" />
           </div>
         </div>
         <div class="appt-right">
-          @if (appointment.status === 'confirmed') {
+          @if (appointment.status === 'confirmed' && appointment.visit_type === 'online') {
             <button type="button" class="btn-ghost" (click)="startCall(appointment)">تماس تصویری</button>
           }
           @if (appointment.status === 'pending' || appointment.status === 'confirmed') {

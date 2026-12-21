@@ -10,16 +10,20 @@
   @if (service(); as chosen) {
     <div class="ps-row">
       <span>خدمت</span>
-      <span>{{ chosen.name }} ({{ chosen.effective_duration }} دقیقه)</span>
+      <span>{{ chosen.name }} ({{ chosen.effective_duration | faNum }} دقیقه)</span>
     </div>
   }
   <div class="ps-row">
+    <span>نوع ویزیت</span>
+    <span>{{ visitTypeName() }}</span>
+  </div>
+  <div class="ps-row">
     <span>زمان نوبت</span>
-    <span class="text-mono">{{ slot()?.start | date: 'yyyy/MM/dd HH:mm' }}</span>
+    <span class="text-mono">{{ slot()?.start | faDate: 'datetime' }}</span>
   </div>
   <div class="ps-row total">
     <span>مبلغ قابل پرداخت</span>
-    <span class="text-mono">{{ amount() | number }} تومان</span>
+    <span class="text-mono">{{ amount() | faNum }} تومان</span>
   </div>
 </div>
 
@@ -30,8 +34,8 @@
     [class.selected]="payMethod() === 'online'"
     (click)="selectPayMethod('online')"
   >
-    <div class="po-title">💳 پرداخت آنلاین</div>
-    <div class="po-sub">پرداخت با کارت بانکی و تایید فوری نوبت</div>
+    <div class="po-title">پرداخت آنلاین</div>
+    <div class="po-sub">با کارت بانکی؛ نوبت همان لحظه تایید می‌شود</div>
   </button>
   <button
     type="button"
@@ -39,7 +43,7 @@
     [class.selected]="payMethod() === 'clinic'"
     (click)="selectPayMethod('clinic')"
   >
-    <div class="po-title">🏥 پرداخت در محل</div>
+    <div class="po-title">پرداخت در کلینیک</div>
     <div class="po-sub">پرداخت هنگام حضور در کلینیک</div>
   </button>
 </div>

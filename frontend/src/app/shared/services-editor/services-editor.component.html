@@ -42,7 +42,7 @@
           name="price"
           type="number"
           min="0"
-          [placeholder]="(defaultPrice() | number) + ' (پیش‌فرض)'"
+          [placeholder]="(defaultPrice() | faNum) + ' (پیش‌فرض)'"
           [ngModel]="form().price"
           (ngModelChange)="patchForm({ price: $event })"
         />
@@ -85,7 +85,7 @@
               <div class="desc">{{ service.description }}</div>
             }
             <div class="meta">
-              {{ service.effective_duration }} دقیقه · {{ service.effective_price | number }} تومان
+              {{ service.effective_duration | faNum }} دقیقه · {{ service.effective_price | faNum }} تومان
               @if (service.duration_minutes == null || service.price == null) {
                 <span class="muted">(بخشی از مقادیر پیش‌فرض)</span>
               }

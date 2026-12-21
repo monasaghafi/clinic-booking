@@ -1,13 +1,12 @@
-import { RevealDirective } from '../../shared/reveal/reveal.directive';
+import { FaNumberPipe } from '../../shared/fa-format';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 
 import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
-import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
-import { IconComponent } from '../../shared/icon/icon.component';
-import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
+import { bookingUrl } from '../../shared/booking-url';
+import { BookingPreviewComponent } from '../../shared/booking-preview/booking-preview.component';
 
 /**
  * Public home page of a single doctor's practice (clinic mode
@@ -16,7 +15,7 @@ import { ServiceIconComponent } from '../../shared/service-icon/service-icon.com
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [AvatarCircleComponent, IconComponent, ServiceIconComponent, DecimalPipe, RouterLink, RevealDirective],
+  imports: [BookingPreviewComponent, RouterLink, FaNumberPipe],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })
@@ -30,35 +29,22 @@ export class PracticeHomeComponent implements OnInit {
   readonly services = signal<Service[]>([]);
   readonly loading = signal(true);
 
-  readonly expanded = signal<number | null>(null);
   readonly phoneHref = computed(() => 'tel:' + (this.settings().phone || '').replace(/[^\d+]/g, ''));
   readonly whatsappHref = computed(() => {
     const digits = (this.settings().phone || '').replace(/\D/g, '').replace(/^0/, '98');
     return 'https://wa.me/' + digits;
   });
 
-  scrollTop(): void {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
 
-  toggle(id: number): void {
-    this.expanded.set(this.expanded() === id ? null : id);
-  }
 
   readonly about = computed(() => this.settings().about || this.doctor().bio || '');
 
-  readonly highlights = [
-    { title: 'رزرو آنلاین ۲۴ ساعته', text: 'بدون تماس و انتظار، ساعت خالی را خودتان انتخاب کنید.' },
-    { title: 'پرداخت امن', text: 'پرداخت از درگاه بانکی و تایید فوری نوبت.' },
-    { title: 'یادآوری خودکار', text: 'پیش از نوبت، پیامک یادآوری برایتان ارسال می‌شود.' },
-    { title: 'پرونده پزشکی آنلاین', text: 'نسخه و توصیه‌های پزشک همیشه در دسترس شماست.' }
-  ];
 
   readonly faqs = [
-    { q: 'چطور نوبت بگیرم؟', a: 'خدمت مورد نظر را انتخاب کنید، روز و ساعت خالی را بزنید و نوبت را ثبت کنید.' },
-    { q: 'آیا می‌توانم نوبت را لغو کنم؟', a: 'بله، از بخش «نوبت‌های من» در پنل بیمار می‌توانید نوبت را لغو کنید.' },
-    { q: 'پرداخت چگونه انجام می‌شود؟', a: 'پرداخت از طریق درگاه امن بانکی انجام می‌شود و رسید آن در پرونده شما می‌ماند.' },
-    { q: 'آیا یادآوری نوبت دریافت می‌کنم؟', a: 'بله، پیش از زمان نوبت یادآوری خودکار برایتان ارسال می‌شود.' }
+    { q: 'چطور نوبت بگیرم؟', a: 'خدمت را انتخاب کنید، یک روز و ساعت خالی بزنید و نحوه پرداخت را انتخاب کنید: آنلاین، یا در مطب.' },
+    { q: 'می‌توانم نوبت را لغو کنم؟', a: 'بله، از صفحه «نوبت‌های من» در حساب‌تان.' },
+    { q: 'رسید پرداخت را کجا ببینم؟', a: 'رسید هر پرداخت کنار همان نوبت در حساب شما می‌ماند.' },
+    { q: 'یادآوری نوبت می‌فرستید؟', a: 'بله، پیش از وقت ویزیت یک پیامک یادآوری فرستاده می‌شود.' }
   ];
 
   ngOnInit(): void {
@@ -71,8 +57,8 @@ export class PracticeHomeComponent implements OnInit {
     });
   }
 
-  book(service?: Service): void {
-    const target = `/patient/doctors/${this.doctor().id}${service ? `?service=${service.id}` : ''}`;
+  book(service?: Service, date?: string, slot?: string | null): void {
+    const target = bookingUrl(this.doctor().id, { service: service?.id, date, slot });
     this.router.navigate(['/login'], { queryParams: { returnUrl: target } });
   }
 }

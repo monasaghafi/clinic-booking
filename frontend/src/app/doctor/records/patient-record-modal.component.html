@@ -8,7 +8,7 @@
       @for (record of records(); track record.id) {
         <div class="record-item">
           <h4>{{ record.diagnosis || 'یادداشت' }}</h4>
-          <div class="meta text-mono">{{ record.created_at | date: 'yyyy/MM/dd' }}</div>
+          <div class="meta text-mono">{{ record.created_at | faDate: 'date' }}</div>
           @if (record.notes) {
             <p>{{ record.notes }}</p>
           }

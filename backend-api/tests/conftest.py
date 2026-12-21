@@ -136,3 +136,15 @@ def booked(client, doctor, patient_headers):
     )
     assert response.status_code == 201, response.text
     return response.json()
+
+
+@pytest.fixture
+def booked_online(client, doctor, patient_headers):
+    """Like `booked`, but the patient chose an online (video) visit."""
+    response = client.post(
+        "/appointments",
+        json={"doctor_id": doctor.id, "scheduled_at": slot(future_day()), "visit_type": "online"},
+        headers=patient_headers,
+    )
+    assert response.status_code == 201, response.text
+    return response.json()

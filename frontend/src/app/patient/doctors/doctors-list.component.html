@@ -1,6 +1,6 @@
 <div class="topline">
   <h2>پزشکان کلینیک</h2>
-  <p class="sub">تخصص را انتخاب کنید، پزشک را ببینید و از بین ساعت‌های خالی نوبت بگیرید.</p>
+  <p class="sub">پزشک را انتخاب کنید تا ساعت‌های خالی‌اش را ببینید.</p>
 </div>
 
 <app-pill-toggle
@@ -10,28 +10,39 @@
 />
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="doc-grid" aria-busy="true" aria-label="در حال بارگذاری فهرست پزشکان">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="sk-card"><span class="sk sk-circle"></span><span class="sk sk-line w60"></span><span class="sk sk-line w40"></span></div>
+    }
+  </div>
 } @else if (filteredDoctors().length === 0) {
-  <p class="text-muted">پزشکی در این تخصص یافت نشد.</p>
+  <p class="text-muted">در این تخصص پزشکی ثبت نشده است.</p>
 } @else {
-  <div class="grid">
+  <div class="doc-grid">
     @for (doctor of filteredDoctors(); track doctor.id) {
       <article class="doc-card">
         <div class="doc-top">
           <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
           <div>
-            <div class="doc-name">{{ doctor.user.full_name }}</div>
-            <div class="doc-spec">{{ doctor.specialty.name }}</div>
+            <h3 class="doc-name">{{ doctor.user.full_name }}</h3>
+            <span class="badge">{{ doctor.specialty.name }}</span>
           </div>
         </div>
         @if (doctor.bio) {
           <p class="doc-bio">{{ doctor.bio }}</p>
         }
-        <div class="doc-meta">
-          <span class="doc-chip"><app-icon name="clock" [size]="16" /> {{ doctor.visit_duration_minutes }} دقیقه</span>
-          <span class="doc-price">{{ doctor.visit_price | number }} <small>تومان</small></span>
-        </div>
-        <button type="button" class="btn-book" (click)="bookWith(doctor.id)">رزرو نوبت</button>
+        <p class="next">
+          @if (nextOf(doctor.id) | async; as next) {
+            <span class="dot"></span>نزدیک‌ترین نوبت: <b>{{ next.start | faSlot }}</b>
+          } @else {
+            <span class="dot off"></span>این هفته نوبت خالی ندارد
+          }
+        </p>
+        <dl class="facts">
+          <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes | faNum }} دقیقه</dd></div>
+          <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | faNum }} تومان</dd></div>
+        </dl>
+        <button type="button" class="btn-book" (click)="bookWith(doctor.id)">دیدن ساعت‌های خالی</button>
       </article>
     }
   </div>

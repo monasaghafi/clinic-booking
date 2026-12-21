@@ -37,6 +37,14 @@ class AppointmentStatus(str, enum.Enum):
     cancelled = "cancelled"
 
 
+class VisitType(str, enum.Enum):
+    """How the visit happens: at the clinic, or as a video call through
+    the app (see app/routers/video_router.py)."""
+
+    in_person = "in_person"
+    online = "online"
+
+
 class RecordVisibility(str, enum.Enum):
     """Controls whether a patient can see this record themselves.
     Some clinics want certain notes visible only to staff (e.g. internal
@@ -213,6 +221,9 @@ class Appointment(Base):
     scheduled_at = Column(DateTime, nullable=False)
     duration_minutes = Column(Integer, default=30)
     status = Column(Enum(AppointmentStatus), default=AppointmentStatus.pending)
+    visit_type = Column(
+        Enum(VisitType), nullable=False, default=VisitType.in_person, server_default="in_person"
+    )
     reason = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     # Set once the "your appointment is coming up" reminder has gone out

@@ -45,21 +45,21 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
       }
       .pick,
       .remove {
-        border: 1px solid #cbd5e1;
+        border: 1px solid #c4c5be;
         background: #fff;
         border-radius: 10px;
         padding: 6px 12px;
         font: inherit;
         font-size: 12.5px;
         font-weight: 600;
-        color: #0b6e79;
+        color: #1f3f8c;
         cursor: pointer;
       }
       .remove {
-        color: #be123c;
+        color: #b0362b;
       }
       .error {
-        color: #be123c;
+        color: #b0362b;
         font-size: 12px;
       }
     `

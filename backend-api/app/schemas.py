@@ -8,6 +8,7 @@ from pydantic import BaseModel, EmailStr, Field, field_validator, model_validato
 from app.models import (
     UserRole,
     AppointmentStatus,
+    VisitType,
     RecordVisibility,
     Gender,
     NotificationChannel,
@@ -274,6 +275,7 @@ class ClinicSettingsOut(BaseModel):
 class AppointmentCreate(BaseModel):
     doctor_id: int
     scheduled_at: datetime
+    visit_type: VisitType = VisitType.in_person
     reason: Optional[str] = None
     service_id: Optional[int] = None
 
@@ -294,6 +296,7 @@ class AppointmentOut(BaseModel):
     scheduled_at: datetime
     duration_minutes: int
     status: AppointmentStatus
+    visit_type: VisitType = VisitType.in_person
     reason: Optional[str] = None
     service_id: Optional[int] = None
     service: Optional[AppointmentServiceOut] = None

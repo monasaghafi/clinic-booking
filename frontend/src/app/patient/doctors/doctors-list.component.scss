@@ -3,27 +3,22 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
 
   h2 {
-    @include display-font;
-    font-size: 28px;
+    @include display-sm;
   }
 
   .sub {
-    color: $color-sage;
     margin-top: $space-1;
+    color: $color-sage;
   }
 }
 
-app-pill-toggle {
-  display: block;
-  margin-bottom: $space-6;
-}
-
-.grid {
+.doc-grid {
+  margin-top: $space-6;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: $space-5;
 }
 
@@ -32,10 +27,10 @@ app-pill-toggle {
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  transition: transform 0.2s $ease-standard, box-shadow 0.2s $ease-standard;
+  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
 
   &:hover {
-    transform: translateY(-3px);
+    border-color: $color-line-strong;
     box-shadow: $shadow-card-hover;
   }
 }
@@ -47,51 +42,65 @@ app-pill-toggle {
 }
 
 .doc-name {
-  font-weight: 800;
-  font-size: 16px;
+  @include title-sm;
+  margin-bottom: 4px;
 }
 
-.doc-spec {
-  font-size: 13px;
-  color: $color-pine;
-  font-weight: 600;
+.badge {
+  @include status-tag($color-surface, $color-body);
 }
 
 .doc-bio {
-  font-size: 13.5px;
-  color: $color-sage;
-  line-height: 1.8;
+  flex: 1;
+  color: $color-body;
+  font-size: $fs-sm;
 }
 
-.doc-meta {
+.facts {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: $space-3;
-  border-top: 1px dashed $color-line;
-}
+  gap: $space-7;
+  margin: 0;
+  padding-top: $space-4;
+  border-top: 1px solid $color-line;
 
-.doc-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: $color-sage;
-}
-
-.doc-price {
-  font-weight: 800;
-  font-size: 16px;
-
-  small {
-    font-weight: 500;
-    font-size: 12px;
+  dt {
+    font-size: $fs-xs;
     color: $color-sage;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 }
 
 .btn-book {
-  @include btn-primary;
+  @include btn-ghost;
   width: 100%;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $fs-sm;
+  color: $color-body;
+
+  b {
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-success;
+    flex: none;
+
+    &.off {
+      background: $color-line-strong;
+    }
+  }
 }

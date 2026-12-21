@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./home/home.component').then((m) => m.HomeComponent)
   },
   {
+    path: 'doctors/:doctorId',
+    loadComponent: () => import('./doctor-public/doctor-public.component').then((m) => m.DoctorPublicComponent)
+  },
+  {
     path: 'login',
     loadComponent: () => import('./auth/login/login.component').then((m) => m.LoginComponent)
   },

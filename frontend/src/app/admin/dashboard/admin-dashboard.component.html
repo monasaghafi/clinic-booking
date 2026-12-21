@@ -1,34 +1,79 @@
-<div class="topline">
-  <span class="eyebrow">مدیریت کلینیک</span>
-  <h2>داشبورد</h2>
-</div>
+<section class="welcome">
+  <svg class="welcome-art" viewBox="0 0 320 160" aria-hidden="true">
+    <circle cx="250" cy="30" r="90" fill="rgba(255,255,255,0.07)" />
+    <circle cx="300" cy="140" r="60" fill="rgba(255,255,255,0.06)" />
+    <path d="M0 110h70l16-34 22 62 20-48 12 20h180" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <div class="welcome-text">
+    <p class="welcome-date">{{ today | faDate: 'weekday' }}</p>
+    <h2>داشبورد کلینیک</h2>
+    @if (stats(); as s) {
+      <p class="welcome-sub">امروز {{ s.appointments_today | faNum }} نوبت ثبت شده و {{ s.pending_appointments | faNum }} نوبت منتظر تایید است.</p>
+    } @else {
+      <p class="welcome-sub">خلاصه‌ی وضعیت کلینیک</p>
+    }
+  </div>
+  <a routerLink="/admin/appointments" class="welcome-btn">
+    نوبت‌ها
+    <app-icon name="arrow" />
+  </a>
+</section>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="stat-grid">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <div class="sk-card stat-sk"><span class="sk sk-circle"></span><span class="sk sk-line w60"></span></div>
+    }
+  </div>
 } @else {
   <div class="stat-grid">
     @for (card of cards(); track card.label) {
-      <div class="stat-card card" [attr.data-tone]="card.tone">
-        <span class="stat-icon"><app-icon [name]="card.icon" [size]="22" /></span>
-        <div>
-          <div class="stat-value text-mono">{{ card.value | number }}</div>
-          <div class="stat-label">{{ card.label }}</div>
+      @if (card.link) {
+        <a class="stat-card" [class]="'tone-' + card.tone" [routerLink]="card.link">
+          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-body">
+            <span class="stat-label">{{ card.label }}</span>
+            <span class="stat-value">{{ card.value | faNum }}</span>
+          </span>
+          <app-icon class="stat-go" name="arrow" />
+        </a>
+      } @else {
+        <div class="stat-card static" [class]="'tone-' + card.tone">
+          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-body">
+            <span class="stat-label">{{ card.label }}</span>
+            <span class="stat-value">{{ card.value | faNum }}</span>
+          </span>
         </div>
-      </div>
+      }
     }
   </div>
 
-  <div class="revenue-card card">
-    <div>
+  <div class="revenue-card">
+    <span class="stat-icon tone-green"><app-icon name="wallet" /></span>
+    <div class="revenue-text">
       <div class="revenue-label">درآمد کل</div>
       <div class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</div>
     </div>
-    <div class="revenue-value text-mono">{{ stats()!.total_revenue | number }} <small>تومان</small></div>
+    <div class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></div>
   </div>
 
+  <h3 class="section-title">دسترسی سریع</h3>
   <div class="quick-links">
-    <a routerLink="/admin/appointments" class="btn-ghost">مشاهده همه‌ی نوبت‌ها</a>
-    <a routerLink="/admin/doctors" class="btn-ghost">مدیریت پزشکان</a>
-    <a routerLink="/admin/specialties" class="btn-ghost">مدیریت تخصص‌ها</a>
+    <a routerLink="/admin/appointments" class="quick tone-blue">
+      <span class="stat-icon"><app-icon name="appointments" /></span>
+      <span>مشاهده همه‌ی نوبت‌ها</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
+    <a routerLink="/admin/doctors" class="quick tone-violet">
+      <span class="stat-icon"><app-icon name="doctors" /></span>
+      <span>مدیریت پزشکان</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
+    <a routerLink="/admin/specialties" class="quick tone-amber">
+      <span class="stat-icon"><app-icon name="tag" /></span>
+      <span>مدیریت تخصص‌ها</span>
+      <app-icon class="stat-go" name="arrow" />
+    </a>
   </div>
 }

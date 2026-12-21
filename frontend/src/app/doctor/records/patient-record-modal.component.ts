@@ -1,5 +1,6 @@
+import { FaDatePipe } from '../../shared/fa-format';
 import { Component, OnInit, inject, input, output, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 import { MedicalRecordsService } from '../../services/medical-records.service';
@@ -10,7 +11,7 @@ import { ToastService } from '../../shared/toast/toast.service';
 @Component({
   selector: 'app-patient-record-modal',
   standalone: true,
-  imports: [ModalComponent, DatePipe, FormsModule],
+  imports: [ModalComponent, FormsModule, FaDatePipe],
   templateUrl: './patient-record-modal.component.html',
   styleUrl: './patient-record-modal.component.scss'
 })

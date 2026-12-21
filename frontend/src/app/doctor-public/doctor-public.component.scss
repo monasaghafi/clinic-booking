@@ -1,0 +1,212 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+@use 'public' as *;
+
+@include public-page;
+
+.profile {
+  padding: $space-9 0 $space-section;
+
+  @include mobile {
+    padding: $space-6 0 120px;
+  }
+}
+
+.profile-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: $space-10;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-8;
+  }
+}
+
+.crumb {
+  font-size: $fs-sm;
+  color: $color-sage;
+  text-decoration: none;
+
+  &::before {
+    content: '→ ';
+  }
+
+  &:hover {
+    color: $color-ink;
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  margin-top: $space-5;
+}
+
+.title {
+  @include display-md;
+  margin-bottom: $space-2;
+
+  @include mobile {
+    font-size: $fs-2xl;
+  }
+}
+
+.bio {
+  margin-top: $space-6;
+  font-size: $fs-md;
+  line-height: 1.9;
+  color: $color-body;
+  max-width: 60ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: $space-7 0 0;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+
+  > div {
+    padding: $space-4 $space-5;
+  }
+
+  > div:nth-child(even) {
+    border-inline-start: 1px solid $color-line;
+  }
+
+  > div:nth-child(n + 3) {
+    border-top: 1px solid $color-line;
+  }
+
+  dt {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+
+    > div + div,
+    > div:nth-child(even) {
+      border-inline-start: 0;
+      border-top: 1px solid $color-line;
+    }
+  }
+}
+
+h2 {
+  @include title-lg;
+  margin-top: $space-9;
+  margin-bottom: $space-4;
+}
+
+.services {
+  @include card;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: $space-5;
+    padding: $space-4 $space-5;
+
+    & + li {
+      border-top: 1px solid $color-line;
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      > div {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  p {
+    font-size: $fs-sm;
+    color: $color-sage;
+  }
+
+  .dur {
+    color: $color-sage;
+    font-size: $fs-sm;
+    white-space: nowrap;
+  }
+
+  .price {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.sm {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: $fs-sm;
+}
+
+.place {
+  color: $color-body;
+  line-height: 1.9;
+}
+
+.side {
+  position: sticky;
+  top: 88px;
+
+  @include mobile {
+    position: static;
+  }
+}
+
+.side .assure {
+  margin-top: $space-5;
+  display: grid;
+  gap: $space-2;
+  padding-inline-start: $space-2;
+
+  li {
+    position: relative;
+    padding-inline-start: 22px;
+    font-size: $fs-sm;
+    color: $color-body;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 6px;
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid $color-success;
+      border-bottom: 2px solid $color-success;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.back {
+  margin-top: $space-6;
+}
+
+// ---- skeleton ----
+.skeleton-profile {
+  display: grid;
+  gap: $space-4;
+  max-width: 560px;
+}

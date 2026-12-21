@@ -6,17 +6,12 @@ import { AuthService } from '../services/auth.service';
 import { DoctorsService } from '../services/doctors.service';
 import { Doctor, Specialty } from '../models/models';
 import { PillOption, PillToggleComponent } from '../shared/pill-toggle/pill-toggle.component';
-import { BookingPreviewComponent } from '../shared/booking-preview/booking-preview.component';
-import { AvatarCircleComponent } from '../shared/avatar-circle/avatar-circle.component';
+import { DayBoardComponent } from './day-board/day-board.component';
 import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
 import { bookingUrl } from '../shared/booking-url';
-import { NextSlotService } from '../services/next-slot.service';
-import { FaNumberPipe, FaSlotPipe } from '../shared/fa-format';
-import { AsyncPipe } from '@angular/common';
-import { IconComponent } from '../shared/icon/icon.component';
 
 const ALL_SPECIALTIES = -1;
 
@@ -29,7 +24,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AvatarCircleComponent, BookingPreviewComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent, FaNumberPipe, FaSlotPipe, AsyncPipe, IconComponent],
+  imports: [DayBoardComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -37,11 +32,6 @@ export class HomeComponent {
   private readonly authService = inject(AuthService);
   private readonly doctorsService = inject(DoctorsService);
   private readonly router = inject(Router);
-  private readonly nextSlots = inject(NextSlotService);
-
-  nextOf(doctorId: number) {
-    return this.nextSlots.next(doctorId);
-  }
   readonly clinic = inject(ClinicSettingsService);
   readonly isDemo = environment.demo;
 
@@ -62,9 +52,9 @@ export class HomeComponent {
   }
 
   readonly steps = [
-    { title: 'پزشک را انتخاب کنید', text: 'تخصص، مدت و هزینه ویزیت هر پزشک در همین صفحه آمده است.' },
-    { title: 'یک ساعت خالی بزنید', text: 'فقط ساعت‌هایی را می‌بینید که هنوز کسی رزرو نکرده است.' },
-    { title: 'نحوه پرداخت را انتخاب کنید', text: 'پرداخت آنلاین نوبت را فوری تایید می‌کند؛ پرداخت در کلینیک هم ممکن است.' }
+    { title: 'وارد حساب شوید', text: 'اگر حساب ندارید با ایمیل و شماره موبایل یکی بسازید. ساعتی که زده‌اید سر جایش می‌ماند.' },
+    { title: 'حضوری یا آنلاین', text: 'ویزیت حضوری در کلینیک است. برای ویزیت آنلاین، سر ساعت در حساب‌تان دکمه تماس تصویری می‌آید.' },
+    { title: 'پرداخت', text: 'پرداخت آنلاین نوبت را همان لحظه تایید می‌کند. می‌توانید هزینه را روز ویزیت در کلینیک هم بپردازید.' }
   ];
 
   readonly specialtyOptions = computed<PillOption<number>[]>(() => {

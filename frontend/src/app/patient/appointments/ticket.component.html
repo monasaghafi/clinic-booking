@@ -5,14 +5,16 @@
 } @else {
   <div class="ticket-wrap">
     <p class="eyebrow">
-      {{ payment()?.status === 'paid' ? 'پرداخت با موفقیت انجام شد!' : 'نوبت شما با موفقیت ثبت شد!' }}
+      {{ payment()?.status === 'paid' ? 'پرداخت انجام شد و نوبت شما قطعی است.' : 'نوبت شما ثبت شد.' }}
     </p>
 
     <app-ticket-card
       [doctorName]="doctor()!.user.full_name"
-      [specialtyName]="doctor()!.specialty.name"
+      [specialtyName]="appointment()!.service?.name ?? doctor()!.specialty.name"
+      [detailLabel]="appointment()!.service ? 'خدمت' : 'تخصص'"
       [scheduledAt]="appointment()!.scheduled_at"
-      [price]="doctor()!.visit_price"
+      [price]="appointment()!.price ?? doctor()!.visit_price"
+      [visitTypeName]="visitTypeName(appointment()!.visit_type)"
       [paid]="payment()?.status === 'paid'"
       [code]="'APT-' + appointment()!.id"
     />

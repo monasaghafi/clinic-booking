@@ -1,0 +1,171 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+.topline {
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  h2 {
+    @include display-font;
+    font-size: $fs-2xl;
+  }
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  max-width: 920px;
+}
+
+.card {
+  @include card;
+
+  h3 {
+    font-size: $fs-lg;
+    font-weight: 700;
+    margin-bottom: $space-4;
+  }
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-5;
+  padding-inline-start: 56px;
+  text-align: start;
+  font: inherit;
+  color: $color-ink;
+  background: $color-white;
+  border: 1.5px solid $color-line;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
+
+  &:hover {
+    border-color: $color-line-strong;
+  }
+
+  &.selected {
+    border-color: $color-pine;
+    background: $color-parchment;
+    box-shadow: 0 0 0 3px $color-bronze-soft;
+
+    .radio {
+      background: $color-pine;
+      border-color: $color-pine;
+      color: $color-white;
+    }
+  }
+}
+
+.radio {
+  position: absolute;
+  inset-inline-start: $space-5;
+  top: $space-5;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid $color-line-strong;
+  background: $color-white;
+}
+
+.mode-title {
+  font-weight: 700;
+  font-size: $fs-md;
+}
+
+.mode-text {
+  color: $color-sage;
+  font-size: $fs-sm;
+  line-height: 1.8;
+}
+
+.single-doctor {
+  margin-top: $space-5;
+  max-width: 460px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  label {
+    display: block;
+    color: $color-sage;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  input,
+  select,
+  textarea {
+    @include form-input;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.hint {
+  margin-top: $space-2;
+  font-size: $fs-xs;
+  color: $color-sage;
+  line-height: 1.8;
+
+  a {
+    color: $color-pine;
+    font-weight: 600;
+  }
+}
+
+.save-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-3;
+
+  a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+  min-width: 180px;
+}
+
+.btn-outline-muted {
+  @include btn-outline-muted;
+}

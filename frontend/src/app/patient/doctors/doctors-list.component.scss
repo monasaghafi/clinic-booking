@@ -3,61 +3,104 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
+  margin-bottom: $space-6;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include display-sm;
   }
 
   .sub {
-    color: $color-sage;
     margin-top: $space-1;
+    color: $color-sage;
   }
 }
 
-app-pill-toggle {
-  display: block;
-  margin-bottom: $space-6;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: $space-4;
+.doc-grid {
   margin-top: $space-6;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-5;
 }
 
-.card {
+.doc-card {
   @include card;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: $space-2;
+  gap: $space-4;
+  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+
+  &:hover {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.doc-top {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
 }
 
 .doc-name {
-  @include display-font;
-  font-size: $fs-md;
+  @include title-sm;
+  margin-bottom: 4px;
 }
 
-.doc-spec {
-  color: $color-sage;
+.badge {
+  @include status-tag($color-surface, $color-body);
+}
+
+.doc-bio {
+  flex: 1;
+  color: $color-body;
   font-size: $fs-sm;
 }
 
-.doc-meta {
+.facts {
+  display: flex;
+  gap: $space-7;
+  margin: 0;
+  padding-top: $space-4;
+  border-top: 1px solid $color-line;
+
+  dt {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.btn-book {
+  @include btn-ghost;
+  width: 100%;
+}
+
+.next {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: $space-3;
-}
+  gap: $space-2;
+  font-size: $fs-sm;
+  color: $color-body;
 
-.doc-price {
-  color: $color-bronze;
-}
+  b {
+    font-weight: 600;
+    color: $color-ink;
+  }
 
-.btn-ghost {
-  @include btn-ghost;
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-success;
+    flex: none;
+
+    &.off {
+      background: $color-line-strong;
+    }
+  }
 }

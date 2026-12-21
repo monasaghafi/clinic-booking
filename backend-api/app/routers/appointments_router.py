@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime
 from typing import List
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app import models, schemas, auth
 from app import notifications
+from app.availability import free_slots
+from app.clinic import get_bookable_service
 
 router = APIRouter(prefix="/appointments", tags=["Appointments"])
 
@@ -19,29 +21,49 @@ def book_appointment(
     current_user: models.User = Depends(auth.require_role(models.UserRole.patient)),
 ):
     doctor = db.query(models.Doctor).filter(models.Doctor.id == payload.doctor_id).first()
-    if not doctor:
+    if not doctor or not doctor.user.is_active:
         raise HTTPException(status_code=404, detail="Doctor not found")
 
-    duration = doctor.visit_duration_minutes
+    # A service sets its own length and price; a plain visit uses the doctor's.
+    service = get_bookable_service(db, doctor, payload.service_id)
+    duration = service.effective_duration if service else doctor.visit_duration_minutes
+    price = service.effective_price if service else doctor.visit_price
 
-    # Prevent double-booking: check for any overlapping appointment for this doctor
-    conflict = (
-        db.query(models.Appointment)
-        .filter(
-            models.Appointment.doctor_id == payload.doctor_id,
-            models.Appointment.scheduled_at == payload.scheduled_at,
-            models.Appointment.status != models.AppointmentStatus.cancelled,
+    # Compare as naive local time, the same way slots are generated.
+    scheduled_at = payload.scheduled_at.replace(tzinfo=None, second=0, microsecond=0)
+
+    if scheduled_at <= datetime.now():
+        raise HTTPException(status_code=400, detail="Cannot book a time in the past")
+
+    # Only slots that the availability endpoint would offer can be booked:
+    # inside the doctor's working hours, aligned to the visit length, and not
+    # overlapping another (non-cancelled) appointment. This is also what
+    # prevents double-booking.
+    free_starts = {start for start, _ in free_slots(db, doctor, scheduled_at.date(), duration_minutes=duration)}
+    if scheduled_at not in free_starts:
+        is_taken = (
+            db.query(models.Appointment)
+            .filter(
+                models.Appointment.doctor_id == payload.doctor_id,
+                models.Appointment.scheduled_at == scheduled_at,
+                models.Appointment.status != models.AppointmentStatus.cancelled,
+            )
+            .first()
         )
-        .first()
-    )
-    if conflict:
-        raise HTTPException(status_code=409, detail="This time slot is already booked")
+        if is_taken:
+            raise HTTPException(status_code=409, detail="This time slot is already booked")
+        raise HTTPException(
+            status_code=400, detail="This time is not one of the doctor's available slots"
+        )
 
     appointment = models.Appointment(
         patient_id=current_user.id,
         doctor_id=payload.doctor_id,
-        scheduled_at=payload.scheduled_at,
+        scheduled_at=scheduled_at,
         duration_minutes=duration,
+        service_id=service.id if service else None,
+        price=price,
+        visit_type=payload.visit_type,
         reason=payload.reason,
         status=models.AppointmentStatus.pending,
     )

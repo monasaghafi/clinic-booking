@@ -1,3 +1,7 @@
+# Whole app with one command:   docker compose up -d --build
+#   frontend  http://localhost:4200
+#   API docs  http://localhost:8000/docs
+# Only the database (to run backend/frontend yourself):   docker compose up -d postgres
 services:
   postgres:
     image: postgres:16
@@ -10,6 +14,50 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d clinicbooking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend-api
+    container_name: clinic-booking-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://admin:admin123@postgres:5432/clinicbooking
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-string}
+      CORS_ORIGINS: http://localhost:4200,http://127.0.0.1:4200
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@clinic.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      PAYMENT_GATEWAY: ${PAYMENT_GATEWAY:-mock}
+      ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+      ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
+      PAYMENT_CALLBACK_URL: http://localhost:4200/patient/payment/callback
+      # Public address of the site, used in sitemap.xml and robots.txt.
+      SITE_URL: ${SITE_URL:-http://localhost:4200}
+      # Appointment times are clinic wall-clock times; this decides what "now"
+      # is when hiding past slots and sending reminders.
+      TZ: ${TZ:-Asia/Tehran}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: clinic-booking-web
+    depends_on:
+      - backend
+    environment:
+      # Public pages are rendered on the server (for search engines); this is
+      # where that server reaches the API inside Docker.
+      API_INTERNAL_URL: http://backend:8000
+      SITE_URL: ${SITE_URL:-http://localhost:4200}
+      TZ: ${TZ:-Asia/Tehran}
+    ports:
+      - "4200:4000"
 
 volumes:
   postgres_data:

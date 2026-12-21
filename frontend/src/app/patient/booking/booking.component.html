@@ -1,25 +1,94 @@
-<a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+@if (!clinic.isSingleDoctor()) {
+  <a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+}
 
 <div class="booking-doc card">
-  <app-avatar-circle [name]="doctor().user.full_name" [size]="52" />
+  <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="52" />
   <div>
     <div class="doc-name">{{ doctor().user.full_name }}</div>
-    <div class="doc-spec">{{ doctor().specialty.name }} · {{ doctor().visit_duration_minutes }} دقیقه</div>
+    <div class="doc-spec">
+      {{ doctor().specialty.name }}
+      @if (!needsService()) { · {{ doctor().visit_duration_minutes | faNum }} دقیقه }
+    </div>
   </div>
 </div>
 
-<h3>تاریخ را انتخاب کنید</h3>
+@if (needsService()) {
+  <h3><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h3>
+  <div class="services" role="radiogroup" aria-label="خدمت">
+    @for (service of services(); track service.id) {
+      <button
+        type="button"
+        role="radio"
+        class="service"
+        [attr.aria-checked]="selectedService()?.id === service.id"
+        [class.selected]="selectedService()?.id === service.id"
+        (click)="pickService(service)"
+      >
+        <span class="radio" aria-hidden="true"></span>
+        <span class="service-text">
+          <span class="service-name">{{ service.name }}</span>
+          @if (service.description) {
+            <span class="service-desc">{{ service.description }}</span>
+          }
+        </span>
+        <span class="service-dur">{{ service.effective_duration | faNum }} دقیقه</span>
+        <span class="service-price">{{ service.effective_price | faNum }} تومان</span>
+      </button>
+    }
+  </div>
+}
+
+<h3><span class="step-no">{{ stepNo(0) }}</span> نوع ویزیت را انتخاب کنید</h3>
+<div class="visit-types" role="radiogroup" aria-label="نوع ویزیت">
+  <button
+    type="button"
+    role="radio"
+    class="visit-type"
+    [attr.aria-checked]="visitType() === 'in_person'"
+    [class.selected]="visitType() === 'in_person'"
+    (click)="pickVisitType('in_person')"
+  >
+    <span class="vt-icon"><app-icon name="pin" /></span>
+    <span class="vt-text">
+      <span class="vt-name">حضوری</span>
+      <span class="vt-desc">مراجعه به مطب در ساعت نوبت</span>
+    </span>
+  </button>
+  <button
+    type="button"
+    role="radio"
+    class="visit-type online"
+    [attr.aria-checked]="visitType() === 'online'"
+    [class.selected]="visitType() === 'online'"
+    (click)="pickVisitType('online')"
+  >
+    <span class="vt-icon"><app-icon name="phone" /></span>
+    <span class="vt-text">
+      <span class="vt-name">آنلاین</span>
+      <span class="vt-desc">تماس تصویری از داخل سایت، از صفحه نوبت‌های من</span>
+    </span>
+  </button>
+</div>
+
+<h3><span class="step-no">{{ stepNo(1) }}</span> تاریخ را انتخاب کنید</h3>
 <app-date-chip-strip [dates]="dates" [selected]="selectedDate()" (selectedChange)="pickDate($event)" />
 
-<h3>ساعت را انتخاب کنید</h3>
-@if (loadingSlots()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+<h3><span class="step-no">{{ stepNo(2) }}</span> ساعت را انتخاب کنید</h3>
+@if (needsService() && !selectedService()) {
+  <p class="text-muted">اول خدمت مورد نظر را انتخاب کنید تا ساعت‌های خالی نمایش داده شود.</p>
+} @else if (loadingSlots() || loadingServices()) {
+  <div class="slot-skeleton" aria-busy="true" aria-label="در حال خواندن ساعت‌های خالی">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <span class="sk"></span>
+    }
+  </div>
 } @else {
   <app-slot-grid [slots]="slots()" [selected]="selectedSlot()" (selectedChange)="pickSlot($event)" />
 }
 
 <div class="reason-box">
-  <label for="reason">علت مراجعه (اختیاری)</label>
+  <label for="reason">توضیحات یا علت مراجعه (اختیاری)</label>
   <textarea
     id="reason"
     rows="3"
@@ -29,8 +98,15 @@
 </div>
 
 <div class="confirm-bar">
+  <p class="summary">
+    @if (selectedSlot(); as slot) {
+      <b>{{ selectedService()?.name ?? 'ویزیت' }}</b> ({{ visitTypeName() }})، {{ slot.start | faDate: 'datetime' }}
+    } @else {
+      هنوز ساعتی انتخاب نشده است.
+    }
+  </p>
   <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
-  <button type="button" class="btn-primary" [disabled]="!selectedSlot()" (click)="goToPayment()">
+  <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">
     ادامه و پرداخت
   </button>
 </div>

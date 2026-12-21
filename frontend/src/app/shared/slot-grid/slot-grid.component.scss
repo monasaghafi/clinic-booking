@@ -2,21 +2,32 @@
 
 .slots {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: $space-2;
 }
 
+// Each free time is a ruled box with dark text, like a line in an
+// appointment book; the chosen one is filled with pen blue.
 .slot {
   padding: $space-3 0;
-  border: 1px solid $color-line-strong;
+  border: 1px solid $color-line;
   border-radius: $radius-sm;
   background: $color-white;
+  color: $color-pine;
+  font-family: inherit;
   font-size: $fs-base;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard;
+
+  &:hover {
+    border-color: $color-pine;
+  }
 
   &.selected {
     background: $color-pine;
     border-color: $color-pine;
-    color: $color-bone;
+    color: $color-white;
   }
 }

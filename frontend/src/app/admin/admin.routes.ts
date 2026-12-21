@@ -22,6 +22,16 @@ export const adminRoutes: Routes = [
           import('./doctors/admin-doctors.component').then((m) => m.AdminDoctorsComponent)
       },
       {
+        path: 'services',
+        loadComponent: () =>
+          import('./services/admin-services.component').then((m) => m.AdminServicesComponent)
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./settings/admin-settings.component').then((m) => m.AdminSettingsComponent)
+      },
+      {
         path: 'appointments',
         loadComponent: () =>
           import('./appointments/admin-appointments.component').then((m) => m.AdminAppointmentsComponent)

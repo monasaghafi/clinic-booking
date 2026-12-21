@@ -14,7 +14,12 @@ import {
   ScheduleUpdatePayload,
   Appointment,
   AppointmentStatus,
-  AdminStats
+  AdminStats,
+  ClinicSettings,
+  ClinicSettingsUpdatePayload,
+  Service,
+  ServiceAdminCreatePayload,
+  ServicePayload
 } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
@@ -92,5 +97,29 @@ export class AdminService {
 
   getStats(): Observable<AdminStats> {
     return this.http.get<AdminStats>(`${environment.apiUrl}/admin/stats`);
+  }
+
+  listServices(doctorId?: number): Observable<Service[]> {
+    let params = new HttpParams();
+    if (doctorId) {
+      params = params.set('doctor_id', doctorId);
+    }
+    return this.http.get<Service[]>(`${environment.apiUrl}/admin/services`, { params });
+  }
+
+  createService(payload: ServiceAdminCreatePayload): Observable<Service> {
+    return this.http.post<Service>(`${environment.apiUrl}/admin/services`, payload);
+  }
+
+  updateService(serviceId: number, payload: ServicePayload): Observable<Service> {
+    return this.http.patch<Service>(`${environment.apiUrl}/admin/services/${serviceId}`, payload);
+  }
+
+  deleteService(serviceId: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/admin/services/${serviceId}`);
+  }
+
+  updateSettings(payload: ClinicSettingsUpdatePayload): Observable<ClinicSettings> {
+    return this.http.put<ClinicSettings>(`${environment.apiUrl}/admin/settings`, payload);
   }
 }

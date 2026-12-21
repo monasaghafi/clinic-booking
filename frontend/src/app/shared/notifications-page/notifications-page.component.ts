@@ -1,5 +1,6 @@
+import { FaDatePipe } from '../fa-format';
 import { Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 
 import { NotificationsService } from '../../services/notifications.service';
 import { Notification } from '../../models/models';
@@ -8,7 +9,7 @@ import { StatusTagComponent } from '../status-tag/status-tag.component';
 @Component({
   selector: 'app-notifications-page',
   standalone: true,
-  imports: [DatePipe, StatusTagComponent],
+  imports: [StatusTagComponent, FaDatePipe],
   templateUrl: './notifications-page.component.html',
   styleUrl: './notifications-page.component.scss'
 })

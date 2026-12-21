@@ -28,6 +28,22 @@ from app import models, schemas, auth
 router = APIRouter(tags=["Video Consultation"])
 
 
+def _get_own_appointment(db: Session, appointment_id: int, user: models.User) -> models.Appointment:
+    """Loads the appointment and makes sure `user` is its patient or doctor.
+    Admins are not participants in a call, so they are refused too."""
+    appointment = (
+        db.query(models.Appointment).filter(models.Appointment.id == appointment_id).first()
+    )
+    if not appointment:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+
+    is_patient = user.id == appointment.patient_id
+    is_doctor = bool(user.doctor_profile and user.doctor_profile.id == appointment.doctor_id)
+    if not (is_patient or is_doctor):
+        raise HTTPException(status_code=403, detail="Not your appointment")
+    return appointment
+
+
 @router.post("/video-sessions/{appointment_id}/start", response_model=schemas.VideoSessionOut)
 def start_video_session(
     appointment_id: int,
@@ -38,18 +54,11 @@ def start_video_session(
     session — whoever joins first effectively creates the room, the other
     side then fetches the same room_code via GET below."""
 
-    appointment = (
-        db.query(models.Appointment).filter(models.Appointment.id == appointment_id).first()
-    )
-    if not appointment:
-        raise HTTPException(status_code=404, detail="Appointment not found")
-
-    is_patient = current_user.id == appointment.patient_id
-    is_doctor = (
-        current_user.doctor_profile and current_user.doctor_profile.id == appointment.doctor_id
-    )
-    if not (is_patient or is_doctor):
-        raise HTTPException(status_code=403, detail="Not your appointment")
+    appointment = _get_own_appointment(db, appointment_id, current_user)
+    if appointment.status == models.AppointmentStatus.cancelled:
+        raise HTTPException(status_code=400, detail="This appointment was cancelled")
+    if appointment.visit_type != models.VisitType.online:
+        raise HTTPException(status_code=400, detail="This is an in-person visit")
 
     session = (
         db.query(models.VideoSession)
@@ -82,6 +91,7 @@ def get_video_session(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user),
 ):
+    _get_own_appointment(db, appointment_id, current_user)
     session = (
         db.query(models.VideoSession)
         .filter(models.VideoSession.appointment_id == appointment_id)
@@ -98,6 +108,7 @@ def end_video_session(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user),
 ):
+    _get_own_appointment(db, appointment_id, current_user)
     session = (
         db.query(models.VideoSession)
         .filter(models.VideoSession.appointment_id == appointment_id)

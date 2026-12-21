@@ -1,9 +1,11 @@
+import { environment } from '../../../environments/environment';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 const HOME_BY_ROLE: Record<string, string[]> = {
   patient: ['/patient', 'doctors'],
@@ -20,6 +22,7 @@ const HOME_BY_ROLE: Record<string, string[]> = {
 })
 export class LoginComponent {
   private readonly authService = inject(AuthService);
+  readonly clinic = inject(ClinicSettingsService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -27,6 +30,20 @@ export class LoginComponent {
   readonly password = signal('');
   readonly submitting = signal(false);
   readonly error = signal<string | null>(null);
+
+  // Only shown in the demo build, which has these sample accounts built in.
+  readonly demo = environment.demo;
+  readonly demoAccounts = [
+    { role: 'بیمار', email: 'patient@clinic.example', password: 'demo12345' },
+    { role: 'پزشک', email: 'dr.ahmadi@clinic.example', password: 'demo12345' },
+    { role: 'ادمین', email: 'admin@clinic.example', password: 'admin12345' }
+  ];
+
+  useDemoAccount(account: { email: string; password: string }): void {
+    this.email.set(account.email);
+    this.password.set(account.password);
+    this.submit();
+  }
 
   constructor() {
     const user = this.authService.currentUser();
@@ -53,7 +70,11 @@ export class LoginComponent {
         next: (user) => {
           this.submitting.set(false);
           const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-          this.router.navigate(returnUrl ? [returnUrl] : HOME_BY_ROLE[user.role] ?? ['/login']);
+          if (returnUrl?.startsWith('/')) {
+            this.router.navigateByUrl(returnUrl);
+          } else {
+            this.router.navigate(HOME_BY_ROLE[user.role] ?? ['/login']);
+          }
         },
         error: () => {
           this.submitting.set(false);

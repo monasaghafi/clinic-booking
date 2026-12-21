@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -16,6 +17,9 @@ def initiate_payment(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.require_role(models.UserRole.patient)),
 ):
+    """Creates a pending payment. For a real gateway the response carries a
+    redirect_url: the frontend sends the patient there to pay."""
+
     appointment = (
         db.query(models.Appointment)
         .filter(models.Appointment.id == payload.appointment_id)
@@ -25,6 +29,11 @@ def initiate_payment(
         raise HTTPException(status_code=404, detail="Appointment not found")
     if appointment.patient_id != current_user.id:
         raise HTTPException(status_code=403, detail="Not your appointment")
+    if appointment.status in (
+        models.AppointmentStatus.cancelled,
+        models.AppointmentStatus.completed,
+    ):
+        raise HTTPException(status_code=400, detail="This appointment can no longer be paid")
 
     existing_paid = (
         db.query(models.Payment)
@@ -37,17 +46,61 @@ def initiate_payment(
     if existing_paid:
         raise HTTPException(status_code=400, detail="This appointment is already paid")
 
-    amount = appointment.doctor.visit_price
-    gateway_response = payments_service.gateway.initiate_payment(amount)
+    gateway = payments_service.gateway
+    # The price fixed at booking time (older appointments have none stored).
+    amount = appointment.price if appointment.price is not None else appointment.doctor.visit_price
+    try:
+        result = gateway.initiate_payment(
+            amount=amount,
+            description=(
+                f"{appointment.service.name if appointment.service else 'ویزیت'} "
+                f"{appointment.doctor.user.full_name} - نوبت #{appointment.id}"
+            ),
+            callback_url=payments_service.PAYMENT_CALLBACK_URL,
+            mobile=current_user.phone,
+            email=current_user.email,
+        )
+    except payments_service.PaymentError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
 
     payment = models.Payment(
         appointment_id=appointment.id,
         amount=amount,
         status=models.PaymentStatus.pending,
-        provider="mock",
-        transaction_id=gateway_response["transaction_id"],
+        provider=gateway.name,
+        transaction_id=result.transaction_id,
     )
     db.add(payment)
+    db.commit()
+    db.refresh(payment)
+    # Not stored: it is only needed once, to send the patient to the gateway.
+    payment.redirect_url = result.redirect_url
+    return payment
+
+
+def _confirm(db: Session, payment: models.Payment, current_user: models.User) -> models.Payment:
+    if payment.appointment.patient_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Not your payment")
+    if payment.status == models.PaymentStatus.paid:
+        # Confirming twice (e.g. a double click or a refresh of the callback
+        # page) just returns the already-paid payment.
+        return payment
+    if payment.status != models.PaymentStatus.pending:
+        raise HTTPException(status_code=400, detail="This payment can no longer be confirmed")
+    if payment.appointment.status == models.AppointmentStatus.cancelled:
+        raise HTTPException(status_code=400, detail="This appointment was cancelled")
+
+    verified = payments_service.gateway.verify_payment(payment.transaction_id, payment.amount)
+    if not verified:
+        payment.status = models.PaymentStatus.failed
+        db.commit()
+        raise HTTPException(status_code=400, detail="Payment verification failed")
+
+    payment.status = models.PaymentStatus.paid
+    payment.paid_at = datetime.utcnow()
+    # A confirmed payment also confirms the appointment itself
+    payment.appointment.status = models.AppointmentStatus.confirmed
+
     db.commit()
     db.refresh(payment)
     return payment
@@ -59,35 +112,42 @@ def confirm_payment(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.require_role(models.UserRole.patient)),
 ):
-    """Simulates the gateway's callback after the patient completes payment.
-    With a real gateway this would be called by your callback_url handler,
-    verified against the gateway's servers, not called directly by the
-    client — but for this mock flow, calling it directly is what stands in
-    for "the patient finished paying on the mock checkout page"."""
+    """Used by the mock flow, which has no payment page: the frontend calls
+    this right after initiate. The gateway is still asked to verify, so with
+    a real gateway this only succeeds once the patient has actually paid."""
 
     payment = db.query(models.Payment).filter(models.Payment.id == payment_id).first()
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found")
+    return _confirm(db, payment, current_user)
+
+
+@router.post("/verify", response_model=schemas.PaymentOut)
+def verify_payment_callback(
+    payload: schemas.PaymentVerify,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.require_role(models.UserRole.patient)),
+):
+    """Called by the frontend's callback page with the Authority and Status
+    query parameters the gateway sent the patient back with."""
+
+    payment = (
+        db.query(models.Payment)
+        .filter(models.Payment.transaction_id == payload.authority)
+        .first()
+    )
     if not payment:
         raise HTTPException(status_code=404, detail="Payment not found")
     if payment.appointment.patient_id != current_user.id:
         raise HTTPException(status_code=403, detail="Not your payment")
 
-    verified = payments_service.gateway.verify_payment(payment.transaction_id)
-    if not verified:
+    if payload.status.upper() != "OK" and payment.status == models.PaymentStatus.pending:
+        # The patient cancelled on the gateway page, or the bank declined.
         payment.status = models.PaymentStatus.failed
         db.commit()
-        raise HTTPException(status_code=400, detail="Payment verification failed")
+        raise HTTPException(status_code=400, detail="Payment was not completed")
 
-    from datetime import datetime
-
-    payment.status = models.PaymentStatus.paid
-    payment.paid_at = datetime.utcnow()
-
-    # A confirmed payment also confirms the appointment itself
-    payment.appointment.status = models.AppointmentStatus.confirmed
-
-    db.commit()
-    db.refresh(payment)
-    return payment
+    return _confirm(db, payment, current_user)
 
 
 @router.get("/me", response_model=List[schemas.PaymentOut])

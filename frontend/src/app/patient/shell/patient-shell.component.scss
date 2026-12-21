@@ -17,6 +17,7 @@
 
 .main {
   flex: 1;
+  @include gradient-canvas;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -24,8 +25,12 @@
 
 .content {
   flex: 1;
-  padding: $space-6;
+  padding: $space-8 $space-8 $space-10;
   max-width: $content-max-width;
+
+  @include mobile {
+    padding: $space-5 $space-4 $space-8;
+  }
   width: 100%;
   margin: 0 auto;
 }

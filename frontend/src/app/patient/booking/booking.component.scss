@@ -19,8 +19,7 @@
 }
 
 .doc-name {
-  @include display-font;
-  font-size: $fs-md;
+  @include title-sm;
 }
 
 .doc-spec {
@@ -29,8 +28,8 @@
 }
 
 h3 {
-  font-size: $fs-md;
-  margin: $space-5 0 $space-3;
+  @include title-sm;
+  margin: $space-7 0 $space-3;
 }
 
 .reason-box {
@@ -50,10 +49,19 @@ h3 {
   }
 }
 
+// Stays in view while the patient scrolls, with a one-line summary of
+// what they are about to book.
 .confirm-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   gap: $space-3;
   margin-top: $space-6;
+  padding: $space-4 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid $color-line;
 
   button {
     flex: 1;
@@ -66,4 +74,199 @@ h3 {
 
 .btn-primary {
   @include btn-primary;
+}
+
+.step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: $space-2;
+  border-radius: 50%;
+  background: $color-primary-tint;
+  color: $color-pine;
+  font-size: $fs-xs;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.services {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: $space-4;
+  width: 100%;
+  padding: $space-4 $space-5;
+  border: 0;
+  background: $color-white;
+  font-family: $font-body;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s $ease-standard;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  &:hover {
+    background: $color-bone;
+  }
+
+  &.selected {
+    background: $color-primary-tint;
+
+    .radio {
+      border: 6px solid $color-pine;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+
+    .service-dur {
+      display: none;
+    }
+  }
+}
+
+.radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid $color-line-strong;
+  background: $color-white;
+  transition: border-width 0.15s $ease-standard;
+}
+
+.service-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-name {
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.service-desc {
+  font-size: $fs-sm;
+  color: $color-sage;
+}
+
+.service-dur {
+  font-size: $fs-sm;
+  color: $color-sage;
+  white-space: nowrap;
+}
+
+.service-price {
+  font-weight: 600;
+  color: $color-ink;
+  white-space: nowrap;
+}
+
+.slot-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: $space-2;
+
+  .sk {
+    height: 44px;
+  }
+}
+
+.summary {
+  flex: 1 1 100%;
+  font-size: $fs-sm;
+  color: $color-body;
+
+  b {
+    color: $color-ink;
+  }
+}
+
+// ---- visit type: two option cards ----
+.visit-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-3;
+  margin-bottom: $space-6;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.visit-type {
+  --tone: #1F3F8C;
+  --tone-bg: #E8EEFB;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: $color-white;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  transition: border-color 0.18s $ease-standard, box-shadow 0.18s $ease-standard;
+
+  &.online {
+    --tone: #6741C9;
+    --tone-bg: #EFEAFC;
+  }
+
+  &:hover {
+    border-color: var(--tone);
+  }
+
+  &.selected {
+    border-color: var(--tone);
+    box-shadow: 0 0 0 3px var(--tone-bg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-bronze-soft;
+    outline-offset: 2px;
+  }
+}
+
+.vt-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: var(--tone-bg);
+  color: var(--tone);
+
+  app-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.vt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vt-name {
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.vt-desc {
+  font-size: $fs-sm;
+  color: $color-sage;
 }

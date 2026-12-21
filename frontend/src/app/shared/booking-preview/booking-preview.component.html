@@ -1,0 +1,38 @@
+@if (doctor(); as d) {
+  <div class="preview">
+    <div class="head">
+      <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="48" />
+      <div class="who">
+        @if (doctors().length > 1) {
+          <label class="sr-only" for="preview-doctor">پزشک</label>
+          <select id="preview-doctor" [value]="d.id" (change)="pickDoctor($any($event.target).value)">
+            @for (option of doctors(); track option.id) {
+              <option [value]="option.id">{{ option.user.full_name }}</option>
+            }
+          </select>
+        } @else {
+          <strong>{{ d.user.full_name }}</strong>
+        }
+        <span>{{ d.specialty.name }} · ویزیت {{ d.visit_duration_minutes | faNum }} دقیقه</span>
+      </div>
+      <span class="price">{{ d.visit_price | faNum }} <small>تومان</small></span>
+    </div>
+
+    <div class="body">
+      <p class="label">روز</p>
+      <app-date-chip-strip [dates]="dates" [selected]="date()" (selectedChange)="pickDate($event)" />
+
+      <p class="label">ساعت‌های خالی</p>
+      @if (loading()) {
+        <p class="state">در حال خواندن ساعت‌های خالی…</p>
+      } @else {
+        <app-slot-grid [slots]="slots()" [selected]="selected()" (selectedChange)="selected.set($event)" />
+      }
+    </div>
+
+    <div class="foot">
+      <span class="hint">{{ selected() ? 'برای ثبت این ساعت وارد حساب‌تان می‌شوید.' : 'یک ساعت انتخاب کنید.' }}</span>
+      <button type="button" class="btn-primary" [disabled]="!selected()" (click)="book.emit({ doctorId: d.id, date: date(), slot: selected()?.start ?? null })">ادامه رزرو</button>
+    </div>
+  </div>
+}

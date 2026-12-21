@@ -1,5 +1,4 @@
 <div class="topline">
-  <span class="eyebrow">مدیریت کلینیک</span>
   <h2>همه‌ی نوبت‌ها</h2>
 </div>
 
@@ -19,16 +18,19 @@
       <div class="appt-row card">
         <div class="appt-left">
           <div class="appt-date text-mono">
-            {{ appointment.scheduled_at | date: 'yyyy/MM/dd' }}<br />{{ appointment.scheduled_at | date: 'HH:mm' }}
+            {{ appointment.scheduled_at | faDate: 'date' }}<br />{{ appointment.scheduled_at | faDate: 'time' }}
           </div>
           <div>
             <div class="patient-name">{{ appointment.patient.full_name }}</div>
             <div class="doctor-name">
-              {{ doctorFor(appointment)?.user?.full_name }} — {{ doctorFor(appointment)?.specialty?.name }}
+              {{ doctorFor(appointment)?.user?.full_name }} — {{ appointment.service?.name ?? doctorFor(appointment)?.specialty?.name }}
             </div>
           </div>
         </div>
-        <app-status-tag [status]="appointment.status" />
+        <div class="appt-tags">
+          <app-visit-type-tag [type]="appointment.visit_type" />
+          <app-status-tag [status]="appointment.status" />
+        </div>
       </div>
     }
   </div>

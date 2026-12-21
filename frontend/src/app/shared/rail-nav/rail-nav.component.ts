@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { IconComponent, IconName } from '../icon/icon.component';
+import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 export interface RailNavItem {
   label: string;
@@ -17,6 +18,7 @@ export interface RailNavItem {
   styleUrl: './rail-nav.component.scss'
 })
 export class RailNavComponent {
+  readonly clinic = inject(ClinicSettingsService);
   readonly items = input.required<RailNavItem[]>();
   readonly logout = output<void>();
 }

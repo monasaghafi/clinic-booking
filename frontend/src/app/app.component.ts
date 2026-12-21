@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { ToastHostComponent } from './shared/toast/toast-host.component';
+import { SeoService } from './seo/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -10,4 +11,9 @@ import { ToastHostComponent } from './shared/toast/toast-host.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    // Title, description, canonical and noindex follow every navigation.
+    inject(SeoService).init();
+  }
+}

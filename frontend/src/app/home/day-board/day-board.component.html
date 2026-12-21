@@ -1,0 +1,79 @@
+<div class="board" [attr.aria-busy]="loading()">
+  <div class="board-head">
+    <div class="days" role="tablist" aria-label="روز">
+      @for (d of dates; track d.iso) {
+        <button
+          type="button"
+          role="tab"
+          class="day"
+          [class.on]="d.iso === date()"
+          [attr.aria-selected]="d.iso === date()"
+          (click)="pickDate(d.iso)"
+        >
+          <span class="dow">{{ d.dow }}</span>
+          <span class="num">{{ d.day }} {{ d.month }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="axis" aria-hidden="true">
+      <div class="axis-label">
+        @if (!loading()) {
+          {{ freeCount() | faNum }} ساعت خالی
+        }
+      </div>
+      <div class="axis-track">
+        @for (h of axis().hours; track h.offset) {
+          <span class="tick" [style.inset-inline-start.%]="h.offset">{{ h.label }}</span>
+        }
+      </div>
+    </div>
+
+    @for (row of rows(); track row.doctor.id) {
+      <div class="row">
+        <a class="who" [routerLink]="doctorPath(row.doctor)">
+          <app-avatar-circle [name]="row.doctor.user.full_name" [src]="row.doctor.user.avatar_url" [size]="44" />
+          <span class="who-text">
+            <strong>{{ row.doctor.user.full_name }}</strong>
+            <span>{{ row.doctor.specialty.name }}، {{ row.doctor.visit_price | faNum }} تومان</span>
+          </span>
+        </a>
+        <div class="track">
+          @for (h of axis().hours; track h.offset) {
+            <span class="rule" [style.inset-inline-start.%]="h.offset" aria-hidden="true"></span>
+          }
+          @if (loading()) {
+            <span class="skeleton" aria-hidden="true"></span>
+          } @else {
+            @for (slot of row.slots; track slot.start) {
+              <button
+                type="button"
+                class="slot"
+                [style.inset-inline-start.%]="slot.offset"
+                [style.width.%]="slot.width"
+                [attr.aria-label]="slotLabel(row, slot)"
+                [attr.data-time]="slot.label"
+                (click)="book.emit({ doctorId: row.doctor.id, date: date(), slot: slot.start })"
+              >
+                <span>{{ slot.label }}</span>
+              </button>
+            } @empty {
+              <span class="none">{{ dayTitle() }} ساعت خالی ندارد</span>
+            }
+          }
+          @if (nowOffset() !== null) {
+            <span class="now" [style.inset-inline-start.%]="nowOffset()" aria-hidden="true"></span>
+          }
+        </div>
+      </div>
+    }
+
+    @if (nowOffset() !== null) {
+      <div class="now-foot" aria-hidden="true">
+        <span [style.inset-inline-start.%]="nowOffset()">اکنون {{ nowLabel() }}</span>
+      </div>
+    }
+  </div>
+</div>

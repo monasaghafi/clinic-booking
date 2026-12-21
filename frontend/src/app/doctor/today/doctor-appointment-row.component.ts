@@ -1,5 +1,7 @@
+import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
+import { FaDatePipe } from '../../shared/fa-format';
 import { Component, input, output } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 
 import { Appointment } from '../../models/models';
 import { StatusTagComponent } from '../../shared/status-tag/status-tag.component';
@@ -7,7 +9,7 @@ import { StatusTagComponent } from '../../shared/status-tag/status-tag.component
 @Component({
   selector: 'app-doctor-appointment-row',
   standalone: true,
-  imports: [DatePipe, StatusTagComponent],
+  imports: [StatusTagComponent, FaDatePipe, VisitTypeTagComponent],
   templateUrl: './doctor-appointment-row.component.html',
   styleUrl: './doctor-appointment-row.component.scss'
 })

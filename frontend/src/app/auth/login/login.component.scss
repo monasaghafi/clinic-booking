@@ -1,73 +1,71 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'typography' as *;
+
+// Sign-in / sign-up, after the Cal.com auth screens: logo and title
+// centred above one white card on the soft grey app background.
 
 :host {
   display: block;
   min-height: 100vh;
+  @include gradient-canvas;
 }
 
 .login {
-  display: flex;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $space-10 $space-4;
 
   @include mobile {
-    flex-direction: column;
+    padding-top: $space-8;
   }
 }
 
 .login-left {
-  flex: 1.1;
-  background: $color-pine;
-  color: $color-bone;
-  padding: $space-9 $space-8;
-  display: flex;
-  flex-direction: column;
-  gap: $space-5;
-  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
 
   h1 {
-    font-size: $fs-4xl;
-    line-height: 1.25;
-    max-width: 480px;
+    @include display-sm;
+    margin-top: $space-6;
   }
 
   .tag {
-    color: rgba($color-bone, 0.75);
-    font-size: $fs-md;
-    max-width: 420px;
+    margin-top: $space-2;
+    color: $color-sage;
   }
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: $space-3;
-  font-family: $font-display;
-  font-size: $fs-lg;
+  gap: 10px;
+  font-weight: 700;
+  font-size: $fs-md;
+  color: $color-ink;
+  text-decoration: none;
 
   .brand-mark {
-    @include avatar-circle(40px);
-    background: $color-bone;
-    color: $color-pine;
+    width: 32px;
+    height: 32px;
   }
 }
 
 .login-right {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: $space-7;
-  background: $color-bone;
+  width: 100%;
+  max-width: 420px;
+  margin-top: $space-7;
 }
 
 .login-card {
-  width: 100%;
-  max-width: 360px;
+  @include card;
+  padding: $space-7;
 
-  h2 {
-    font-size: $fs-xl;
-    margin-bottom: $space-6;
+  @include mobile {
+    padding: $space-6 $space-5;
   }
 }
 
@@ -76,10 +74,10 @@
 
   label {
     display: block;
-    color: $color-sage;
-    font-size: 12.5px;
+    color: $color-ink;
+    font-size: $fs-sm;
     font-weight: 600;
-    margin-bottom: $space-2;
+    margin-bottom: 6px;
   }
 
   input {
@@ -107,5 +105,31 @@ button.btn-primary {
   a {
     color: $color-pine;
     font-weight: 600;
+  }
+}
+
+.demo-box {
+  margin: -$space-2 0 $space-6;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: $color-bone;
+  border: 1px dashed $color-line-strong;
+
+  p {
+    font-size: $fs-sm;
+    color: $color-body;
+    margin-bottom: $space-3;
+  }
+}
+
+.demo-accounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  button {
+    @include btn-ghost;
+    flex: 1;
+    white-space: nowrap;
   }
 }

@@ -1,164 +1,168 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'public' as *;
 
-:host {
-  display: block;
-  min-height: 100vh;
-  background: $color-bone;
-}
+// Public home, multi-doctor clinic. The page opens on the clinic's day:
+// a timetable of every doctor's free times (app-day-board). Everything
+// around it stays quiet: white, hairlines, one Kufic headline.
 
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: $space-5 $space-8;
-  background: $color-pine;
-  color: $color-bone;
+@include public-page;
 
-  @include mobile {
-    padding: $space-4;
-  }
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-  font-family: $font-display;
-  font-size: $fs-lg;
-
-  .brand-mark {
-    @include avatar-circle(38px);
-    background: $color-bone;
-    color: $color-pine;
-  }
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-}
-
-.btn-ghost {
-  @include btn-ghost;
-  border-color: rgba($color-bone, 0.4);
-  color: $color-bone;
-  text-decoration: none;
-
-  &:hover {
-    background: rgba($color-bone, 0.12);
-    color: $color-bone;
-  }
-}
-
-.btn-primary {
-  @include btn-primary;
-  text-decoration: none;
-  padding: 9px 20px;
-}
-
+// ---- hero ----
 .hero {
-  background: $color-pine;
-  color: $color-bone;
-  padding: $space-9 $space-8 $space-10;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  align-items: flex-start;
+  padding: 56px 0 $space-10;
+  border-bottom: 1px solid $color-line;
 
   @include mobile {
-    padding: $space-7 $space-4;
-  }
+    padding: $space-7 0 $space-8;
 
-  h1 {
-    @include display-font;
-    font-size: $fs-4xl;
-    line-height: 1.25;
-    max-width: 560px;
-
-    @include mobile {
-      font-size: $fs-3xl;
+    .wrap {
+      padding: 0;
     }
   }
-
-  .tag {
-    color: rgba($color-bone, 0.75);
-    font-size: $fs-md;
-    max-width: 460px;
-  }
 }
 
-.btn-hero {
-  @include btn-primary;
-  background: $color-bronze;
-  border-bottom-color: $color-bone;
-  color: $color-ink;
-  text-decoration: none;
-  padding: 13px 28px;
-  margin-top: $space-2;
-}
-
-.section {
-  max-width: $content-max-width;
-  margin: 0 auto;
-  padding: $space-8;
+.hero-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-6 $space-8;
+  flex-wrap: wrap;
+  margin-bottom: $space-7;
 
   @include mobile {
-    padding: $space-5;
+    padding: 0 $space-4;
+    margin-bottom: $space-5;
+  }
+
+  app-pill-toggle {
+    max-width: 100%;
+    overflow-x: auto;
   }
 }
 
-.topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
+// Reem Kufi: a Kufic face, drawn on the same square grid as the tilework
+// it comes from. Used for this one headline only.
+h1 {
+  font-family: 'Reem Kufi', $font-display;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.3;
+  color: $color-ink;
+  text-wrap: balance;
 
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+  @include mobile {
+    font-size: 34px;
   }
 }
 
-app-pill-toggle {
-  display: block;
-  margin-bottom: $space-6;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: $space-4;
-}
-
-.card {
-  @include card;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-2;
-}
-
-.doc-name {
-  @include display-font;
+.lead {
+  margin-top: $space-4;
+  max-width: 58ch;
   font-size: $fs-md;
+  line-height: 1.85;
+  color: $color-body;
 }
 
-.doc-spec {
+.board-wait {
+  height: 360px;
+  display: grid;
+  place-items: center;
+  border: 1px solid $color-line;
+  border-radius: 14px;
   color: $color-sage;
   font-size: $fs-sm;
 }
 
-.doc-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: $space-3;
+.board-note {
+  margin-top: $space-4;
+  font-size: $fs-sm;
+  color: $color-sage;
+
+  @include mobile {
+    padding: 0 $space-4;
+  }
 }
 
-.doc-price {
-  color: $color-bronze;
+@include mobile {
+  app-day-board ::ng-deep .board {
+    border-radius: 0;
+    border-inline: 0;
+  }
+}
+
+// ---- after picking a time: a real sequence, so it is numbered ----
+.after h2 {
+  margin-bottom: $space-7;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-7;
+  counter-reset: step;
+
+  li {
+    counter-increment: step;
+    padding-top: $space-5;
+    border-top: 2px solid $color-ink;
+  }
+
+  h3 {
+    @include title-md;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    &::before {
+      content: counter(step, persian);
+      font-weight: 700;
+      color: $color-sage;
+    }
+  }
+
+  p {
+    margin-top: $space-2;
+    max-width: 38ch;
+    color: $color-body;
+    line-height: 1.8;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-6;
+  }
+}
+
+// ---- FAQ column with the account prompt beneath its intro ----
+#faq {
+  padding-top: 0;
+}
+
+.faq-inner {
+  border-top: 1px solid $color-line;
+  padding-top: $space-section;
+
+  @include mobile {
+    padding-top: $space-10;
+  }
+}
+
+.account {
+  margin-top: $space-8;
+  padding-top: $space-5;
+  border-top: 1px solid $color-line;
+
+  p {
+    color: $color-body;
+    max-width: 36ch;
+    line-height: 1.8;
+  }
+}
+
+.account-actions {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-4;
 }

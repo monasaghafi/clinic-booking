@@ -1,5 +1,6 @@
+import { FaDatePipe } from '../fa-format';
 import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 import { Router } from '@angular/router';
 
 import { NotificationsService } from '../../services/notifications.service';
@@ -9,7 +10,7 @@ import { IconComponent } from '../icon/icon.component';
 @Component({
   selector: 'app-notification-bell',
   standalone: true,
-  imports: [DatePipe, IconComponent],
+  imports: [IconComponent, FaDatePipe],
   templateUrl: './notification-bell.component.html',
   styleUrl: './notification-bell.component.scss'
 })

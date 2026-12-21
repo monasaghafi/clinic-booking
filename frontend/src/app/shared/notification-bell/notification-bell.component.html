@@ -17,7 +17,7 @@
           @for (n of notifications(); track n.id) {
             <div class="notif-item">
               <div>{{ n.message }}</div>
-              <div class="n-time text-mono">{{ n.created_at | date: 'short' }}</div>
+              <div class="n-time text-mono">{{ n.created_at | faDate: 'datetime' }}</div>
             </div>
           }
         }

@@ -1,0 +1,174 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+@use 'public' as *;
+
+@include public-page;
+
+.section {
+  padding-top: $space-9;
+}
+
+.crumb {
+  font-size: $fs-sm;
+  color: $color-sage;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-ink;
+    }
+  }
+}
+
+.title {
+  @include display-md;
+  margin-top: $space-5;
+}
+
+.lead {
+  margin-top: $space-3;
+  max-width: 60ch;
+  color: $color-body;
+  font-size: $fs-md;
+  line-height: 1.8;
+}
+
+.back {
+  margin-top: $space-6;
+  display: inline-flex;
+}
+
+.doctors {
+  list-style: none;
+  margin: $space-8 0 0;
+  padding: 0;
+  border-top: 1px solid $color-line;
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: $space-5;
+    padding: $space-5 0;
+    border-bottom: 1px solid $color-line;
+
+    @include mobile {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  h2 {
+    font-size: $fs-lg;
+    margin: 0;
+
+    a {
+      color: $color-ink;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-pine;
+      }
+    }
+  }
+
+  .who p {
+    margin-top: $space-1;
+    color: $color-sage;
+    font-size: $fs-sm;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .facts {
+    display: flex;
+    gap: $space-5;
+    margin: 0;
+
+    dt {
+      font-size: $fs-xs;
+      color: $color-sage;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      color: $color-ink;
+    }
+
+    @include mobile {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .sm {
+    @include mobile {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+  }
+}
+
+.others-title {
+  font-size: $fs-xl;
+  margin-top: $space-10;
+}
+
+.chips,
+.specialties {
+  list-style: none;
+  padding: 0;
+  margin: $space-5 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.chips a {
+  display: inline-block;
+  padding: $space-2 $space-4;
+  border: 1px solid $color-line-strong;
+  border-radius: $radius-pill;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $color-pine;
+    color: $color-pine;
+  }
+}
+
+.specialties {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin-top: $space-8;
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-5;
+    border: 1px solid $color-line;
+    border-radius: $radius-md;
+    color: $color-ink;
+    text-decoration: none;
+    transition: border-color 0.15s $ease-standard;
+
+    &:hover {
+      border-color: $color-pine;
+    }
+
+    span {
+      font-size: $fs-sm;
+      color: $color-sage;
+    }
+  }
+}
+
+main {
+  min-height: calc(100vh - 65px);
+}

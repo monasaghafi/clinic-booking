@@ -51,3 +51,19 @@
     color: $color-white;
   }
 }
+
+.timeline-service {
+  display: inline-block;
+  margin-inline-start: $space-2;
+  padding: 2px 10px;
+  border-radius: $radius-pill;
+  background: $color-primary-tint;
+  color: $color-pine;
+  font-size: $fs-xs;
+  font-weight: 600;
+}
+
+app-visit-type-tag {
+  margin-inline-start: $space-2;
+  vertical-align: middle;
+}

@@ -57,3 +57,10 @@ app-pill-toggle {
   color: $color-sage;
   font-size: $fs-sm;
 }
+
+.appt-tags {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,121 @@
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span>{{ clinic.clinicName() }}</span>
+    </a>
+    <nav class="nav-links" aria-label="مسیر">
+      <a routerLink="/" fragment="doctors">همه پزشکان</a>
+    </nav>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn-text">ورود</a>
+      <a routerLink="/register" class="btn-primary">ساخت حساب</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  @if (doctor(); as d) {
+    <section class="profile">
+      <div class="wrap profile-inner">
+        <div class="about">
+          <nav class="crumb" aria-label="مسیر صفحه">
+            <a routerLink="/">پزشکان کلینیک</a>
+            <span aria-hidden="true"> / </span>
+            <a [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
+          </nav>
+          <div class="who">
+            <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="96" />
+            <div>
+              <h1 class="title">{{ d.user.full_name }}</h1>
+              <a class="badge" [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
+            </div>
+          </div>
+
+          @if (d.bio) {
+            <p class="bio">{{ d.bio }}</p>
+          }
+
+          <dl class="facts">
+            <div><dt>هزینه ویزیت</dt><dd>{{ d.visit_price | faNum }} تومان</dd></div>
+            <div><dt>مدت ویزیت</dt><dd>{{ d.visit_duration_minutes | faNum }} دقیقه</dd></div>
+            <div><dt>نوع ویزیت</dt><dd>حضوری یا آنلاین</dd></div>
+            <div>
+              <dt>نزدیک‌ترین نوبت خالی</dt>
+              <dd>
+                @if (next$ | async; as next) {
+                  {{ next.start | faSlot }}
+                } @else {
+                  در هفته پیش رو نوبت خالی ندارد
+                }
+              </dd>
+            </div>
+          </dl>
+
+          @if (services().length) {
+            <h2>خدمات و هزینه‌ها</h2>
+            <ul class="services">
+              @for (service of services(); track service.id) {
+                <li>
+                  <div>
+                    <strong>{{ service.name }}</strong>
+                    @if (service.description) {
+                      <p>{{ service.description }}</p>
+                    }
+                  </div>
+                  <span class="dur">{{ service.effective_duration | faNum }} دقیقه</span>
+                  <span class="price">{{ service.effective_price | faNum }} تومان</span>
+                  <button type="button" class="btn-secondary sm" (click)="book({ service: service.id })">رزرو</button>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (clinic.settings().address || clinic.settings().phone) {
+            <h2>محل ویزیت</h2>
+            <p class="place">
+              {{ clinic.clinicName() }}
+              @if (clinic.settings().address) {
+                <br />{{ clinic.settings().address }}
+              }
+              @if (clinic.settings().phone) {
+                <br /><span dir="ltr">{{ clinic.settings().phone }}</span>
+              }
+            </p>
+          }
+        </div>
+
+        <aside class="side">
+          <app-booking-preview [doctors]="[d]" (book)="book({ date: $event.date, slot: $event.slot })" />
+          <ul class="assure">
+            <li>ویزیت حضوری در مطب، یا آنلاین با تماس تصویری</li>
+            <li>پرداخت آنلاین با درگاه بانکی، یا پرداخت در کلینیک</li>
+            <li>لغو نوبت از حساب کاربری</li>
+            <li>یادآوری پیامکی پیش از وقت ویزیت</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  } @else if (notFound()) {
+    <section class="section">
+      <div class="wrap">
+        <h1 class="title">این پزشک پیدا نشد</h1>
+        <p class="muted">ممکن است حساب پزشک غیرفعال شده باشد.</p>
+        <a routerLink="/" class="btn-secondary back">بازگشت به فهرست پزشکان</a>
+      </div>
+    </section>
+  } @else {
+    <section class="section">
+      <div class="wrap skeleton-profile" aria-busy="true" aria-label="در حال بارگذاری">
+        <span class="sk sk-circle"></span>
+        <span class="sk sk-line w60"></span>
+        <span class="sk sk-line w40"></span>
+        <span class="sk sk-block"></span>
+      </div>
+    </section>
+  }
+</main>
+
+<div class="mobile-cta">
+  <button type="button" class="btn-primary lg block" (click)="book()">گرفتن نوبت</button>
+</div>

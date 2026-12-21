@@ -61,6 +61,7 @@ export interface DoctorAdminUpdatePayload {
   visit_duration_minutes?: number;
   visit_price?: number;
   is_active?: boolean;
+  avatar_url?: string; // '' removes the photo
 }
 
 export interface AdminStats {
@@ -107,10 +108,72 @@ export interface AvailableSlot {
   end: string;
 }
 
+export type VisitType = 'in_person' | 'online';
+
 export interface AppointmentCreatePayload {
   doctor_id: number;
   scheduled_at: string; // ISO datetime string, e.g. "2026-08-24T09:00:00"
+  visit_type?: VisitType;
   reason?: string;
+  service_id?: number;
+}
+
+// ---------- Services (what a doctor offers, each bookable on its own) ----------
+export interface Service {
+  id: number;
+  doctor_id: number;
+  name: string;
+  description?: string | null;
+  // null = same as the doctor's visit duration / price
+  duration_minutes?: number | null;
+  price?: number | null;
+  // What the patient actually gets (the service's own value or the doctor's).
+  effective_duration: number;
+  effective_price: number;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export interface ServicePayload {
+  name?: string;
+  description?: string | null;
+  duration_minutes?: number | null;
+  price?: number | null;
+  is_active?: boolean;
+  sort_order?: number;
+}
+
+export interface ServiceAdminCreatePayload extends ServicePayload {
+  doctor_id: number;
+  name: string;
+}
+
+// ---------- Clinic settings ----------
+// multi_doctor: a clinic with several doctors.
+// single_doctor: one doctor's own practice with several services.
+export type ClinicMode = 'multi_doctor' | 'single_doctor';
+
+export interface ClinicSettings {
+  mode: ClinicMode;
+  clinic_name: string;
+  tagline?: string | null;
+  about?: string | null;
+  address?: string | null;
+  city?: string | null;
+  phone?: string | null;
+  primary_doctor_id?: number | null;
+  primary_doctor?: Doctor | null;
+}
+
+export interface ClinicSettingsUpdatePayload {
+  mode?: ClinicMode;
+  clinic_name?: string;
+  tagline?: string | null;
+  about?: string | null;
+  address?: string | null;
+  city?: string | null;
+  phone?: string | null;
+  primary_doctor_id?: number | null;
 }
 
 export interface Appointment {
@@ -121,7 +184,11 @@ export interface Appointment {
   scheduled_at: string;
   duration_minutes: number;
   status: AppointmentStatus;
+  visit_type?: VisitType;
   reason?: string | null;
+  service_id?: number | null;
+  service?: { id: number; name: string } | null;
+  price?: number | null;
 }
 
 // ---------- Medical Records (Phase 2) ----------
@@ -184,6 +251,14 @@ export interface Payment {
   transaction_id?: string | null;
   created_at: string;
   paid_at?: string | null;
+  // Only in the /payments/initiate response, when the gateway has a payment
+  // page to send the patient to (null for the mock gateway).
+  redirect_url?: string | null;
+}
+
+export interface PaymentVerifyPayload {
+  authority: string;
+  status: string;
 }
 
 // ---------- Video Consultation (Phase 5) ----------

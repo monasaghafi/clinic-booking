@@ -1,5 +1,4 @@
 <div class="topline">
-  <span class="eyebrow">پنل پزشک</span>
   <h2>پروفایل پزشک</h2>
 </div>
 
@@ -8,7 +7,12 @@
 } @else {
   <div class="profile-grid">
     <div class="profile-avatar-col">
-      <app-avatar-circle [name]="fullName()" [size]="96" />
+      <app-photo-picker
+        [name]="fullName()"
+        [value]="authService.currentUser()?.avatar_url"
+        [size]="112"
+        (changed)="savePhoto($event)"
+      />
     </div>
 
     <div class="profile-form card">

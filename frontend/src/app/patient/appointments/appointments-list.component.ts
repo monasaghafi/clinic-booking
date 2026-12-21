@@ -1,5 +1,7 @@
+import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
+import { FaDatePipe } from '../../shared/fa-format';
 import { Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
@@ -12,7 +14,7 @@ import { ToastService } from '../../shared/toast/toast.service';
 @Component({
   selector: 'app-appointments-list',
   standalone: true,
-  imports: [DatePipe, StatusTagComponent],
+  imports: [StatusTagComponent, FaDatePipe, VisitTypeTagComponent],
   templateUrl: './appointments-list.component.html',
   styleUrl: './appointments-list.component.scss'
 })

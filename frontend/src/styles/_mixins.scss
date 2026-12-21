@@ -1,78 +1,75 @@
 // ============================================================
-// Reusable SCSS mixins built on top of the design tokens in _variables.scss
+// Component mixins built on the tokens. Every screen uses these, so a
+// button, input or card looks the same everywhere.
 // ============================================================
 @use 'variables' as *;
 
-// ---- Responsive breakpoint ----
 @mixin mobile {
   @media (max-width: $breakpoint-mobile) {
     @content;
   }
 }
 
-// ---- Buttons ----
-@mixin btn-primary {
-  background: $color-pine;
-  color: $color-bone;
-  border: none;
-  border-bottom: 2px solid $color-bronze;
-  padding: 12px 0;
+// ---- Buttons: 40px high, 8px radius, weight 600 ----
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 40px;
+  padding: 0 18px;
   border-radius: $radius-sm;
+  font-family: $font-body;
   font-size: $fs-base;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  font-family: $font-body;
-  box-shadow: 0 1px 2px rgba(23, 51, 46, 0.08);
-  transition: transform 0.18s $ease-standard, box-shadow 0.18s $ease-standard,
-    background 0.18s $ease-standard;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-
-  &:hover {
-    transform: translateY(-1.5px);
-    background: $color-pine-soft;
-    box-shadow: 0 8px 20px -8px rgba(23, 51, 46, 0.45);
-  }
+  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard, color 0.15s $ease-standard;
 
   &:disabled {
-    opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
   }
 }
 
-@mixin btn-ghost {
-  background: transparent;
-  border: 1px solid $color-line-strong;
-  color: $color-pine;
-  padding: 7px 16px;
-  border-radius: $radius-sm;
-  font-size: $fs-sm;
-  font-weight: 600;
-  font-family: $font-body;
-  cursor: pointer;
-  transition: background 0.18s $ease-standard, border-color 0.18s $ease-standard,
-    color 0.18s $ease-standard;
+@mixin btn-primary {
+  @include btn-base;
+  background: $color-pine;
+  color: $color-white;
+  border: 1px solid $color-pine;
 
   &:hover {
-    background: $color-pine;
-    border-color: $color-pine;
-    color: $color-bone;
+    background: $color-pine-soft;
+    border-color: $color-pine-soft;
+  }
+
+  &:disabled {
+    background: $color-line;
+    border-color: $color-line;
+    color: $color-sage;
+  }
+}
+
+// Secondary: white with a hairline. Used for every non-primary action.
+@mixin btn-ghost {
+  @include btn-base;
+  background: $color-white;
+  color: $color-ink;
+  border: 1px solid $color-line-strong;
+  box-shadow: $shadow-xs;
+
+  &:hover {
+    background: $color-bone;
   }
 }
 
 @mixin btn-outline-muted {
-  background: transparent;
+  @include btn-ghost;
   color: $color-sage;
-  border: 1px solid $color-line-strong;
-  padding: 12px 0;
-  border-radius: $radius-sm;
-  font-size: $fs-base;
-  font-family: $font-body;
-  cursor: pointer;
 }
 
-// ---- Cards & surfaces ----
+// ---- Surfaces ----
 @mixin card {
   background: $color-white;
   border: 1px solid $color-line;
@@ -81,49 +78,69 @@
   padding: $space-6;
 }
 
+// A grey well for grouped or secondary content.
+@mixin well {
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: $space-6;
+}
+
+// ---- Segmented control item (see pill-toggle) ----
 @mixin pill {
-  border: 1px solid $color-line-strong;
+  border: 0;
   background: transparent;
-  padding: 7px 16px;
+  min-height: 34px;
+  padding: 0 14px;
   border-radius: $radius-pill;
-  font-size: $fs-sm;
   font-family: $font-body;
-  color: $color-ink;
+  font-size: $fs-sm;
+  font-weight: 500;
+  color: $color-sage;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, color 0.15s $ease-standard,
-    border-color 0.15s $ease-standard;
+  transition: background 0.15s $ease-standard, color 0.15s $ease-standard;
+
+  &:hover {
+    color: $color-ink;
+  }
 
   &.active {
-    background: $color-pine;
-    color: $color-bone;
-    border-color: $color-pine;
+    background: $color-white;
+    color: $color-ink;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px $color-line, $shadow-xs;
   }
 }
 
-// ---- Status tag ----
+// ---- Badge ----
 @mixin status-tag($bg, $fg) {
-  font-size: 11.5px;
-  padding: 4px 11px;
+  display: inline-flex;
+  align-items: center;
+  font-size: $fs-xs;
+  line-height: 1;
+  padding: 6px 10px;
   border-radius: $radius-pill;
   font-weight: 600;
+  white-space: nowrap;
   background: $bg;
   color: $fg;
 }
 
-// ---- Form field ----
+// ---- Text input: 42px, 8px radius, primary focus ring ----
 @mixin form-input {
   width: 100%;
-  padding: 11px 14px;
+  min-height: 42px;
+  padding: 9px 12px;
   border: 1px solid $color-line-strong;
   border-radius: $radius-sm;
   font-size: $fs-base;
-  background: $color-white;
   font-family: $font-body;
+  background: $color-white;
   color: $color-ink;
+  box-shadow: $shadow-xs;
   transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
 
   &::placeholder {
-    color: rgba($color-sage, 0.7);
+    color: rgba($color-sage, 0.75);
   }
 
   &:focus {
@@ -133,16 +150,28 @@
   }
 }
 
-// ---- Avatar circle (used for doctor initials, patient profile photo placeholder) ----
+// ---- Avatar fallback (initials) ----
 @mixin avatar-circle($size: 46px) {
   width: $size;
   height: $size;
   border-radius: 50%;
-  background: $color-pine;
-  color: $color-bone;
+  background: $color-surface;
+  color: $color-ink;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: $font-display;
+  flex-shrink: 0;
+  font-family: $font-body;
   font-weight: 600;
+}
+
+// Soft colour mesh for the signed-in canvas and the sign-in screens: three
+// faint radial washes (brand blue, violet, teal) over the blue-grey base.
+@mixin gradient-canvas {
+  background-color: $color-canvas;
+  background-image:
+    radial-gradient(900px 480px at 100% 0%, rgba(31, 63, 140, 0.13), transparent 70%),
+    radial-gradient(720px 420px at 0% 8%, rgba(103, 65, 201, 0.10), transparent 70%),
+    radial-gradient(800px 520px at 15% 100%, rgba(15, 122, 128, 0.08), transparent 70%);
+  background-attachment: fixed;
 }

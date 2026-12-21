@@ -10,6 +10,7 @@ import { TopbarComponent } from '../../shared/topbar/topbar.component';
 const CRUMB_BY_SEGMENT: Record<string, string> = {
   today: 'داشبورد پزشک',
   appointments: 'همه‌ی نوبت‌ها',
+  services: 'خدمات من',
   profile: 'پروفایل پزشک',
   notifications: 'اعلان‌ها'
 };
@@ -26,8 +27,9 @@ export class DoctorShellComponent {
   private readonly router = inject(Router);
 
   readonly navItems: RailNavItem[] = [
-    { label: 'امروز', icon: 'appointments', route: ['/doctor', 'today'] },
-    { label: 'نوبت‌ها', icon: 'records', route: ['/doctor', 'appointments'] },
+    { label: 'برنامه امروز', icon: 'today', route: ['/doctor', 'today'] },
+    { label: 'همه نوبت‌ها', icon: 'appointments', route: ['/doctor', 'appointments'] },
+    { label: 'خدمات من', icon: 'services', route: ['/doctor', 'services'] },
     { label: 'پروفایل', icon: 'profile', route: ['/doctor', 'profile'] }
   ];
 

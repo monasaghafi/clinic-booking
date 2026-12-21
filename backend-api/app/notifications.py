@@ -17,7 +17,8 @@ To go live with a real provider:
 Then swap `provider = MockProvider()` below for the real one(s).
 """
 
-import os
+from datetime import datetime
+
 from sqlalchemy.orm import Session
 
 from app import models
@@ -48,10 +49,63 @@ class MockProvider(NotificationProvider):
 provider: NotificationProvider = MockProvider()
 
 
+def _format_when(appointment: models.Appointment) -> str:
+    return appointment.scheduled_at.strftime("%Y/%m/%d ساعت %H:%M")
+
+
+def _send_and_log(db: Session, appointment: models.Appointment, message: str) -> bool:
+    """Sends one SMS to the patient (falls back to their email address as the
+    recipient if no phone is on file) and records it in notification_logs, so
+    the patient's notification history works even with the mock provider."""
+
+    patient = appointment.patient
+    try:
+        sent = provider.send_sms(patient.phone or patient.email, message)
+    except Exception as exc:  # a provider outage must not crash the caller
+        print(f"[NOTIFICATIONS] send failed for appointment {appointment.id}: {exc}")
+        sent = False
+
+    db.add(
+        models.NotificationLog(
+            user_id=patient.id,
+            appointment_id=appointment.id,
+            channel=models.NotificationChannel.sms,
+            message=message,
+            status=models.NotificationStatus.sent
+            if sent
+            else models.NotificationStatus.failed,
+        )
+    )
+    db.commit()
+    return sent
+
+
+def booked_message(appointment: models.Appointment) -> str:
+    return (
+        f"نوبت شما با {appointment.doctor.user.full_name} "
+        f"برای {_format_when(appointment)} ثبت شد."
+    )
+
+
+def reminder_message(appointment: models.Appointment) -> str:
+    return (
+        f"یادآوری: نوبت شما با {appointment.doctor.user.full_name} "
+        f"در {_format_when(appointment)} است."
+    )
+
+
+def send_reminder(db: Session, appointment: models.Appointment) -> bool:
+    """Sends the reminder for one appointment using the caller's session and
+    marks it as reminded, so the scheduler never sends it twice."""
+
+    sent = _send_and_log(db, appointment, reminder_message(appointment))
+    appointment.reminder_sent_at = datetime.utcnow()
+    db.commit()
+    return sent
+
+
 def notify_appointment_booked(appointment_id: int) -> None:
-    """Fires right after a patient books an appointment. Sends one SMS (if
-    the patient has a phone on file) and logs it, so the notification history
-    is visible even while using the mock provider.
+    """Fires right after a patient books an appointment.
 
     Takes an appointment_id (not the ORM object) and opens its own DB
     session: this runs as a FastAPI BackgroundTask, which executes *after*
@@ -66,39 +120,15 @@ def notify_appointment_booked(appointment_id: int) -> None:
             .filter(models.Appointment.id == appointment_id)
             .first()
         )
-        if not appointment:
-            return
-
-        patient = appointment.patient
-        doctor_name = appointment.doctor.user.full_name
-        message = (
-            f"Your appointment with {doctor_name} on "
-            f"{appointment.scheduled_at.strftime('%Y-%m-%d %H:%M')} has been booked."
-        )
-
-        sent = provider.send_sms(patient.phone or patient.email, message)
-
-        log = models.NotificationLog(
-            user_id=patient.id,
-            appointment_id=appointment.id,
-            channel=models.NotificationChannel.sms,
-            message=message,
-            status=models.NotificationStatus.sent
-            if sent
-            else models.NotificationStatus.failed,
-        )
-        db.add(log)
-        db.commit()
+        if appointment:
+            _send_and_log(db, appointment, booked_message(appointment))
     finally:
         db.close()
 
 
 def notify_appointment_reminder(appointment_id: int) -> None:
-    """Would normally be triggered by a scheduled job (e.g. a cron task or
-    Celery beat) running periodically and finding appointments starting soon.
-    Exposed as its own function so that job just has to call this per
-    appointment, instead of re-implementing the message/log logic. Opens its
-    own session for the same reason as notify_appointment_booked above."""
+    """Sends a reminder for a single appointment in its own session. The
+    periodic job in app/reminders.py is what normally triggers reminders."""
 
     db = SessionLocal()
     try:
@@ -107,28 +137,7 @@ def notify_appointment_reminder(appointment_id: int) -> None:
             .filter(models.Appointment.id == appointment_id)
             .first()
         )
-        if not appointment:
-            return
-
-        patient = appointment.patient
-        doctor_name = appointment.doctor.user.full_name
-        message = (
-            f"Reminder: you have an appointment with {doctor_name} at "
-            f"{appointment.scheduled_at.strftime('%H:%M')} today."
-        )
-
-        sent = provider.send_sms(patient.phone or patient.email, message)
-
-        log = models.NotificationLog(
-            user_id=patient.id,
-            appointment_id=appointment.id,
-            channel=models.NotificationChannel.sms,
-            message=message,
-            status=models.NotificationStatus.sent
-            if sent
-            else models.NotificationStatus.failed,
-        )
-        db.add(log)
-        db.commit()
+        if appointment:
+            send_reminder(db, appointment)
     finally:
         db.close()

@@ -1,13 +1,18 @@
-<div class="date-strip">
+<div class="date-strip" role="listbox" aria-label="روز">
   @for (date of dates(); track date.iso) {
     <button
       type="button"
+      role="option"
       class="date-chip"
+      [attr.aria-selected]="date.iso === selected()"
       [class.active]="date.iso === selected()"
       (click)="selectedChange.emit(date.iso)"
     >
       <span class="dow">{{ date.dow }}</span>
-      <span class="num text-mono">{{ date.day }}</span>
+      <span class="num">{{ date.day }}</span>
+      @if (date.month) {
+        <span class="mon">{{ date.month }}</span>
+      }
     </button>
   }
 </div>

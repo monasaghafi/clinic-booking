@@ -1,0 +1,196 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+@use 'public' as *;
+
+// Public home of a single doctor's practice. Same system as the clinic
+// home (see DESIGN.md): the doctor's name and live free times up front,
+// services as a price list on a grey band, then about, FAQ and contact.
+
+@include public-page;
+
+// ---- hero ----
+.hero {
+  position: relative;
+  padding: 80px 0 $space-section;
+  @include hero-gradient;
+
+  @include mobile {
+    padding: $space-8 0 $space-10;
+  }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: $space-10;
+  align-items: center;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-8;
+  }
+}
+
+h1 {
+  @include display-xl;
+  margin-top: $space-4;
+
+  @include mobile {
+    font-size: 38px;
+  }
+}
+
+.lead {
+  margin-top: $space-4;
+  max-width: 44ch;
+  font-size: $fs-lg;
+  color: $color-body;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-7;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4 $space-8;
+  margin: $space-8 0 0;
+  padding-top: $space-5;
+  border-top: 1px solid $color-line;
+
+  dt {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+
+  a {
+    color: $color-ink;
+    text-decoration: none;
+  }
+}
+
+// ---- services price list ----
+.rows {
+  @include card;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 150px auto;
+  align-items: center;
+  gap: $space-6;
+  padding: $space-5 $space-6;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  .btn-secondary,
+  .btn-primary {
+    min-height: 36px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    gap: $space-2 $space-4;
+    padding: $space-5 $space-4;
+
+    .what,
+    .btn-secondary,
+    .btn-primary {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.what {
+  h3 {
+    @include title-sm;
+  }
+
+  p {
+    color: $color-sage;
+    font-size: $fs-sm;
+    max-width: 60ch;
+  }
+}
+
+.dur {
+  color: $color-sage;
+  white-space: nowrap;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+
+  @include mobile {
+    text-align: start;
+  }
+}
+
+// ---- about ----
+.about-text {
+  font-size: $fs-md;
+  line-height: 2;
+  color: $color-body;
+  max-width: 62ch;
+  white-space: pre-line;
+}
+
+// ---- contact (inside the CTA well) ----
+.contact-list {
+  margin: $space-4 0 0;
+  display: grid;
+  gap: $space-3;
+
+  dt {
+    font-size: $fs-xs;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  dd {
+    margin: 0;
+    font-size: $fs-md;
+    color: $color-white;
+  }
+
+  a {
+    color: $color-white;
+  }
+}
+
+// ---- call / message buttons ----
+.float-btns {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 84px;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+}
+
+.fb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $color-white;
+  color: $color-ink;
+  border: 1px solid $color-line;
+  box-shadow: $shadow-float;
+}

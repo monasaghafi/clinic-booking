@@ -24,6 +24,9 @@
 }
 
 .content {
+  // painted after the canvas light, without a stacking context of its own
+  position: relative;
+  order: 1;
   flex: 1;
   padding: $space-8 $space-8 $space-10;
   max-width: $content-max-width;

@@ -63,6 +63,11 @@
   top: calc(100% + 8px);
   left: 0;
   width: 320px;
+
+  @include mobile {
+    width: 296px;
+  }
+
   overflow: hidden;
   transform-origin: top left;
   animation: open 0.25s $ease-out both;

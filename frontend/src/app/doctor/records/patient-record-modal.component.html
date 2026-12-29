@@ -45,7 +45,6 @@
   </div>
 
   <button type="button" class="btn-primary" [disabled]="saving()" (click)="submit()">
-    <app-icon name="plus" [size]="18" />
     @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
               {{ saving() ? 'در حال ثبت…' : 'ثبت رکورد' }}
   </button>

@@ -37,7 +37,7 @@ h1 {
   color: $color-white;
 
   @include mobile {
-    font-size: 38px;
+    font-size: $fs-3xl;
   }
 }
 

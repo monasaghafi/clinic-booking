@@ -74,13 +74,13 @@
 h1 {
   @include display-font;
   max-width: 17em;
-  font-size: 50px;
+  font-size: $fs-4xl;
   line-height: 1.45;
   color: $color-white;
   text-wrap: balance;
 
   @include mobile {
-    font-size: 31px;
+    font-size: $fs-2xl;
   }
 }
 
@@ -166,7 +166,7 @@ h1 {
 
   strong {
     @include display-font;
-    font-size: 21px;
+    font-size: $fs-xl;
     margin-bottom: $space-1;
   }
 
@@ -196,7 +196,7 @@ h1 {
     }
 
     strong {
-      font-size: 18px;
+      font-size: $fs-lg;
     }
 
     li a,
@@ -237,7 +237,7 @@ h1 {
     &::before {
       content: counter(step, persian);
       @include khatam(48px);
-      font-size: 20px;
+      font-size: $fs-xl;
     }
 
     // the line that runs on to the next star

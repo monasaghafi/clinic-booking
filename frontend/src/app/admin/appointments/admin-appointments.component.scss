@@ -60,8 +60,8 @@ app-pill-toggle {
 
   b {
     display: block;
-    font-family: $font-display;
-    font-size: 20px;
+    font-family: $font-body;
+    font-size: $fs-xl;
     color: $color-ink;
   }
 }

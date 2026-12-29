@@ -136,7 +136,7 @@
 
   strong {
     @include display-font;
-    font-size: 21px;
+    font-size: $fs-xl;
   }
 
   em {

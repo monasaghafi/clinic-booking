@@ -37,7 +37,6 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/kufam/index.css",
               "node_modules/@fontsource-variable/vazirmatn/index.css",
               "src/styles.scss"
             ],
@@ -133,7 +132,6 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/kufam/index.css",
               "node_modules/@fontsource-variable/vazirmatn/index.css",
               "src/styles.scss"
             ],

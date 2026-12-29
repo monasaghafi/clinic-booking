@@ -7,7 +7,7 @@
 
   h2 {
     @include display-font;
-    font-size: 28px;
+    font-size: $fs-2xl;
   }
 }
 
@@ -49,7 +49,7 @@
 .record-body {
   h4 {
     font-weight: 700;
-    font-size: 17px;
+    font-size: $fs-lg;
     margin: 0 0 2px;
   }
 

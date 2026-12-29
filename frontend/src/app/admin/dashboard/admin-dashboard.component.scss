@@ -185,8 +185,8 @@
 }
 
 .stat-value {
-  font-family: $font-display;
-  font-size: 28px;
+  font-family: $font-body;
+  font-size: $fs-2xl;
   font-weight: 700;
   line-height: 1.3;
   color: $color-ink;
@@ -260,8 +260,8 @@
 
 .revenue-value {
   margin-top: $space-3;
-  font-family: $font-display;
-  font-size: 34px;
+  font-family: $font-body;
+  font-size: $fs-3xl;
   font-weight: 700;
   line-height: 1.5;
   color: $color-success;

@@ -8,16 +8,6 @@
 @use 'styles/typography' as *;
 
 
-// Kufam's Persian zero is a small dot, which makes 10:30 or 900,000 hard to
-// read, so every digit in a heading comes from Vazirmatn instead.
-@font-face {
-  font-family: 'Clinic Figures';
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+06F0-06F9, U+066B-066C;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -50,11 +40,6 @@ a {
 
 ::selection {
   background: $color-primary-tint;
-}
-
-// Kufam stacks some letter pairs (the first two of «تخصص»); keep them apart.
-body {
-  font-variant-ligatures: no-common-ligatures no-contextual;
 }
 
 h1,

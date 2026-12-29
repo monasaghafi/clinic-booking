@@ -37,10 +37,10 @@
   h1 {
     @include display-font;
     margin-top: $space-7;
-    font-size: 36px;
+    font-size: $fs-3xl;
 
     @include mobile {
-      font-size: 28px;
+      font-size: $fs-2xl;
       margin-top: $space-6;
     }
   }
@@ -75,9 +75,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: $font-display;
+  font-family: $font-body;
   font-weight: 700;
-  font-size: 18px;
+  font-size: $fs-lg;
   color: $color-ink;
   text-decoration: none;
 

@@ -1,10 +1,10 @@
 // ============================================================
-// Type roles. Display sizes use Kufam; everything else Vazirmatn.
+// Type roles. One family, Vazirmatn; size and weight make the levels.
 // ============================================================
 @use 'variables' as *;
 
 @mixin display-font {
-  font-family: $font-display;
+  font-family: $font-body;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.45;

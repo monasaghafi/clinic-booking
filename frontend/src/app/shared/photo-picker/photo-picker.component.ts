@@ -50,7 +50,7 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
         border-radius: 10px;
         padding: 6px 12px;
         font: inherit;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 600;
         color: #1f3f8c;
         cursor: pointer;

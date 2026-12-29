@@ -49,10 +49,9 @@ $color-danger-bg:  #FBE9E7;
 $color-stamp:      #C0392B;
 
 // ---- Typography ----
-// Display: Kufam, a Kufic face with full Persian letters and digits, drawn
-// on the same square geometry as the tiles. Text: Vazirmatn. Both are served
-// from the site itself (no Google Fonts request). Persian is never letter-spaced.
-$font-display: 'Clinic Figures', 'Kufam Variable', 'Vazirmatn Variable', Tahoma, sans-serif;
+// One family for everything: Vazirmatn, the common Persian interface face,
+// served from the site itself (no Google Fonts request). Persian is never
+// letter-spaced.
 $font-body:    'Vazirmatn Variable', 'Segoe UI', Tahoma, sans-serif;
 $font-mono:    $font-body; // tabular figures
 

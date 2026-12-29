@@ -18,9 +18,9 @@ Tokens: `frontend/src/styles/_variables.scss`. Pattern, star and lapis field: `_
 
 ## Type
 
-- **Kufam** 700: page titles, section titles, doctor names, big times. A Kufic face with full Persian letters. Common ligatures are off.
-- **Vazirmatn**: everything else, and every digit inside a Kufam heading (`Clinic Figures` in `styles.scss`), because Kufam's Persian zero is a small dot.
-- Both are served from the site itself through `@fontsource-variable`. No request goes to Google Fonts.
+- **Vazirmatn** for everything. Headings, doctor names and big times are 700, card titles 600, text 400.
+- Sizes come only from the `$fs-*` scale in `_variables.scss`: 12, 13, 15, 16, 18, 22, 28, 36, 48, 60.
+- The font is served from the site itself through `@fontsource-variable`. No request goes to Google Fonts.
 - Persian is never letter-spaced.
 
 ## Devices

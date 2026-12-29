@@ -50,7 +50,7 @@ h3 {
 
 .step-no {
   @include khatam(34px);
-  font-size: 15px;
+  font-size: $fs-base;
 }
 
 // ---- what is being booked, always in view ----
@@ -93,8 +93,8 @@ h3 {
 }
 
 .doc-name {
-  font-family: $font-display;
-  font-size: 18px;
+  font-family: $font-body;
+  font-size: $fs-lg;
   font-weight: 700;
 }
 
@@ -157,7 +157,7 @@ h3 {
   label {
     display: block;
     color: $color-sage;
-    font-size: 12.5px;
+    font-size: $fs-sm;
     font-weight: 600;
     margin-bottom: $space-2;
   }

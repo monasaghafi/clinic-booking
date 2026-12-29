@@ -43,7 +43,7 @@
 
 .doc-name {
   @include display-font;
-  font-size: 18px;
+  font-size: $fs-lg;
   margin-bottom: 4px;
 }
 

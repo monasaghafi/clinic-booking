@@ -27,8 +27,8 @@
 .time {
   b {
     display: block;
-    font-family: $font-display;
-    font-size: 24px;
+    font-family: $font-body;
+    font-size: $fs-xl;
     font-weight: 700;
     line-height: 1.35;
     color: $color-pine;

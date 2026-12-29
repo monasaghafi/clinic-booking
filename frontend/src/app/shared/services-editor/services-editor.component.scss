@@ -37,7 +37,7 @@
   label {
     display: block;
     color: $color-sage;
-    font-size: 12.5px;
+    font-size: $fs-sm;
     font-weight: 600;
     margin-bottom: $space-1;
   }
@@ -166,7 +166,7 @@
   border-radius: $radius-pill;
   background: $color-neutral-bg;
   color: $color-sage;
-  font-size: 11px;
+  font-size: $fs-xs;
   font-weight: 600;
 }
 

@@ -34,9 +34,9 @@ Colour and type are the clinic's own, not Cal.com's.
 
 | Role | Face | Size / line-height |
 |---|---|---|
-| display-xl (home hero) | Readex Pro 600 | 60 / 1.2 |
-| display-md (section titles) | Readex Pro 600 | 36 / 1.3 |
-| display-sm (page titles) | Readex Pro 600 | 28 / 1.35 |
+| display-xl (home hero) | Vazirmatn 800 | 52 / 1.3 |
+| display-md (section titles) | Vazirmatn 700 | 36 / 1.3 |
+| display-sm (page titles) | Vazirmatn 700 | 28 / 1.35 |
 | title-lg / md / sm | Vazirmatn 600–700 | 22 / 18 / 16 |
 | body | Vazirmatn 400 | 15–16 / 1.7 |
 | caption | Vazirmatn 500 | 12–13 |
@@ -76,6 +76,6 @@ The multi-doctor home opens on a timetable instead of a marketing hero (`home/da
 - free tiles are **firuzeh** `#0B7A80` on a **mist** `#F3F6F7` track, laid edge to edge like tilework; hover and focus turn a tile lapis (the primary) and show its time in an ink tag;
 - a **saffron** `#C98A0B` line marks "now" on today's board; past times are not shown;
 - on phones each row becomes a strip of time tiles that scrolls sideways;
-- the only display type is the headline, in **Reem Kufi** 700, a Kufic face drawn on the same square grid as the tiles. Section titles stay in the system's display face.
+- the headline uses the same Vazirmatn as everything else, at 800; the site has one type family.
 
 The gradient hero, gradient CTA band and doctor card grid were removed from this page; the board carries the doctors, and the account prompt sits under the FAQ intro.

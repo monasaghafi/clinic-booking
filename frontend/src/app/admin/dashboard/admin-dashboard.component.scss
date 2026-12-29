@@ -29,7 +29,7 @@
 
   h2 {
     @include display-font;
-    font-size: 28px;
+    font-size: $fs-2xl;
     margin: 2px 0 0;
     color: $color-white;
   }
@@ -206,7 +206,7 @@
 }
 
 .stat-value {
-  font-size: 28px;
+  font-size: $fs-2xl;
   font-weight: 700;
   line-height: 1.2;
   color: $color-ink;
@@ -253,12 +253,12 @@
 }
 
 .revenue-value {
-  font-size: 34px;
+  font-size: $fs-3xl;
   font-weight: 700;
   color: #17784A;
 
   small {
-    font-size: 14px;
+    font-size: $fs-sm;
     font-weight: 500;
     color: $color-sage;
   }

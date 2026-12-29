@@ -1,11 +1,11 @@
 // ============================================================
-// Type roles. Display sizes use Readex Pro; everything else Vazirmatn.
+// Type roles. All in Vazirmatn; display sizes are bold, titles semibold.
 // ============================================================
 @use 'variables' as *;
 
 @mixin display-font {
   font-family: $font-display;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.35;
   color: $color-ink;

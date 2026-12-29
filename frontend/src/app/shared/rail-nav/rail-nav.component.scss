@@ -60,13 +60,13 @@
   line-height: 1.4;
 
   strong {
-    font-size: 15px;
+    font-size: $fs-base;
     font-weight: 700;
     color: $color-ink;
   }
 
   span {
-    font-size: 12px;
+    font-size: $fs-xs;
     color: $color-sage;
   }
 }
@@ -119,7 +119,7 @@
   @include mobile {
     flex-direction: column;
     gap: 2px;
-    font-size: 11px;
+    font-size: $fs-xs;
     padding: 6px 10px;
     white-space: nowrap;
   }

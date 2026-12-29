@@ -41,12 +41,13 @@ $color-danger-bg:  #FBE9E7;
 $color-stamp:      #C0392B;
 
 // ---- Typography ----
-// Display: Readex Pro, a geometric Arabic-script face with even strokes,
-// the role Cal Sans plays for Cal.com. Text: Vazirmatn, built for Persian
-// UI at small sizes. Persian is never letter-spaced.
-$font-display: 'Readex Pro', 'Vazirmatn', Tahoma, sans-serif;
-$font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // tabular figures
+// One family everywhere: Vazirmatn, the standard open Persian UI face
+// (drawn for Persian, with Persian digits, by Saber Rastikerdar). Headings
+// differ only by size and weight, so every screen reads as one system.
+$font-stack:   'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+$font-display: $font-stack;
+$font-body:    $font-stack;
+$font-mono:    $font-stack; // used with tabular figures
 
 // Type scale (px / line-height in _typography.scss)
 $fs-xs:   12px;   // caption-sm
@@ -58,7 +59,7 @@ $fs-xl:   22px;   // title-lg
 $fs-2xl:  28px;   // display-sm
 $fs-3xl:  36px;   // display-md
 $fs-4xl:  48px;   // display-lg
-$fs-5xl:  60px;   // display-xl (home hero)
+$fs-5xl:  52px;   // display-xl (home hero)
 
 // ---- Spacing (4px base) ----
 $space-1: 4px;

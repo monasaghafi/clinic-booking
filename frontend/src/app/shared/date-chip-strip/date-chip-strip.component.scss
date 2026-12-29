@@ -32,7 +32,8 @@
 
   .num {
     font-size: $fs-xl;
-    font-weight: 600;
+    font-family: $font-display;
+    font-weight: 700;
     color: $color-ink;
     line-height: 1.2;
   }
@@ -42,8 +43,8 @@
   }
 
   &.active {
-    background: $color-ink;
-    border-color: $color-ink;
+    background: $color-pine;
+    border-color: $color-pine;
 
     .dow,
     .mon,

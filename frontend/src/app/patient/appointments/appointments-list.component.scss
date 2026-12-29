@@ -1,59 +1,25 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 .topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
+  margin-bottom: $space-5;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
-.list {
+.tags {
   display: flex;
-  flex-direction: column;
-  gap: $space-3;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: $space-2;
 }
 
-.appt-row {
-  @include card;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-4;
-}
-
-.appt-left {
-  display: flex;
-  align-items: center;
-  gap: $space-4;
-}
-
-.appt-date {
-  color: $color-sage;
-  font-size: $fs-sm;
-  line-height: 1.5;
-}
-
-.doc-name {
-  @include display-font;
-  font-size: $fs-md;
-}
-
-.doc-spec {
-  color: $color-sage;
-  font-size: $fs-sm;
-}
-
-.appt-right {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
+.btn-primary {
+  @include btn-primary;
 }
 
 .btn-ghost {
@@ -61,16 +27,129 @@
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
+  @include btn-danger;
+}
 
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
+// ---- the next visit, set apart on the tile wall ----
+.next {
+  @include kashi-field(64%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $space-5;
+  padding: $space-6 $space-7;
+  border-radius: $radius-xl;
+
+  h3 {
+    @include title-sm;
+    color: $color-firuzeh-bright;
+  }
+
+  .btn-primary {
+    background: $color-white;
+    border-color: $color-white;
+    color: $color-pine;
+  }
+
+  :focus-visible {
+    outline-color: $color-white;
+  }
+
+  @include mobile {
+    padding: $space-5;
   }
 }
 
-.vt-tag {
-  margin-top: $space-2;
+.next-when {
+  font-family: $font-display;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  @include mobile {
+    font-size: 25px;
+  }
+}
+
+.next-who {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.next-actions,
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.group {
+  @include title-md;
+  margin: $space-7 0 $space-3;
+}
+
+.list {
+  display: grid;
+  gap: $space-3;
+}
+
+.appt-row {
+  @include card;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $space-5;
+  padding: $space-5 $space-6;
+
+  @include mobile {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: start;
+    gap: $space-3 $space-4;
+    padding: $space-4;
+
+    .acts {
+      grid-column: 1 / -1;
+
+      &:not(:has(button)) {
+        display: none;
+      }
+
+      > * {
+        flex: 1;
+        min-height: 44px;
+      }
+    }
+  }
+}
+
+.when,
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  > span {
+    font-size: $fs-sm;
+    color: $color-sage;
+  }
+}
+
+.when b {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.who strong {
+  font-size: $fs-md;
+  font-weight: 700;
+}
+
+.empty {
+  @include card;
+  display: grid;
+  justify-items: start;
+  gap: $space-4;
 }

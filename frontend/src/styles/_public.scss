@@ -7,6 +7,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 @mixin public-page {
   :host {
@@ -67,37 +68,77 @@
     width: 100%;
   }
 
-  // ---- nav ----
+  // ---- nav: always on lapis, so it joins the field below it ----
   .nav {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid $color-line;
+    background: $color-lapis;
+    color: $color-white;
+
+    .btn-text {
+      color: $color-white;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .btn-primary {
+      background: $color-white;
+      border-color: $color-white;
+      color: $color-pine;
+
+      &:hover {
+        background: $color-primary-tint;
+        border-color: $color-primary-tint;
+      }
+    }
+
+    :focus-visible {
+      outline-color: $color-white;
+    }
   }
 
   .nav-inner {
     display: flex;
     align-items: center;
     gap: $space-7;
-    height: 64px;
+    height: 72px;
+
+    @include mobile {
+      height: 60px;
+      gap: $space-3;
+    }
   }
 
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-family: $font-display;
     font-weight: 700;
-    font-size: $fs-md;
-    color: $color-ink;
+    font-size: 18px;
+    color: inherit;
     text-decoration: none;
+    white-space: nowrap;
+
+    @include mobile {
+      font-size: $fs-base;
+      min-width: 0;
+
+      span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
   }
 
   .brand-mark {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     display: block;
+    flex: none;
   }
 
   .nav-links {
@@ -105,7 +146,7 @@
     gap: $space-1;
 
     a {
-      color: $color-body;
+      color: rgba(255, 255, 255, 0.86);
       text-decoration: none;
       font-size: $fs-base;
       font-weight: 500;
@@ -113,8 +154,8 @@
       border-radius: $radius-sm;
 
       &:hover {
-        background: $color-bone;
-        color: $color-ink;
+        background: rgba(255, 255, 255, 0.12);
+        color: $color-white;
       }
     }
 
@@ -128,6 +169,64 @@
     display: flex;
     align-items: center;
     gap: $space-2;
+
+    @include mobile {
+      flex: none;
+      gap: 0;
+
+      > * {
+        padding-inline: 12px;
+        min-height: 38px;
+      }
+    }
+  }
+
+  // ---- lapis band that opens an inner page ----
+  .band {
+    @include kashi-field(58%);
+    padding: $space-8 0 $space-9;
+
+    @include mobile {
+      padding: $space-6 0 $space-7;
+    }
+
+    .crumb {
+      font-size: $fs-sm;
+      color: rgba(255, 255, 255, 0.72);
+
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          color: $color-white;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    h1 {
+      @include display-font;
+      margin-top: $space-3;
+      font-size: 42px;
+      color: $color-white;
+
+      @include mobile {
+        font-size: 28px;
+      }
+    }
+
+    .lead {
+      margin-top: $space-2;
+      max-width: 56ch;
+      font-size: $fs-md;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    :focus-visible {
+      outline-color: $color-white;
+    }
   }
 
   // ---- sections ----
@@ -139,11 +238,7 @@
     }
 
     &.tint {
-      background:
-        radial-gradient(700px 360px at 100% 0%, rgba(31, 63, 140, 0.08), transparent 70%),
-        radial-gradient(640px 360px at 0% 100%, rgba(103, 65, 201, 0.07), transparent 70%),
-        $color-bone;
-      border-block: 1px solid $color-line;
+      background: $color-bone;
     }
   }
 
@@ -239,15 +334,10 @@
 
   .cta {
     @include well;
-    position: relative;
     overflow: hidden;
     border: 0;
-    color: $color-white;
-    background:
-      radial-gradient(460px 260px at 8% 120%, rgba(45, 212, 191, 0.35), transparent 70%),
-      radial-gradient(380px 240px at 100% -20%, rgba(255, 255, 255, 0.16), transparent 70%),
-      linear-gradient(120deg, #1F3F8C 0%, #3B4FC4 55%, #6741C9 100%);
-    box-shadow: 0 24px 48px -28px rgba(31, 63, 140, 0.7);
+    border-radius: $radius-xl;
+    @include kashi-field(60%);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -272,11 +362,11 @@
     .btn-primary {
       background: $color-white;
       border-color: $color-white;
-      color: #1F3F8C;
+      color: $color-pine;
 
       &:hover {
-        background: #EEF2FC;
-        border-color: #EEF2FC;
+        background: #E8EEFB;
+        border-color: #E8EEFB;
       }
     }
 
@@ -295,14 +385,6 @@
     }
   }
 
-  // A phrase in the headline picked out in the brand gradient.
-  .grad-text {
-    background: linear-gradient(100deg, #1F3F8C 0%, #4F46E5 50%, #7C3AED 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .cta-actions {
     display: flex;
     gap: $space-3;
@@ -312,12 +394,12 @@
   // ---- footer ----
   .footer {
     background: $color-pine-deep;
-    color: #A3A9B4;
+    color: #A9B6D6;
     padding: $space-10 0 112px;
     font-size: $fs-sm;
 
     a {
-      color: #E4E6EA;
+      color: #E3E9F7;
       text-decoration: none;
 
       &:hover {
@@ -403,35 +485,8 @@
       bottom: 0;
       z-index: 40;
       padding: $space-3 $space-4 calc(#{$space-3} + env(safe-area-inset-bottom));
-      background: rgba(255, 255, 255, 0.96);
+      background: $color-white;
       border-top: 1px solid $color-line;
     }
-  }
-}
-
-// Hero wash shared by both home pages: three soft colour glows, a faint
-// dot grid that fades out, and a hairline under it.
-@mixin hero-gradient {
-  background:
-    radial-gradient(760px 420px at 0% 10%, rgba(103, 65, 201, 0.14), transparent 70%),
-    radial-gradient(820px 460px at 100% 0%, rgba(31, 63, 140, 0.16), transparent 70%),
-    radial-gradient(600px 340px at 55% 100%, rgba(15, 122, 128, 0.10), transparent 70%),
-    linear-gradient(180deg, #F4F6FC 0%, $color-white 100%);
-  border-bottom: 1px solid $color-line;
-
-  // faint dot grid, fading out towards the bottom
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(31, 63, 140, 0.14) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
-    pointer-events: none;
-  }
-
-  > .wrap {
-    position: relative;
   }
 }

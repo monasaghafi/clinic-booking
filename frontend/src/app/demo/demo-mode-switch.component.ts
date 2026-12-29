@@ -9,7 +9,7 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
   standalone: true,
   template: `
     <div class="switch" role="group" aria-label="نوع سایت در نسخه دمو">
-      <span class="label">نسخه دمو · نوع سایت:</span>
+      <span class="label">نوع سایت در دمو:</span>
       <button type="button" [class.on]="!clinic.isSingleDoctor()" [disabled]="busy()" (click)="pick('multi_doctor')">
         کلینیک چند پزشکی
       </button>
@@ -30,8 +30,8 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
         align-items: center;
         gap: 4px;
         padding: 6px;
-        border-radius: 100px;
-        background: #1e2329;
+        border-radius: 10px;
+        background: #0c1c4d;
         box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
         font-size: 13px;
         white-space: nowrap;
@@ -42,7 +42,7 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
       }
       button {
         border: 0;
-        border-radius: 100px;
+        border-radius: 10px;
         padding: 8px 14px;
         font: inherit;
         font-weight: 600;
@@ -52,9 +52,12 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
       }
       button.on {
         background: #fff;
-        color: #142a5c;
+        color: #1d3f9e;
       }
       @media (max-width: 560px) {
+        .switch {
+          bottom: 84px;
+        }
         .label {
           display: none;
         }

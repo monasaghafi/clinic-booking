@@ -6,14 +6,13 @@
   max-width: 100%;
 }
 
-// Segmented control: one pill-shaped grey track, the chosen option sits
-// on it as a white pill.
+// Segmented control: one grey track, the chosen option sits on it in white.
 .pills {
   display: inline-flex;
   max-width: 100%;
   gap: 2px;
   padding: 4px;
-  border-radius: $radius-pill;
+  border-radius: $radius-md;
   background: $color-surface;
   overflow-x: auto;
   scrollbar-width: none;

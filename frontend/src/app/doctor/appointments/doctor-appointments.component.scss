@@ -9,11 +9,15 @@
   gap: $space-1;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
 .timeline {
   @include card;
+  padding-block: $space-1;
+
+  @include mobile {
+    padding-inline: $space-4;
+  }
 }

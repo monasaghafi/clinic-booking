@@ -2,51 +2,59 @@
 // Design tokens: the single source of truth for the visual identity.
 // See DESIGN.md at the repo root for how they are meant to be used.
 //
-// Structure borrowed from the Cal.com system in
-// .claude/skills/awesome-design-md (white canvas, one strong primary,
-// light-grey surfaces for grouped content, hierarchical radii, a dark
-// footer that closes long pages). Colour and type are this clinic's own.
+// Star-and-cross tilework on lapis; see _kashi.scss for the pattern.
 // ============================================================
 
 // ---- Colour ----
 // Variable names are kept from the first design so every component picks
 // up the new values: pine = primary, bone = app background, sage = muted
 // text, bronze = money, parchment / primary-tint = selected state.
-$color-ink:          #14171C;  // headings, primary text
-$color-body:         #3A4049;  // long-form body text
-$color-sage:         #6A707A;  // secondary text, labels
-$color-pine:         #1F3F8C;  // primary: buttons, links, focus, selection
-$color-pine-soft:    #18326F;  // primary pressed / hover
-$color-pine-deep:    #11151C;  // dark surface (footer, ticket stub)
-$color-primary-tint: #EBEFF8;  // selected row, active nav, chosen chip
-$color-parchment:    #EBEFF8;
-$color-bronze:       #14171C;  // prices are set in ink, weight 600
+$color-ink:          #0F1B33;  // headings, primary text
+$color-body:         #34415B;  // long-form body text
+$color-sage:         #5C6880;  // secondary text, labels
+$color-pine:         #1D3F9E;  // primary: buttons, links, focus, selection
+$color-pine-soft:    #15307C;  // primary pressed / hover
+$color-pine-deep:    #0C1C4D;  // dark surface (footer, ticket stub)
+$color-primary-tint: #E8EEFB;  // selected row, active nav, chosen chip
+$color-parchment:    #E8EEFB;
+$color-bronze:       #0F1B33;  // prices are set in ink, weight 600
 $color-white:        #FFFFFF;  // canvas
-$color-bone:         #F7F8FA;  // app background, soft surface
-$color-surface:      #F3F4F6;  // grouped content (feature cards, wells)
-$color-canvas:       #F1F3F8;  // signed-in app canvas behind white panels
+$color-bone:         #F5F8FA;  // app background, soft surface
+$color-surface:      #EBF0F4;  // grouped content (feature cards, wells)
+$color-canvas:       #EEF2F5;  // signed-in app canvas behind white panels
 
-$color-line:        #E6E7EA;  // hairline
-$color-line-strong: #D3D5DA;  // input borders
-$color-bronze-soft: rgba(31, 63, 140, 0.20); // focus ring
+$color-line:        #DDE4EB;  // hairline
+$color-line-strong: #C3CDD9;  // input borders
+$color-bronze-soft: rgba(29, 63, 158, 0.22); // focus ring
+
+// ---- Tilework ----
+// One meaning each, on every screen: firuzeh = a free time, lapis = yours
+// or chosen, saffron = now, or waiting for someone.
+$color-lapis:          #122C78;  // large fields: hero, rail, sign-in wall
+$color-firuzeh:        #0B7A80;
+$color-firuzeh-deep:   #075E63;
+$color-firuzeh-tint:   #DDF1F0;
+$color-firuzeh-bright: #4FD1C5;  // on lapis only
+$color-saffron:        #C98A0B;
+$color-saffron-bright: #F2B632;  // on lapis only
 
 // ---- Status ----
 $color-success:    #17784A;
 $color-success-bg: #E5F4EC;
 $color-pending:    #965C00;
 $color-pending-bg: #FBF0DC;
-$color-neutral-bg: #F1F2F4;
+$color-neutral-bg: #E9EDF2;
 $color-danger:     #C0392B;
 $color-danger-bg:  #FBE9E7;
 $color-stamp:      #C0392B;
 
 // ---- Typography ----
-// Display: Readex Pro, a geometric Arabic-script face with even strokes,
-// the role Cal Sans plays for Cal.com. Text: Vazirmatn, built for Persian
-// UI at small sizes. Persian is never letter-spaced.
-$font-display: 'Readex Pro', 'Vazirmatn', Tahoma, sans-serif;
-$font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // tabular figures
+// Display: Kufam, a Kufic face with full Persian letters and digits, drawn
+// on the same square geometry as the tiles. Text: Vazirmatn. Both are served
+// from the site itself (no Google Fonts request). Persian is never letter-spaced.
+$font-display: 'Clinic Figures', 'Kufam Variable', 'Vazirmatn Variable', Tahoma, sans-serif;
+$font-body:    'Vazirmatn Variable', 'Segoe UI', Tahoma, sans-serif;
+$font-mono:    $font-body; // tabular figures
 
 // Type scale (px / line-height in _typography.scss)
 $fs-xs:   12px;   // caption-sm
@@ -76,8 +84,8 @@ $space-section: 96px;
 // ---- Radius (hierarchical) ----
 $radius-xs: 4px;    // tags inside dense tables
 $radius-sm: 8px;    // buttons, inputs, nav items
-$radius-md: 12px;   // cards, panels
-$radius-lg: 12px;
+$radius-md: 10px;   // cards, panels
+$radius-lg: 14px;
 $radius-xl: 16px;   // hero product card, modals
 $radius-pill: 9999px; // segmented control, badges
 // ---- Elevation ----
@@ -92,5 +100,5 @@ $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
 // ---- Layout ----
 $rail-width: 240px;
-$content-max-width: 1120px;
+$content-max-width: 1160px;
 $breakpoint-mobile: 760px;

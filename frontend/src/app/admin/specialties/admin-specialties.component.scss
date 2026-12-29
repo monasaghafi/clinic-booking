@@ -9,8 +9,7 @@
   gap: $space-1;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
@@ -100,6 +99,11 @@ li {
   justify-content: space-between;
   gap: $space-3;
 
+  .row-actions {
+    flex-direction: row;
+    gap: $space-2;
+  }
+
   > div {
     display: flex;
     flex-direction: column;
@@ -151,12 +155,5 @@ li {
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
-
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+  @include btn-danger;
 }

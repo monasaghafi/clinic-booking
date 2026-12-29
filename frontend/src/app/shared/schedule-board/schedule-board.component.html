@@ -1,0 +1,53 @@
+<div class="axis" aria-hidden="true">
+  <div class="track-space">
+    @for (h of axis().hours; track h.offset) {
+      <span class="tick" [style.inset-inline-start.%]="h.offset">{{ h.label }}</span>
+    }
+    @if (nowOffset() !== null) {
+      <span class="now-tag" [style.inset-inline-start.%]="nowOffset()">{{ nowLabel() }}</span>
+    }
+  </div>
+</div>
+
+@for (row of board(); track row.key) {
+  <div class="row">
+    <div class="who">
+      <app-avatar-circle [name]="row.name" [src]="row.photo" [size]="38" />
+      <span>
+        <strong>{{ row.name }}</strong>
+        @if (row.detail) {
+          <small>{{ row.detail }}</small>
+        }
+      </span>
+    </div>
+    <div class="track">
+      @for (h of axis().hours; track h.offset) {
+        <span class="rule" [style.inset-inline-start.%]="h.offset" aria-hidden="true"></span>
+      }
+      @for (tile of row.tiles; track tile.appointment.id) {
+        <button
+          type="button"
+          class="visit"
+          [class]="tile.status"
+          [style.inset-inline-start.%]="tile.offset"
+          [style.width.%]="tile.width"
+          [attr.data-tip]="tile.time + '، ' + tile.who"
+          (click)="picked.emit(tile.appointment)"
+        >
+          <span>{{ tile.time }} {{ tile.who }}</span>
+        </button>
+      } @empty {
+        <span class="none">امروز نوبتی ندارد</span>
+      }
+      @if (nowOffset() !== null) {
+        <span class="now" [style.inset-inline-start.%]="nowOffset()" aria-hidden="true"></span>
+      }
+    </div>
+  </div>
+}
+
+<ul class="legend">
+  <li class="pending">در انتظار تایید</li>
+  <li class="confirmed">تایید شده</li>
+  <li class="completed">انجام شده</li>
+</ul>

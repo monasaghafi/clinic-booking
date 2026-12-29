@@ -1,41 +1,73 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
-// Sign-in / sign-up, after the Cal.com auth screens: logo and title
-// centred above one white card on the soft grey app background.
+// Sign-in and sign-up: the form on the reading side, the tile wall on the other.
 
 :host {
   display: block;
   min-height: 100vh;
-  @include gradient-canvas;
+  background: $color-white;
 }
 
 .login {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: $space-10 $space-4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
 
   @include mobile {
-    padding-top: $space-8;
+    display: block;
   }
 }
 
-.login-left {
+.login-left,
+.login-right {
+  grid-column: 1;
   width: 100%;
-  max-width: 420px;
-  text-align: center;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 $space-5;
+}
+
+.login-left {
+  grid-row: 2;
 
   h1 {
-    @include display-sm;
-    margin-top: $space-6;
+    @include display-font;
+    margin-top: $space-7;
+    font-size: 36px;
+
+    @include mobile {
+      font-size: 28px;
+      margin-top: $space-6;
+    }
   }
 
   .tag {
-    margin-top: $space-2;
+    margin-top: $space-1;
     color: $color-sage;
+  }
+
+  @include mobile {
+    padding-top: $space-6;
+  }
+}
+
+.login-right {
+  grid-row: 3;
+  padding-top: $space-6;
+  padding-bottom: $space-8;
+}
+
+.wall {
+  @include kashi-wall;
+  grid-column: 2;
+  grid-row: 1 / -1;
+
+  @include mobile {
+    height: 64px;
   }
 }
 
@@ -43,29 +75,34 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: $font-display;
   font-weight: 700;
-  font-size: $fs-md;
+  font-size: 18px;
   color: $color-ink;
   text-decoration: none;
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
   }
 }
 
-.login-right {
-  width: 100%;
-  max-width: 420px;
-  margin-top: $space-7;
-}
+// The time picked on a public page, carried through sign-in.
+.picked {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  background: $color-firuzeh-tint;
+  color: $color-firuzeh-deep;
+  font-size: $fs-sm;
 
-.login-card {
-  @include card;
-  padding: $space-7;
-
-  @include mobile {
-    padding: $space-6 $space-5;
+  b {
+    display: block;
+    font-size: $fs-md;
+    color: $color-ink;
   }
 }
 
@@ -94,6 +131,8 @@
 button.btn-primary {
   @include btn-primary;
   width: 100%;
+  min-height: 48px;
+  font-size: $fs-md;
 }
 
 .switch-link {

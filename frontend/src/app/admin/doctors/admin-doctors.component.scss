@@ -5,23 +5,18 @@
 .topline {
   margin-bottom: $space-6;
   display: flex;
-  flex-direction: column;
-  gap: $space-1;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
 .admin-grid {
-  display: flex;
-  gap: $space-6;
-  flex-wrap: wrap;
-
-  @include mobile {
-    flex-direction: column;
-  }
+  display: grid;
+  gap: $space-4;
 }
 
 .card {
@@ -29,19 +24,14 @@
 }
 
 .form-card {
-  flex: 0 0 380px;
   display: flex;
   flex-direction: column;
   gap: $space-4;
-
-  @include mobile {
-    flex: 1 1 auto;
-  }
 }
 
 .list-card {
-  flex: 1;
-  min-width: 280px;
+  min-width: 0;
+  padding-block: $space-2;
 }
 
 h3 {
@@ -93,8 +83,6 @@ h3 {
 ul {
   display: flex;
   flex-direction: column;
-  gap: $space-3;
-  margin-top: $space-3;
 }
 
 li {
@@ -111,6 +99,11 @@ li {
   align-items: center;
   justify-content: space-between;
   gap: $space-3;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
   > div {
     display: flex;
@@ -196,14 +189,7 @@ li {
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
-
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+  @include btn-danger;
 }
 
 .doctor-row > .doctor-ident {
@@ -221,8 +207,16 @@ li {
 
 .doctor-row > .row-actions {
   flex-direction: row;
+  gap: $space-2;
   flex-wrap: wrap;
   justify-content: flex-end;
+
+  @include mobile {
+    button {
+      flex: 1;
+      min-height: 42px;
+    }
+  }
 }
 
 .edit-form app-photo-picker {

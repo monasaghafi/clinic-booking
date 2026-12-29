@@ -6,6 +6,7 @@
       <button
         type="button"
         class="slot text-mono"
+        [attr.aria-pressed]="slot.start === selected()?.start"
         [class.selected]="slot.start === selected()?.start"
         (click)="selectedChange.emit(slot)"
       >

@@ -5,6 +5,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { FaDatePipe } from '../../shared/fa-format';
+import { pickedTimeFrom } from '../picked-time';
 import { ClinicSettingsService } from '../../services/clinic-settings.service';
 
 const HOME_BY_ROLE: Record<string, string[]> = {
@@ -16,7 +18,7 @@ const HOME_BY_ROLE: Record<string, string[]> = {
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, FaDatePipe],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
@@ -26,6 +28,7 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
+  readonly pickedTime = signal(pickedTimeFrom(this.route));
   readonly email = signal('');
   readonly password = signal('');
   readonly submitting = signal(false);

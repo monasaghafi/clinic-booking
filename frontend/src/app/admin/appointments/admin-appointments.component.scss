@@ -9,8 +9,7 @@
   gap: $space-1;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
@@ -22,11 +21,11 @@ app-pill-toggle {
 .list {
   display: flex;
   flex-direction: column;
-  gap: $space-3;
 }
 
 .card {
   @include card;
+  padding-block: $space-1;
 }
 
 .appt-row {
@@ -34,6 +33,17 @@ app-pill-toggle {
   align-items: center;
   justify-content: space-between;
   gap: $space-4;
+  padding: $space-4 0;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  @include mobile {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: $space-2;
+  }
 }
 
 .appt-left {
@@ -46,11 +56,19 @@ app-pill-toggle {
   color: $color-sage;
   font-size: $fs-sm;
   line-height: 1.5;
+  min-width: 110px;
+
+  b {
+    display: block;
+    font-family: $font-display;
+    font-size: 20px;
+    color: $color-ink;
+  }
 }
 
 .patient-name {
-  @include display-font;
   font-size: $fs-md;
+  font-weight: 700;
 }
 
 .doctor-name {

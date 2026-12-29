@@ -1,19 +1,11 @@
 @if (!clinic.isSingleDoctor()) {
-  <a class="back-link" (click)="cancel()">← بازگشت به لیست پزشکان</a>
+  <a class="back-link" role="button" tabindex="0" (click)="cancel()" (keydown.enter)="cancel()">بازگشت به فهرست پزشکان</a>
 }
 
-<div class="booking-doc card">
-  <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="52" />
-  <div>
-    <div class="doc-name">{{ doctor().user.full_name }}</div>
-    <div class="doc-spec">
-      {{ doctor().specialty.name }}
-      @if (!needsService()) { · {{ doctor().visit_duration_minutes | faNum }} دقیقه }
-    </div>
-  </div>
-</div>
-
+<div class="layout">
+<div class="flow">
 @if (needsService()) {
+  <section class="step">
   <h3><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h3>
   <div class="services" role="radiogroup" aria-label="خدمت">
     @for (service of services(); track service.id) {
@@ -37,8 +29,10 @@
       </button>
     }
   </div>
+  </section>
 }
 
+<section class="step">
 <h3><span class="step-no">{{ stepNo(0) }}</span> نوع ویزیت را انتخاب کنید</h3>
 <div class="visit-types" role="radiogroup" aria-label="نوع ویزیت">
   <button
@@ -70,10 +64,14 @@
     </span>
   </button>
 </div>
+</section>
 
+<section class="step">
 <h3><span class="step-no">{{ stepNo(1) }}</span> تاریخ را انتخاب کنید</h3>
 <app-date-chip-strip [dates]="dates" [selected]="selectedDate()" (selectedChange)="pickDate($event)" />
+</section>
 
+<section class="step">
 <h3><span class="step-no">{{ stepNo(2) }}</span> ساعت را انتخاب کنید</h3>
 @if (needsService() && !selectedService()) {
   <p class="text-muted">اول خدمت مورد نظر را انتخاب کنید تا ساعت‌های خالی نمایش داده شود.</p>
@@ -86,8 +84,9 @@
 } @else {
   <app-slot-grid [slots]="slots()" [selected]="selectedSlot()" (selectedChange)="pickSlot($event)" />
 }
+</section>
 
-<div class="reason-box">
+<div class="step reason-box">
   <label for="reason">توضیحات یا علت مراجعه (اختیاری)</label>
   <textarea
     id="reason"
@@ -96,17 +95,38 @@
     (input)="onReasonInput($event)"
   ></textarea>
 </div>
+</div>
 
-<div class="confirm-bar">
-  <p class="summary">
-    @if (selectedSlot(); as slot) {
-      <b>{{ selectedService()?.name ?? 'ویزیت' }}</b> ({{ visitTypeName() }})، {{ slot.start | faDate: 'datetime' }}
-    } @else {
-      هنوز ساعتی انتخاب نشده است.
+<aside class="summary" aria-label="خلاصه نوبت">
+  <div class="booking-doc">
+    <app-avatar-circle [name]="doctor().user.full_name" [src]="doctor().user.avatar_url" [size]="60" />
+    <div>
+      <div class="doc-name">{{ doctor().user.full_name }}</div>
+      <div class="doc-spec">{{ doctor().specialty.name }}</div>
+    </div>
+  </div>
+
+  <dl class="picked">
+    @if (needsService()) {
+      <div><dt>خدمت</dt><dd [class.todo]="!selectedService()">{{ selectedService()?.name ?? 'انتخاب نشده' }}</dd></div>
     }
-  </p>
-  <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
-  <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">
-    ادامه و پرداخت
-  </button>
+    <div><dt>نوع ویزیت</dt><dd>{{ visitTypeName() }}</dd></div>
+    <div class="when">
+      <dt>زمان</dt>
+      @if (selectedSlot(); as slot) {
+        <dd>{{ slot.start | faDate: 'datetime' }}</dd>
+      } @else {
+        <dd class="todo">انتخاب نشده</dd>
+      }
+    </div>
+    @if (!needsService() || selectedService()) {
+      <div class="price"><dt>هزینه</dt><dd>{{ selectedService()?.effective_price ?? doctor().visit_price | faNum }} <small>تومان</small></dd></div>
+    }
+  </dl>
+
+  <div class="confirm-bar">
+    <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">ادامه و پرداخت</button>
+    <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
+  </div>
+</aside>
 </div>

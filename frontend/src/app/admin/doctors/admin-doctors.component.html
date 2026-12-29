@@ -1,8 +1,12 @@
 <div class="topline">
   <h2>پزشکان</h2>
+  <button type="button" [class]="showForm() ? 'btn-ghost' : 'btn-primary'" [attr.aria-expanded]="showForm()" (click)="showForm.set(!showForm())">
+    {{ showForm() ? 'بستن فرم' : 'افزودن پزشک' }}
+  </button>
 </div>
 
 <div class="admin-grid">
+  @if (showForm()) {
   <div class="card form-card">
     <h3>ساخت حساب پزشک جدید</h3>
 
@@ -67,10 +71,9 @@
       {{ saving() ? 'در حال ساخت...' : 'ساخت حساب پزشک' }}
     </button>
   </div>
+  }
 
   <div class="card list-card">
-    <h3>پزشکان ثبت‌شده</h3>
-
     @if (loading()) {
       <p class="text-muted">در حال بارگذاری...</p>
     } @else if (doctors().length === 0) {
@@ -211,8 +214,8 @@
                           } @else {
                             <div class="schedule-row">
                               <span class="text-mono">
-                                {{ dayLabels[schedule.day_of_week] }} — {{ schedule.start_time.slice(0, 5) }} تا
-                                {{ schedule.end_time.slice(0, 5) }}
+                                {{ dayLabels[schedule.day_of_week] }}، {{ schedule.start_time.slice(0, 5) | faDigits }} تا
+                                {{ schedule.end_time.slice(0, 5) | faDigits }}
                               </span>
                               <div class="row-actions">
                                 <button type="button" class="btn-ghost btn-sm" (click)="startEditSchedule(schedule)">

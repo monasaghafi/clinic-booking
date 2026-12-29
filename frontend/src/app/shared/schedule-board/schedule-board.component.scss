@@ -1,0 +1,252 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$who: 210px;
+
+:host {
+  display: block;
+}
+
+.axis,
+.row {
+  display: grid;
+  grid-template-columns: $who minmax(0, 1fr);
+}
+
+.axis .track-space {
+  grid-column: 2;
+  position: relative;
+  height: 30px;
+}
+
+.tick,
+.now-tag {
+  position: absolute;
+  top: 4px;
+  transform: translateX(50%);
+  font-size: $fs-xs;
+  color: $color-sage;
+}
+
+.now-tag {
+  padding: 0 7px;
+  border-radius: 4px;
+  background: $color-saffron-bright;
+  color: $color-ink;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.row {
+  align-items: center;
+  border-top: 1px solid $color-line;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  min-width: 0;
+
+  strong,
+  small {
+    display: block;
+    line-height: 1.5;
+  }
+
+  strong {
+    font-size: $fs-base;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: $fs-xs;
+    color: $color-sage;
+  }
+}
+
+.track {
+  position: relative;
+  height: 40px;
+  border-radius: 4px;
+  background: $color-surface;
+}
+
+.rule {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: rgba(15, 27, 51, 0.08);
+}
+
+.visit {
+  position: absolute;
+  inset-block: 4px;
+  min-width: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 4;
+    bottom: calc(100% + 8px);
+    inset-inline-start: 50%;
+    transform: translateX(50%);
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: $color-ink;
+    color: $color-white;
+    font-size: $fs-xs;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s $ease-standard;
+  }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 3;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.pending {
+  --c: #{$color-saffron};
+}
+
+.confirmed {
+  --c: #{$color-pine};
+}
+
+.completed {
+  --c: #8C9AB0;
+}
+
+.visit {
+  background: var(--c);
+}
+
+.none {
+  position: absolute;
+  z-index: 3;
+  padding: 0 6px;
+  background: $color-surface;
+  inset-inline-start: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $fs-sm;
+  color: $color-sage;
+}
+
+.now {
+  position: absolute;
+  z-index: 2;
+  inset-block: -10px;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: $color-saffron-bright;
+  pointer-events: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-5;
+  margin-top: $space-4;
+  font-size: $fs-sm;
+  color: $color-body;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+
+    &::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--c);
+    }
+  }
+}
+
+// ---- phones: the visits of each row as readable tiles ----
+@include mobile {
+  .axis,
+  .rule,
+  .now {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: $space-3;
+  }
+
+  .track {
+    display: flex;
+    gap: 6px;
+    height: auto;
+    background: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .visit {
+    position: static;
+    flex: none;
+    width: auto !important;
+    min-height: 40px;
+    padding: 0 12px;
+    color: $color-white;
+    font: 600 #{$fs-sm} $font-body;
+
+    span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    &.pending {
+      color: $color-ink;
+      background: $color-saffron-bright;
+    }
+
+    &.completed {
+      color: $color-ink;
+      background: #C9D2DE;
+    }
+  }
+
+  .row:has(.none) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-bottom: 0;
+  }
+
+  .none {
+    position: static;
+    transform: none;
+    background: none;
+  }
+}

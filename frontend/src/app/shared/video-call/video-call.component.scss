@@ -14,8 +14,7 @@
   margin-bottom: $space-5;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 
   .sub {

@@ -11,6 +11,7 @@ import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
+import { FaNumberPipe } from '../shared/fa-format';
 import { bookingUrl } from '../shared/booking-url';
 import { SeoService } from '../seo/seo.service';
 import { doctorPath, specialtyPath } from '../seo/slug';
@@ -28,7 +29,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [DayBoardComponent, PillToggleComponent, RouterLink, PracticeHomeComponent, DemoModeSwitchComponent],
+  imports: [DayBoardComponent, PillToggleComponent, RouterLink, FaNumberPipe, PracticeHomeComponent, DemoModeSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

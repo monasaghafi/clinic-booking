@@ -4,11 +4,12 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" routerLink="/">
-        <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+        <span class="brand-mark"><img src="images/logo-mark-light.svg" alt="" /></span>
         <span>{{ clinic.clinicName() }}</span>
       </a>
       <nav class="nav-links" aria-label="بخش‌های صفحه">
         <a href="javascript:void(0)" (click)="scrollTo('board')">ساعت‌های خالی</a>
+        <a href="javascript:void(0)" (click)="scrollTo('specialties')">تخصص‌ها</a>
         <a href="javascript:void(0)" (click)="scrollTo('how')">مراحل رزرو</a>
         <a href="javascript:void(0)" (click)="scrollTo('faq')">پرسش‌ها</a>
       </nav>
@@ -23,13 +24,13 @@
     <section class="hero" id="board" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-head">
-          <div>
             <h1 id="hero-title">ساعت خالی همه پزشکان، روی یک صفحه</h1>
             <p class="lead">
               روی یک ساعت بزنید تا با همان پزشک و همان ساعت به صفحه رزرو بروید. حضوری یا آنلاین بودن ویزیت
               و نحوه پرداخت را آن‌جا انتخاب می‌کنید.
             </p>
-          </div>
+        </div>
+        <div class="hero-board">
           @if (specialtyOptions().length > 2) {
             <app-pill-toggle
               [options]="specialtyOptions()"
@@ -37,7 +38,6 @@
               (selectedChange)="selectedSpecialty.set($event)"
             />
           }
-        </div>
 
         @if (loading()) {
           <div class="board-wait" aria-busy="true">فهرست پزشکان در حال بارگذاری است…</div>
@@ -47,11 +47,33 @@
           <app-day-board [doctors]="filteredDoctors()" (book)="bookWith($event.doctorId, $event.date, $event.slot)" />
         }
 
+        </div>
         <p class="board-note">
           نام هر پزشک را بزنید تا سابقه، مدت ویزیت و ساعت‌های روزهای دیگرش را ببینید.
         </p>
       </div>
     </section>
+
+    @if (specialtyGroups().length > 1) {
+      <section class="section specialties" id="specialties" aria-labelledby="specialties-title">
+        <div class="wrap">
+          <h2 id="specialties-title">پزشک چه تخصصی می‌خواهید؟</h2>
+          <ul class="wall">
+            @for (g of specialtyGroups(); track g.specialty.id) {
+              <li>
+                <a [routerLink]="specialtyPath(g.specialty)">
+                  <strong>{{ g.specialty.name }}</strong>
+                  @if (g.specialty.description) {
+                    <span>{{ g.specialty.description }}</span>
+                  }
+                  <b>{{ g.doctors.length | faNum }} پزشک</b>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
 
     <section class="section after" id="how" aria-labelledby="how-title">
       <div class="wrap">
@@ -99,7 +121,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+        <span class="brand-mark"><img src="images/logo-mark-light.svg" alt="" /></span>
         <strong>{{ clinic.clinicName() }}</strong>
       </div>
       <div class="footer-cols">

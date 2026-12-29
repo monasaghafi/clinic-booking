@@ -6,7 +6,7 @@
   margin-bottom: $space-6;
 
   h2 {
-    @include display-sm;
+    @include page-title;
   }
 
   .sub {
@@ -42,7 +42,8 @@
 }
 
 .doc-name {
-  @include title-sm;
+  @include display-font;
+  font-size: 18px;
   margin-bottom: 4px;
 }
 
@@ -71,13 +72,13 @@
   dd {
     margin: 2px 0 0;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
 }
 
 .btn-book {
-  @include btn-ghost;
+  @include btn-primary;
   width: 100%;
+  min-height: 44px;
 }
 
 .next {
@@ -86,6 +87,13 @@
   gap: $space-2;
   font-size: $fs-sm;
   color: $color-body;
+  padding: 10px $space-3;
+  border-radius: $radius-sm;
+  background: $color-firuzeh-tint;
+
+  &:has(.off) {
+    background: $color-surface;
+  }
 
   b {
     font-weight: 600;
@@ -96,7 +104,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: $color-success;
+    background: $color-firuzeh;
     flex: none;
 
     &.off {

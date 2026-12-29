@@ -106,6 +106,19 @@
   border-radius: $radius-md;
   background: $color-white;
 
+  @include mobile {
+    flex-wrap: wrap;
+
+    .row-actions {
+      flex: 1 0 100%;
+      justify-content: flex-start;
+    }
+
+    .link {
+      min-height: 40px;
+    }
+  }
+
   &.inactive {
     opacity: 0.6;
   }

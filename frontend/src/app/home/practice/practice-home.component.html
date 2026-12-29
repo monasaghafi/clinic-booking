@@ -1,7 +1,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" routerLink="/">
-      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span class="brand-mark"><img src="images/logo-mark-light.svg" alt="" /></span>
       <span>{{ settings().clinic_name }}</span>
     </a>
     <nav class="nav-links" aria-label="بخش‌های صفحه">
@@ -25,7 +25,7 @@
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="badge">{{ doctor().specialty.name }}</span>
+        <p class="field-line">{{ doctor().specialty.name }}</p>
         <h1>{{ doctor().user.full_name }}</h1>
         @if (settings().tagline) {
           <p class="lead">{{ settings().tagline }}</p>
@@ -138,7 +138,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span class="brand-mark"><img src="images/logo-mark-light.svg" alt="" /></span>
       <strong>{{ settings().clinic_name }}</strong>
     </div>
     <div class="footer-cols">

@@ -4,11 +4,10 @@
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: $space-4;
   padding: $space-2 $space-8;
   min-height: 60px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
+  background: $color-white;
   border-bottom: 1px solid $color-line;
   position: sticky;
   top: 0;
@@ -22,12 +21,18 @@
 
 .crumb {
   font-family: $font-body;
-  font-weight: 500;
+  font-weight: 600;
   font-size: $fs-base;
+  color: $color-ink;
+}
+
+.today {
+  font-size: $fs-sm;
   color: $color-sage;
 }
 
 .topbar-actions {
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: $space-3;

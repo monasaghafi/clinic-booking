@@ -1,5 +1,6 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'kashi' as *;
 
 :host {
   display: contents;
@@ -8,36 +9,62 @@
 .rail {
   position: sticky;
   top: 0;
+  z-index: 20;
+  isolation: isolate;
   height: 100vh;
   width: $rail-width;
   flex-shrink: 0;
-  background: $color-bone;
-  border-inline-end: 1px solid $color-line;
+  background: $color-lapis;
+  color: $color-white;
   display: flex;
   flex-direction: column;
-  padding: $space-5 $space-4;
-  gap: $space-6;
+  padding: $space-5 $space-3;
+  gap: $space-7;
 
+  // the tile wall shows at the foot of the rail
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 300px;
+    background: $kashi-tile center bottom / 192px 192px;
+    mask-image: linear-gradient(to top, #000, transparent);
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  }
+
+  // On phones the rail is a tab bar under the thumb.
   @include mobile {
-    position: sticky;
-    z-index: 20;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
     width: 100%;
     height: auto;
     flex-direction: row;
-    align-items: center;
-    gap: $space-2;
-    padding: $space-2 $space-3;
-    border-inline-end: none;
-    border-bottom: 1px solid $color-line;
+    gap: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     overflow-x: auto;
+    scrollbar-width: none;
+
+    &::before {
+      display: none;
+    }
   }
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: $space-3;
+  gap: 10px;
   padding: 0 $space-2;
+
+  strong {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
 
   @include mobile {
     display: none;
@@ -45,41 +72,20 @@
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: $radius-sm;
-  background: $color-pine;
-  color: $color-white;
-  display: grid;
-  place-items: center;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.4;
-
-  strong {
-    font-size: 15px;
-    font-weight: 700;
-    color: $color-ink;
-  }
-
-  span {
-    font-size: 12px;
-    color: $color-sage;
-  }
+  width: 36px;
+  height: 36px;
+  flex: none;
 }
 
 .rail-nav {
   display: flex;
   flex-direction: column;
-  gap: $space-1;
+  gap: 2px;
   flex: 1;
 
   @include mobile {
+    flex: 1 0 auto;
     flex-direction: row;
-    flex: none;
   }
 }
 
@@ -87,56 +93,59 @@
   display: flex;
   align-items: center;
   gap: $space-3;
+  min-height: 44px;
+  padding: 8px $space-3;
+  border: 0;
+  border-radius: $radius-sm;
   background: none;
-  border: none;
-  color: $color-body;
+  color: rgba(255, 255, 255, 0.82);
   font-family: $font-body;
   font-size: $fs-base;
   font-weight: 500;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
-  padding: 8px $space-3;
-  min-height: 40px;
-  border-radius: $radius-sm;
-  transition: color 0.18s $ease-standard, background 0.18s $ease-standard;
+  transition: color 0.15s $ease-standard, background 0.15s $ease-standard;
 
   &:hover {
-    color: $color-ink;
-    background: rgba(17, 21, 28, 0.04);
+    color: $color-white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:focus-visible {
+    outline-color: $color-white;
+    outline-offset: -2px;
   }
 
   &.active {
-    color: $color-ink;
     background: $color-white;
-    font-weight: 600;
-    box-shadow: 0 0 0 1px $color-line, $shadow-xs;
-
-    app-icon {
-      color: $color-pine;
-    }
+    color: $color-pine;
+    font-weight: 700;
   }
 
   @include mobile {
+    flex: 1 0 68px;
     flex-direction: column;
+    justify-content: center;
     gap: 2px;
+    min-height: 52px;
+    padding: 6px 8px;
     font-size: 11px;
-    padding: 6px 10px;
     white-space: nowrap;
   }
 }
 
+// Sits on the brightest part of the tiles, so it carries its own ground.
 .rail-item.logout {
-  margin-top: auto;
   width: 100%;
-  text-align: start;
+  background: $color-lapis;
 
   &:hover {
-    color: $color-danger;
-    background: $color-danger-bg;
+    background: $color-pine-deep;
   }
 
   @include mobile {
-    margin-top: 0;
     width: auto;
+    background: none;
   }
 }

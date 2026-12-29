@@ -28,10 +28,10 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
         align-items: center;
         gap: 6px;
         padding: 3px 10px;
-        border-radius: 999px;
-        border: 1px solid #d9dde5;
-        background: #f4f5f7;
-        color: #3a4049;
+        border-radius: 6px;
+        border: 1px solid #d5dde6;
+        background: #fff;
+        color: #34415b;
         font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
@@ -40,15 +40,15 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #6a707a;
+        background: #5c6880;
       }
       .vt.online {
-        border-color: #d9d0f6;
-        background: #efeafc;
-        color: #5532b0;
+        border-color: #c9d6f5;
+        background: #e8eefb;
+        color: #1d3f9e;
       }
       .vt.online .vt-dot {
-        background: #6741c9;
+        background: #1d3f9e;
       }
     `
   ]

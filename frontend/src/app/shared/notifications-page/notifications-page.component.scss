@@ -9,8 +9,7 @@
   gap: $space-1;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 

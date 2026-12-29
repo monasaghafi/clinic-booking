@@ -3,6 +3,11 @@
 :host {
   position: fixed;
   bottom: $space-6;
+
+  @media (max-width: $breakpoint-mobile) {
+    bottom: 88px;
+  }
+
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;

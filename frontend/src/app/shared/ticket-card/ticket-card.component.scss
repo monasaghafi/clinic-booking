@@ -1,6 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 .ticket {
   display: flex;
@@ -29,8 +30,6 @@
 .t-label {
   color: $color-sage;
   font-size: $fs-xs;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .ticket-row {
@@ -52,8 +51,8 @@
 .ticket-stub {
   width: 150px;
   flex-shrink: 0;
-  background: $color-parchment;
-  border-right: 1px dashed $color-line-strong;
+  @include kashi-wall;
+  border-right: 2px dashed $color-white;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,7 +63,7 @@
   @include mobile {
     width: auto;
     border-right: none;
-    border-top: 1px dashed $color-line-strong;
+    border-top: 2px dashed $color-white;
     flex-direction: row;
   }
 }
@@ -79,5 +78,8 @@
 
 .ticket-code {
   font-size: $fs-sm;
-  color: $color-bronze;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: $color-pine-deep;
+  color: $color-white;
 }

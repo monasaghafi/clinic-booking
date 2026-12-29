@@ -1,8 +1,9 @@
 import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
-import { FaDatePipe } from '../../shared/fa-format';
-import { Component, inject, signal } from '@angular/core';
+import { FaDatePipe, FaSlotPipe, parseLocal } from '../../shared/fa-format';
+import { Component, computed, inject, signal } from '@angular/core';
 
-import { Router } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { AppointmentsService } from '../../services/appointments.service';
@@ -14,7 +15,7 @@ import { ToastService } from '../../shared/toast/toast.service';
 @Component({
   selector: 'app-appointments-list',
   standalone: true,
-  imports: [StatusTagComponent, FaDatePipe, VisitTypeTagComponent],
+  imports: [StatusTagComponent, FaDatePipe, FaSlotPipe, VisitTypeTagComponent, NgTemplateOutlet, RouterLink],
   templateUrl: './appointments-list.component.html',
   styleUrl: './appointments-list.component.scss'
 })
@@ -28,6 +29,30 @@ export class AppointmentsListComponent {
   readonly cancellingId = signal<number | null>(null);
   readonly appointments = signal<Appointment[]>([]);
   readonly doctorsById = signal<Map<number, Doctor>>(new Map());
+
+  /** Visits still ahead (or under way), soonest first. */
+  private readonly upcoming = computed(() =>
+    this.appointments()
+      .filter((a) => this.isAhead(a))
+      .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at))
+  );
+  readonly next = computed(() => this.upcoming()[0] ?? null);
+  readonly groups = computed(() =>
+    [
+      { title: 'نوبت‌های بعد از آن', items: this.upcoming().slice(1) },
+      {
+        title: 'نوبت‌های گذشته و لغوشده',
+        items: this.appointments()
+          .filter((a) => !this.isAhead(a))
+          .sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at))
+      }
+    ].filter((group) => group.items.length)
+  );
+
+  private isAhead(a: Appointment): boolean {
+    const end = parseLocal(a.scheduled_at).getTime() + a.duration_minutes * 60_000;
+    return (a.status === 'pending' || a.status === 'confirmed') && end > Date.now();
+  }
 
   constructor() {
     this.load();

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { DoctorsService } from '../../services/doctors.service';
 import { ToastService } from '../../shared/toast/toast.service';
+import { FaDigitsPipe } from '../../shared/fa-format';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { Doctor, Schedule } from '../../models/models';
 import { PhotoPickerComponent } from '../../shared/photo-picker/photo-picker.component';
@@ -14,7 +15,7 @@ const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پن
 @Component({
   selector: 'app-doctor-profile',
   standalone: true,
-  imports: [FormsModule, AvatarCircleComponent, PhotoPickerComponent],
+  imports: [FaDigitsPipe, FormsModule, AvatarCircleComponent, PhotoPickerComponent],
   templateUrl: './doctor-profile.component.html',
   styleUrl: './doctor-profile.component.scss'
 })

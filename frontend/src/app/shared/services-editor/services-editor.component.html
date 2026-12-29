@@ -85,7 +85,7 @@
               <div class="desc">{{ service.description }}</div>
             }
             <div class="meta">
-              {{ service.effective_duration | faNum }} دقیقه · {{ service.effective_price | faNum }} تومان
+              {{ service.effective_duration | faNum }} دقیقه، {{ service.effective_price | faNum }} تومان
               @if (service.duration_minutes == null || service.price == null) {
                 <span class="muted">(بخشی از مقادیر پیش‌فرض)</span>
               }

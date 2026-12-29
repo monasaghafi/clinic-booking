@@ -9,8 +9,7 @@
   gap: $space-1;
 
   h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+    @include page-title;
   }
 }
 
@@ -142,12 +141,5 @@ h3 {
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
-
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+  @include btn-danger;
 }

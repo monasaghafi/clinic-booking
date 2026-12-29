@@ -1,22 +1,27 @@
-<section class="welcome">
-  <svg class="welcome-art" viewBox="0 0 320 160" aria-hidden="true">
-    <circle cx="250" cy="30" r="90" fill="rgba(255,255,255,0.07)" />
-    <circle cx="300" cy="140" r="60" fill="rgba(255,255,255,0.06)" />
-    <path d="M0 110h70l16-34 22 62 20-48 12 20h180" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>
-  <div class="welcome-text">
-    <p class="welcome-date">{{ today | faDate: 'weekday' }}</p>
-    <h2>داشبورد کلینیک</h2>
-    @if (stats(); as s) {
-      <p class="welcome-sub">امروز {{ s.appointments_today | faNum }} نوبت ثبت شده و {{ s.pending_appointments | faNum }} نوبت منتظر تایید است.</p>
+<section class="day">
+  <div class="day-head">
+    <div>
+      <h2>{{ today | faDate: 'weekday' }}</h2>
+      @if (stats(); as s) {
+        <p>
+          امروز {{ s.appointments_today | faNum }} نوبت ثبت شده
+          @if (s.pending_appointments) {
+            و {{ s.pending_appointments | faNum }} نوبت منتظر تایید است.
+          } @else {
+            و نوبتی منتظر تایید نیست.
+          }
+        </p>
+      }
+    </div>
+    <a routerLink="/admin/appointments" class="day-btn">همه نوبت‌ها</a>
+  </div>
+  <div class="day-board">
+    @if (rows(); as list) {
+      <app-schedule-board [rows]="list" (picked)="openAppointments()" />
     } @else {
-      <p class="welcome-sub">خلاصه‌ی وضعیت کلینیک</p>
+      <div class="board-wait" aria-busy="true"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
     }
   </div>
-  <a routerLink="/admin/appointments" class="welcome-btn">
-    نوبت‌ها
-    <app-icon name="arrow" />
-  </a>
 </section>
 
 @if (loading()) {
@@ -49,31 +54,27 @@
     }
   </div>
 
-  <div class="revenue-card">
-    <span class="stat-icon tone-green"><app-icon name="wallet" /></span>
-    <div class="revenue-text">
-      <div class="revenue-label">درآمد کل</div>
-      <div class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</div>
-    </div>
-    <div class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></div>
-  </div>
-
-  <h3 class="section-title">دسترسی سریع</h3>
-  <div class="quick-links">
-    <a routerLink="/admin/appointments" class="quick tone-blue">
-      <span class="stat-icon"><app-icon name="appointments" /></span>
-      <span>مشاهده همه‌ی نوبت‌ها</span>
-      <app-icon class="stat-go" name="arrow" />
-    </a>
-    <a routerLink="/admin/doctors" class="quick tone-violet">
-      <span class="stat-icon"><app-icon name="doctors" /></span>
-      <span>مدیریت پزشکان</span>
-      <app-icon class="stat-go" name="arrow" />
-    </a>
-    <a routerLink="/admin/specialties" class="quick tone-amber">
-      <span class="stat-icon"><app-icon name="tag" /></span>
-      <span>مدیریت تخصص‌ها</span>
-      <app-icon class="stat-go" name="arrow" />
-    </a>
+  <div class="lower">
+    <section class="panel">
+      <h3>منتظر تایید</h3>
+      @if (waiting().length) {
+        <ul class="waiting">
+          @for (a of waiting(); track a.id) {
+            <li>
+              <span class="w-date"><b>{{ a.scheduled_at | faDate: 'time' }}</b>{{ a.scheduled_at | faDate: 'short' }}</span>
+              <span class="w-who"><strong>{{ a.patient.full_name }}</strong>{{ doctorName(a) }}</span>
+              <app-visit-type-tag [type]="a.visit_type" />
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-muted">همه نوبت‌ها تایید شده‌اند.</p>
+      }
+    </section>
+    <section class="panel revenue">
+      <h3>درآمد کل</h3>
+      <p class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></p>
+      <p class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</p>
+    </section>
   </div>
 }

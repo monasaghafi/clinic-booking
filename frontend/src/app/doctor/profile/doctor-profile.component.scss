@@ -143,3 +143,8 @@ h3 {
 .btn-danger {
   @include btn-danger;
 }
+
+.wait {
+  display: grid;
+  gap: $space-4;
+}

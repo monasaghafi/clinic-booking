@@ -22,7 +22,8 @@
     </div>
 
     <button type="button" class="btn-primary" [disabled]="saving()" (click)="create()">
-      {{ saving() ? 'در حال ثبت...' : 'ثبت تخصص' }}
+      @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
+              {{ saving() ? 'در حال ثبت…' : 'ثبت تخصص' }}
     </button>
   </div>
 
@@ -30,9 +31,9 @@
     <h3>تخصص‌های موجود</h3>
 
     @if (loading()) {
-      <p class="text-muted">در حال بارگذاری...</p>
+      <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
     } @else if (specialties().length === 0) {
-      <p class="text-muted">هنوز تخصصی ثبت نشده.</p>
+      <app-empty-state class="plain" icon="tag" title="هنوز تخصصی ثبت نشده" />
     } @else {
       <ul>
         @for (specialty of specialties(); track specialty.id) {
@@ -48,14 +49,16 @@
                     [disabled]="savingEdit()"
                     (click)="saveEdit(specialty.id)"
                   >
-                    {{ savingEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                    @if (savingEdit()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ savingEdit() ? 'در حال ذخیره…' : 'ذخیره' }}
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEdit()">انصراف</button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEdit()"><app-icon name="close" [size]="16" />انصراف</button>
                 </div>
               </div>
             } @else {
               <div class="specialty-row">
-                <div>
+                <app-service-icon [name]="specialty.name" [size]="48" />
+                <div class="specialty-text">
                   <span class="specialty-name">{{ specialty.name }}</span>
                   @if (specialty.description) {
                     <span class="specialty-desc">{{ specialty.description }}</span>
@@ -71,15 +74,15 @@
                       [disabled]="deletingId() === specialty.id"
                       (click)="deleteSpecialty(specialty.id)"
                     >
-                      بله، حذف کن
+                      <app-icon name="trash" [size]="16" />بله، حذف کن
                     </button>
-                    <button type="button" class="btn-ghost btn-sm" (click)="cancelDelete()">انصراف</button>
+                    <button type="button" class="btn-ghost btn-sm" (click)="cancelDelete()"><app-icon name="close" [size]="16" />انصراف</button>
                   </div>
                 } @else {
                   <div class="row-actions">
-                    <button type="button" class="btn-ghost btn-sm" (click)="startEdit(specialty)">ویرایش</button>
+                    <button type="button" class="btn-ghost btn-sm" (click)="startEdit(specialty)"><app-icon name="edit" [size]="16" />ویرایش</button>
                     <button type="button" class="btn-ghost btn-sm btn-danger" (click)="confirmDelete(specialty.id)">
-                      حذف
+                      <app-icon name="trash" [size]="16" />حذف
                     </button>
                   </div>
                 }

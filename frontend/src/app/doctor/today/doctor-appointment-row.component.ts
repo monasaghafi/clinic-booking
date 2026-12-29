@@ -5,11 +5,12 @@ import { Component, input, output } from '@angular/core';
 
 import { Appointment } from '../../models/models';
 import { StatusTagComponent } from '../../shared/status-tag/status-tag.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-doctor-appointment-row',
   standalone: true,
-  imports: [StatusTagComponent, FaDatePipe, FaNumberPipe, VisitTypeTagComponent],
+  imports: [StatusTagComponent, FaDatePipe, FaNumberPipe, VisitTypeTagComponent, IconComponent],
   templateUrl: './doctor-appointment-row.component.html',
   styleUrl: './doctor-appointment-row.component.scss'
 })

@@ -1,28 +1,28 @@
-<a class="back-link" (click)="router.navigate(['/patient','doctors', doctor().id])">بازگشت به انتخاب ساعت</a>
+<a class="back-link" (click)="router.navigate(['/patient','doctors', doctor().id])"><app-icon name="back" [size]="17" />بازگشت به انتخاب ساعت</a>
 
 <h2 class="text-display">{{ service() ? 'پرداخت هزینه ' + service()!.name : 'پرداخت هزینه ویزیت' }}</h2>
 
 <div class="pay-summary card">
   <div class="ps-row">
-    <span>پزشک</span>
+    <span><app-icon name="doctors" [size]="18" />پزشک</span>
     <span>{{ doctor().user.full_name }}</span>
   </div>
   @if (service(); as chosen) {
     <div class="ps-row">
-      <span>خدمت</span>
+      <span><app-icon name="services" [size]="18" />خدمت</span>
       <span>{{ chosen.name }} ({{ chosen.effective_duration | faNum }} دقیقه)</span>
     </div>
   }
   <div class="ps-row">
-    <span>نوع ویزیت</span>
+    <span><app-icon name="video" [size]="18" />نوع ویزیت</span>
     <span>{{ visitTypeName() }}</span>
   </div>
   <div class="ps-row">
-    <span>زمان نوبت</span>
+    <span><app-icon name="clock" [size]="18" />زمان نوبت</span>
     <span class="text-mono">{{ slot()?.start | faDate: 'datetime' }}</span>
   </div>
   <div class="ps-row total">
-    <span>مبلغ قابل پرداخت</span>
+    <span><app-icon name="cash" [size]="18" />مبلغ قابل پرداخت</span>
     <span class="text-mono">{{ amount() | faNum }} تومان</span>
   </div>
 </div>
@@ -34,6 +34,7 @@
     [class.selected]="payMethod() === 'online'"
     (click)="selectPayMethod('online')"
   >
+    <span class="po-icon"><app-icon name="card" [size]="24" /></span>
     <div class="po-title">پرداخت آنلاین</div>
     <div class="po-sub">با کارت بانکی؛ نوبت همان لحظه تایید می‌شود</div>
   </button>
@@ -43,6 +44,7 @@
     [class.selected]="payMethod() === 'clinic'"
     (click)="selectPayMethod('clinic')"
   >
+    <span class="po-icon"><app-icon name="clinic" [size]="24" /></span>
     <div class="po-title">پرداخت در کلینیک</div>
     <div class="po-sub">پرداخت هنگام حضور در کلینیک</div>
   </button>
@@ -50,13 +52,21 @@
 
 @if (payMethod() === 'online') {
   <p class="gateway-note">
+    <app-icon name="shield" [size]="22" />
+    <span>
     پس از تایید، به درگاه امن پرداخت منتقل می‌شوید و بعد از پرداخت به همین سایت برمی‌گردید.
     اطلاعات کارت فقط در صفحه درگاه وارد می‌شود.
+    </span>
   </p>
 }
 
 <div class="confirm-bar">
   <button type="button" class="btn-primary" [disabled]="submitting()" (click)="submit()">
+    @if (submitting()) {
+      <span class="star-spin"></span>
+    } @else {
+      <app-icon [name]="payMethod() === 'online' ? 'lock' : 'check'" [size]="20" />
+    }
     {{ submitting() ? 'در حال ثبت...' : payMethod() === 'online' ? 'پرداخت و تایید نهایی' : 'ثبت نوبت (پرداخت در محل)' }}
   </button>
 </div>

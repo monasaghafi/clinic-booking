@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { PaymentsService } from '../../services/payments.service';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 type CallbackState = 'verifying' | 'failed' | 'invalid';
 
@@ -13,6 +14,7 @@ type CallbackState = 'verifying' | 'failed' | 'invalid';
 @Component({
   selector: 'app-payment-callback',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './payment-callback.component.html',
   styleUrl: './payment-callback.component.scss'
 })

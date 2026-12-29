@@ -19,12 +19,12 @@
     </div>
 
     <div class="body">
-      <p class="label">روز</p>
+      <p class="label"><app-icon name="appointments" [size]="17" />روز</p>
       <app-date-chip-strip [dates]="dates" [selected]="date()" (selectedChange)="pickDate($event)" />
 
-      <p class="label">ساعت‌های خالی</p>
+      <p class="label"><app-icon name="clock" [size]="17" />ساعت‌های خالی</p>
       @if (loading()) {
-        <p class="state">در حال خواندن ساعت‌های خالی…</p>
+        <p class="state"><span class="star-spin"></span>در حال خواندن ساعت‌های خالی…</p>
       } @else {
         <app-slot-grid [slots]="slots()" [selected]="selected()" (selectedChange)="selected.set($event)" />
       }
@@ -32,7 +32,7 @@
 
     <div class="foot">
       <span class="hint">{{ selected() ? 'برای ثبت این ساعت وارد حساب‌تان می‌شوید.' : 'یک ساعت انتخاب کنید.' }}</span>
-      <button type="button" class="btn-primary" [disabled]="!selected()" (click)="book.emit({ doctorId: d.id, date: date(), slot: selected()?.start ?? null })">ادامه رزرو</button>
+      <button type="button" class="btn-primary" [disabled]="!selected()" (click)="book.emit({ doctorId: d.id, date: date(), slot: selected()?.start ?? null })">ادامه رزرو<app-icon name="arrow" [size]="17" /></button>
     </div>
   </div>
 }

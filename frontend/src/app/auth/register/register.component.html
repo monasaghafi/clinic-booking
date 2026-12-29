@@ -11,63 +11,82 @@
   <div class="login-right">
     <div class="login-card">
       @if (pickedTime(); as time) {
-        <p class="picked"><span>بعد از ورود با همین ساعت ادامه می‌دهید: <b>{{ time | faDate: 'datetime' }}</b></span></p>
+        <p class="picked"><app-icon name="schedule" [size]="26" /><span>بعد از ورود با همین ساعت ادامه می‌دهید: <b>{{ time | faDate: 'datetime' }}</b></span></p>
       }
 
       <form (ngSubmit)="submit()">
         <div class="field">
           <label for="register-name">نام کامل</label>
-          <input
-            id="register-name"
-            type="text"
-            [ngModel]="fullName()"
-            (ngModelChange)="fullName.set($event)"
-            name="fullName"
-            required
-          />
+          <div class="input-icon">
+            <app-icon name="user" [size]="20" />
+            <input
+              id="register-name"
+              type="text"
+              [ngModel]="fullName()"
+              (ngModelChange)="fullName.set($event)"
+              name="fullName"
+              required
+            />
+          </div>
         </div>
 
         <div class="field">
           <label for="register-email">ایمیل</label>
-          <input
-            id="register-email"
-            type="email"
-            [ngModel]="email()"
-            (ngModelChange)="email.set($event)"
-            name="email"
-            required
-          />
+          <div class="input-icon">
+            <app-icon name="mail" [size]="20" />
+            <input
+              id="register-email"
+              type="email"
+              [ngModel]="email()"
+              (ngModelChange)="email.set($event)"
+              name="email"
+              required
+            />
+          </div>
         </div>
 
         <div class="field">
           <label for="register-phone">تلفن (اختیاری)</label>
-          <input
-            id="register-phone"
-            type="text"
-            [ngModel]="phone()"
-            (ngModelChange)="phone.set($event)"
-            name="phone"
-          />
+          <div class="input-icon">
+            <app-icon name="phone" [size]="20" />
+            <input
+              id="register-phone"
+              type="text"
+              [ngModel]="phone()"
+              (ngModelChange)="phone.set($event)"
+              name="phone"
+            />
+          </div>
         </div>
 
         <div class="field">
           <label for="register-password">رمز عبور</label>
-          <input
-            id="register-password"
-            type="password"
-            [ngModel]="password()"
-            (ngModelChange)="password.set($event)"
-            name="password"
-            required
-          />
+          <div class="input-icon">
+            <app-icon name="lock" [size]="20" />
+            <input
+              id="register-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+              name="password"
+              required
+            />
+            <button type="button" class="peek" [attr.aria-label]="showPassword() ? 'پنهان کردن رمز' : 'نمایش رمز'" (click)="showPassword.set(!showPassword())">
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" />
+            </button>
+          </div>
         </div>
 
         @if (error()) {
-          <p class="error">{{ error() }}</p>
+          <p class="error" role="alert"><app-icon name="warning" [size]="18" />{{ error() }}</p>
         }
 
         <button type="submit" class="btn-primary" [disabled]="submitting()">
-          {{ submitting() ? 'در حال ساخت حساب...' : 'ثبت‌نام' }}
+          @if (submitting()) {
+            <span class="star-spin"></span>در حال ساخت حساب…
+          } @else {
+            <app-icon name="user-plus" [size]="20" />ثبت‌نام
+          }
         </button>
       </form>
 
@@ -77,5 +96,8 @@
     </div>
   </div>
 
-  <div class="wall" aria-hidden="true"></div>
+  <div class="wall" data-lit>
+    <app-wall-light />
+    <img src="images/logo-mark-light.svg" alt="" />
+  </div>
 </div>

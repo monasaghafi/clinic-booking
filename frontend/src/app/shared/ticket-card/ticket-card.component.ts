@@ -1,11 +1,12 @@
 import { FaNumberPipe, FaDatePipe } from '../fa-format';
 import { Component, input } from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
 
 
 @Component({
   selector: 'app-ticket-card',
   standalone: true,
-  imports: [FaNumberPipe, FaDatePipe],
+  imports: [FaNumberPipe, FaDatePipe, IconComponent],
   templateUrl: './ticket-card.component.html',
   styleUrl: './ticket-card.component.scss'
 })

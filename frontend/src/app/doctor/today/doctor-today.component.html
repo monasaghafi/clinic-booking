@@ -8,9 +8,9 @@
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else if (todaysAppointments().length === 0) {
-  <p class="empty">امروز نوبتی ثبت نشده است. نوبت‌های روزهای دیگر را در «همه نوبت‌ها» ببینید.</p>
+  <app-empty-state icon="today" title="امروز نوبتی ثبت نشده است" text="نوبت‌های روزهای دیگر را در «همه نوبت‌ها» ببینید." />
 } @else {
   <div class="strip">
     <app-schedule-board [rows]="boardRows()" (picked)="reveal($event)" />

@@ -11,11 +11,15 @@ import { DoctorsService } from '../../services/doctors.service';
 import { Appointment, Doctor } from '../../models/models';
 import { StatusTagComponent } from '../../shared/status-tag/status-tag.component';
 import { ToastService } from '../../shared/toast/toast.service';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { WallLightComponent } from '../../shared/wall-light/wall-light.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
+import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 
 @Component({
   selector: 'app-appointments-list',
   standalone: true,
-  imports: [StatusTagComponent, FaDatePipe, FaSlotPipe, VisitTypeTagComponent, NgTemplateOutlet, RouterLink],
+  imports: [StatusTagComponent, FaDatePipe, FaSlotPipe, VisitTypeTagComponent, NgTemplateOutlet, RouterLink, IconComponent, WallLightComponent, EmptyStateComponent, AvatarCircleComponent],
   templateUrl: './appointments-list.component.html',
   styleUrl: './appointments-list.component.scss'
 })

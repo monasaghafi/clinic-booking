@@ -1,7 +1,7 @@
 <div class="topline">
   <h2>پزشکان</h2>
   <button type="button" [class]="showForm() ? 'btn-ghost' : 'btn-primary'" [attr.aria-expanded]="showForm()" (click)="showForm.set(!showForm())">
-    {{ showForm() ? 'بستن فرم' : 'افزودن پزشک' }}
+    <app-icon [name]="showForm() ? 'close' : 'user-plus'" [size]="18" />{{ showForm() ? 'بستن فرم' : 'افزودن پزشک' }}
   </button>
 </div>
 
@@ -68,16 +68,17 @@
     </div>
 
     <button type="button" class="btn-primary" [disabled]="saving()" (click)="createDoctor()">
-      {{ saving() ? 'در حال ساخت...' : 'ساخت حساب پزشک' }}
+      @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
+              {{ saving() ? 'در حال ساخت…' : 'ساخت حساب پزشک' }}
     </button>
   </div>
   }
 
   <div class="card list-card">
     @if (loading()) {
-      <p class="text-muted">در حال بارگذاری...</p>
+      <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
     } @else if (doctors().length === 0) {
-      <p class="text-muted">هنوز پزشکی ثبت نشده.</p>
+      <app-empty-state class="plain" icon="doctors" title="هنوز پزشکی ثبت نشده" text="با «افزودن پزشک» اولین حساب را بسازید." />
     } @else {
       <ul>
         @for (doctor of doctors(); track doctor.id) {
@@ -129,9 +130,10 @@
                     [disabled]="savingDoctorEdit()"
                     (click)="saveDoctorEdit(doctor.id)"
                   >
-                    {{ savingDoctorEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                    @if (savingDoctorEdit()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ savingDoctorEdit() ? 'در حال ذخیره…' : 'ذخیره' }}
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditDoctor()">انصراف</button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditDoctor()"><app-icon name="close" [size]="16" />انصراف</button>
                 </div>
               </div>
             } @else {
@@ -140,14 +142,14 @@
                   <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="44" />
                   <div class="ident-text">
                     <span class="doctor-name">{{ doctor.user.full_name }}</span>
-                    <span class="doctor-specialty">{{ doctor.specialty.name }}</span>
+                    <span class="doctor-specialty"><app-icon [name]="icon(doctor.specialty.name)" [size]="15" />{{ doctor.specialty.name }}</span>
                     @if (!doctor.user.is_active) {
                       <span class="inactive-tag">غیرفعال</span>
                     }
                   </div>
                 </div>
                 <div class="row-actions">
-                  <button type="button" class="btn-ghost btn-sm" (click)="startEditDoctor(doctor)">ویرایش</button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="startEditDoctor(doctor)"><app-icon name="edit" [size]="16" />ویرایش</button>
                   <button
                     type="button"
                     class="btn-ghost btn-sm"
@@ -155,10 +157,10 @@
                     [disabled]="togglingActiveId() === doctor.id"
                     (click)="toggleActive(doctor)"
                   >
-                    {{ doctor.user.is_active ? 'غیرفعال‌سازی' : 'فعال‌سازی' }}
+                    <app-icon name="power" [size]="16" />{{ doctor.user.is_active ? 'غیرفعال‌سازی' : 'فعال‌سازی' }}
                   </button>
                   <button type="button" class="btn-ghost btn-sm" (click)="toggleScheduleForm(doctor.id)">
-                    {{ scheduleDoctorId() === doctor.id ? 'بستن برنامه' : 'برنامه کاری' }}
+                    <app-icon name="schedule" [size]="16" />{{ scheduleDoctorId() === doctor.id ? 'بستن برنامه' : 'برنامه کاری' }}
                   </button>
                 </div>
               </div>
@@ -167,7 +169,7 @@
             @if (scheduleDoctorId() === doctor.id) {
               <div class="schedule-panel">
                 @if (loadingSchedules()) {
-                  <p class="text-muted">در حال بارگذاری...</p>
+                  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
                 } @else {
                   @if (schedulesFor(doctor.id).length > 0) {
                     <ul class="schedule-list">
@@ -205,10 +207,11 @@
                                 [disabled]="savingScheduleEdit()"
                                 (click)="saveScheduleEdit(doctor.id, schedule.id)"
                               >
-                                {{ savingScheduleEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                                @if (savingScheduleEdit()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ savingScheduleEdit() ? 'در حال ذخیره…' : 'ذخیره' }}
                               </button>
                               <button type="button" class="btn-ghost btn-sm" (click)="cancelEditSchedule()">
-                                انصراف
+                                <app-icon name="close" [size]="16" />انصراف
                               </button>
                             </div>
                           } @else {
@@ -219,7 +222,7 @@
                               </span>
                               <div class="row-actions">
                                 <button type="button" class="btn-ghost btn-sm" (click)="startEditSchedule(schedule)">
-                                  ویرایش
+                                  <app-icon name="edit" [size]="16" />ویرایش
                                 </button>
                                 <button
                                   type="button"
@@ -227,7 +230,7 @@
                                   [disabled]="deletingScheduleId() === schedule.id"
                                   (click)="deleteSchedule(doctor.id, schedule.id)"
                                 >
-                                  حذف
+                                  <app-icon name="trash" [size]="16" />حذف
                                 </button>
                               </div>
                             </div>
@@ -263,7 +266,8 @@
                     [disabled]="savingSchedule()"
                     (click)="addSchedule(doctor.id)"
                   >
-                    {{ savingSchedule() ? 'در حال ثبت...' : 'افزودن برنامه' }}
+                    @if (savingSchedule()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
+              {{ savingSchedule() ? 'در حال ثبت…' : 'افزودن برنامه' }}
                   </button>
                 </div>
               </div>

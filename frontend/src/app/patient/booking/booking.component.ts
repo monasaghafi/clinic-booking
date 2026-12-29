@@ -13,13 +13,14 @@ import { DateChip, DateChipStripComponent } from '../../shared/date-chip-strip/d
 import { SlotGridComponent } from '../../shared/slot-grid/slot-grid.component';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { upcomingDateChips } from '../../shared/dates';
+import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
 
 const DAYS_AHEAD = 14;
 
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, FaNumberPipe, FaDatePipe, IconComponent],
+  imports: [DateChipStripComponent, SlotGridComponent, AvatarCircleComponent, FaNumberPipe, FaDatePipe, IconComponent, ServiceIconComponent],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.scss'
 })

@@ -6,28 +6,49 @@
   gap: 6px;
 }
 
+.none {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-body;
+}
+
+// the chosen tile is pressed into its place
+@keyframes set {
+  from {
+    scale: 0.88;
+  }
+}
+
 // Same language as the clinic board: a firuzeh tile is a free time, a
 // lapis tile is the one you chose.
 .slot {
   min-height: 46px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: $color-firuzeh-tint;
   color: $color-firuzeh-deep;
   font-family: inherit;
   font-size: $fs-md;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, color 0.15s $ease-standard;
+  transition: background 0.15s $ease-standard, color 0.15s $ease-standard, translate 0.2s $ease-out, box-shadow 0.2s $ease-standard;
 
   &:hover {
     background: $color-firuzeh;
     color: $color-white;
+    translate: 0 -2px;
+    box-shadow: 0 8px 14px -8px rgba(8, 128, 127, 0.8);
   }
 
   &.selected {
     background: $color-pine;
     color: $color-white;
+    box-shadow: $shadow-primary;
+    animation: set 0.35s $ease-spring;
   }
 }

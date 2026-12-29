@@ -3,17 +3,14 @@
 @use 'typography' as *;
 @use 'kashi' as *;
 
-// Each figure gets its own tone: a tinted icon tile and a matching hover edge.
-.tone-blue   { --tone: #1D3F9E; --tone-bg: #E8EEFB; }
-.tone-amber  { --tone: #965C00; --tone-bg: #FBF0DC; }
-.tone-green  { --tone: #17784A; --tone-bg: #E5F4EC; }
-.tone-rose   { --tone: #A8325A; --tone-bg: #FAE9EF; }
-.tone-violet { --tone: #34518F; --tone-bg: #E6EBF5; }
-.tone-teal   { --tone: #0B7A80; --tone-bg: #DDF1F0; }
-
 // ---- today: the board set into a lapis field, as on the public home ----
 .day {
-  @include kashi-field(56%);
+  position: relative;
+  isolation: isolate;
+  background: $lapis-depth;
+  color: $color-white;
+  --fade: 58%;
+  box-shadow: $shadow-float;
   overflow: hidden;
   margin-bottom: $space-5;
   padding: $space-6 $space-3 $space-3;
@@ -107,11 +104,12 @@
 %tile {
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $radius-lg;
-  box-shadow: $shadow-xs;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-card;
   transition:
     border-color 0.18s $ease-standard,
-    box-shadow 0.18s $ease-standard;
+    box-shadow 0.25s $ease-standard,
+    translate 0.25s $ease-out;
 }
 
 %tile-hover {
@@ -120,6 +118,15 @@
   &:hover {
     border-color: var(--tone);
     box-shadow: $shadow-card-hover;
+    translate: 0 -3px;
+
+    .stat-icon {
+      rotate: 45deg;
+
+      app-icon {
+        rotate: -45deg;
+      }
+    }
 
     .stat-go {
       color: var(--tone);
@@ -155,19 +162,11 @@
 }
 
 .stat-icon {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: $radius-md;
-  background: var(--tone-bg);
-  color: var(--tone);
+  @include star-icon(60px);
+  transition: rotate 0.5s $ease-spring;
 
   app-icon {
-    width: 22px;
-    height: 22px;
+    transition: rotate 0.5s $ease-spring;
   }
 }
 
@@ -216,7 +215,15 @@
   padding: $space-5 $space-6;
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-2;
     @include title-md;
+  }
+
+  .h-icon {
+    @include star-icon(40px);
   }
 
   @include mobile {
@@ -256,6 +263,11 @@
 
 .w-date {
   min-width: 64px;
+}
+
+// money sits on a quiet green light of its own
+.revenue {
+  background: radial-gradient(340px 220px at 0 100%, $color-success-bg, transparent 75%), $color-white;
 }
 
 .revenue-value {

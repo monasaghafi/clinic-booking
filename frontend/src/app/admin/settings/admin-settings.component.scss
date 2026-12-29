@@ -54,6 +54,7 @@
   border: 1.5px solid $color-line;
   border-radius: $radius-md;
   cursor: pointer;
+  box-shadow: $shadow-xs;
   transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
 
   &:hover {
@@ -84,6 +85,10 @@
   border-radius: 50%;
   border: 2px solid $color-line-strong;
   background: $color-white;
+}
+
+.mode-icon {
+  color: $color-pine;
 }
 
 .mode-title {

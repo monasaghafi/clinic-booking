@@ -14,14 +14,15 @@
         <a href="javascript:void(0)" (click)="scrollTo('faq')">پرسش‌ها</a>
       </nav>
       <div class="nav-actions">
-        <a routerLink="/login" class="btn-text">ورود</a>
+        <a routerLink="/login" class="btn-text"><app-icon name="login" [size]="18" />ورود</a>
         <a routerLink="/register" class="btn-primary">ساخت حساب</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="board" aria-labelledby="hero-title">
+    <section class="hero" id="board" aria-labelledby="hero-title" data-lit>
+      <div class="field"><app-wall-light /></div>
       <div class="wrap">
         <div class="hero-head">
             <h1 id="hero-title">ساعت خالی همه پزشکان، روی یک صفحه</h1>
@@ -40,15 +41,16 @@
           }
 
         @if (loading()) {
-          <div class="board-wait" aria-busy="true">فهرست پزشکان در حال بارگذاری است…</div>
+          <div class="board-wait" aria-busy="true"><span class="star-spin"></span>فهرست پزشکان در حال بارگذاری است…</div>
         } @else if (filteredDoctors().length === 0) {
-          <p class="state">در این تخصص پزشکی ثبت نشده است.</p>
+          <app-empty-state class="plain" icon="doctors" title="در این تخصص پزشکی ثبت نشده است" />
         } @else {
           <app-day-board [doctors]="filteredDoctors()" (book)="bookWith($event.doctorId, $event.date, $event.slot)" />
         }
 
         </div>
         <p class="board-note">
+          <app-icon name="info" [size]="18" />
           نام هر پزشک را بزنید تا سابقه، مدت ویزیت و ساعت‌های روزهای دیگرش را ببینید.
         </p>
       </div>
@@ -61,12 +63,13 @@
           <ul class="wall">
             @for (g of specialtyGroups(); track g.specialty.id) {
               <li>
-                <a [routerLink]="specialtyPath(g.specialty)">
+                <a [routerLink]="specialtyPath(g.specialty)" [class]="'tone-' + tone(g.specialty.name)">
+                  <app-service-icon [name]="g.specialty.name" [size]="56" />
                   <strong>{{ g.specialty.name }}</strong>
                   @if (g.specialty.description) {
                     <span>{{ g.specialty.description }}</span>
                   }
-                  <b>{{ g.doctors.length | faNum }} پزشک</b>
+                  <b>{{ g.doctors.length | faNum }} پزشک<app-icon name="arrow" [size]="18" /></b>
                 </a>
               </li>
             }
@@ -81,6 +84,7 @@
         <ol class="steps">
           @for (step of steps; track step.title) {
             <li>
+              <span class="star"><app-icon [name]="step.icon" [size]="30" /></span>
               <h3>{{ step.title }}</h3>
               <p>{{ step.text }}</p>
             </li>
@@ -97,8 +101,8 @@
           <div class="account">
             <p>برای رزرو نوبت به یک حساب نیاز دارید. نوبت‌ها، رسید پرداخت و پرونده پزشکی‌تان آن‌جا می‌ماند.</p>
             <div class="account-actions">
-              <a routerLink="/register" class="btn-primary">ساخت حساب</a>
-              <a routerLink="/login" class="btn-secondary">ورود</a>
+              <a routerLink="/register" class="btn-primary"><app-icon name="user-plus" [size]="18" />ساخت حساب</a>
+              <a routerLink="/login" class="btn-secondary"><app-icon name="login" [size]="18" />ورود</a>
             </div>
           </div>
         </div>
@@ -115,7 +119,7 @@
   </main>
 
   <div class="mobile-cta">
-    <a href="javascript:void(0)" class="btn-primary lg block" (click)="scrollTo('board')">دیدن ساعت‌های خالی</a>
+    <a href="javascript:void(0)" class="btn-primary lg block" (click)="scrollTo('board')"><app-icon name="schedule" [size]="20" />دیدن ساعت‌های خالی</a>
   </div>
 
   <footer class="footer">
@@ -129,10 +133,10 @@
           <div>
             <h4>تماس</h4>
             @if (clinic.settings().address) {
-              <p>{{ clinic.settings().address }}@if (clinic.settings().city) {، {{ clinic.settings().city }}}</p>
+              <p class="with-icon"><app-icon name="pin" [size]="18" />{{ clinic.settings().address }}@if (clinic.settings().city) {، {{ clinic.settings().city }}}</p>
             }
             @if (clinic.settings().phone) {
-              <p dir="ltr" class="phone">{{ clinic.settings().phone }}</p>
+              <p class="with-icon"><app-icon name="phone" [size]="18" /><span dir="ltr">{{ clinic.settings().phone }}</span></p>
             }
           </div>
         }

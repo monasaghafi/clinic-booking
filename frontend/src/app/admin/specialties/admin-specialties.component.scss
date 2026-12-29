@@ -104,7 +104,8 @@ li {
     gap: $space-2;
   }
 
-  > div {
+  .specialty-text {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -156,4 +157,9 @@ li {
 
 .btn-danger {
   @include btn-danger;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

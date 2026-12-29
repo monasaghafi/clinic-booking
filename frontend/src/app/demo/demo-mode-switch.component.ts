@@ -31,7 +31,7 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
         gap: 4px;
         padding: 6px;
         border-radius: 10px;
-        background: #0c1c4d;
+        background: #0b1250;
         box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
         font-size: 13px;
         white-space: nowrap;
@@ -52,7 +52,7 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
       }
       button.on {
         background: #fff;
-        color: #1d3f9e;
+        color: #2441c0;
       }
       @media (max-width: 560px) {
         .switch {

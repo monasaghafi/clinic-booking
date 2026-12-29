@@ -6,6 +6,7 @@ import { Appointment } from '../../models/models';
 import { DoctorAppointmentRowComponent } from '../today/doctor-appointment-row.component';
 import { PatientRecordModalComponent } from '../records/patient-record-modal.component';
 import { ToastService } from '../../shared/toast/toast.service';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 interface SelectedPatient {
   patientId: number;
@@ -16,7 +17,7 @@ interface SelectedPatient {
 @Component({
   selector: 'app-doctor-appointments',
   standalone: true,
-  imports: [DoctorAppointmentRowComponent, PatientRecordModalComponent],
+  imports: [DoctorAppointmentRowComponent, PatientRecordModalComponent, EmptyStateComponent],
   templateUrl: './doctor-appointments.component.html',
   styleUrl: './doctor-appointments.component.scss'
 })

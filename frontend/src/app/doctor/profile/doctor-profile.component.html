@@ -3,7 +3,7 @@
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else {
   <div class="profile-grid">
     <div class="profile-avatar-col">
@@ -59,7 +59,8 @@
       </div>
 
       <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
-        {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+        @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ saving() ? 'در حال ذخیره…' : 'ذخیره تغییرات' }}
       </button>
     </div>
   </div>
@@ -68,7 +69,7 @@
     <h3>برنامه‌ی کاری هفتگی</h3>
 
     @if (loadingSchedules()) {
-      <p class="text-muted">در حال بارگذاری...</p>
+      <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
     } @else {
       @if (schedules().length > 0) {
         <ul class="schedule-list">
@@ -106,9 +107,10 @@
                     [disabled]="savingScheduleEdit()"
                     (click)="saveScheduleEdit(schedule.id)"
                   >
-                    {{ savingScheduleEdit() ? 'در حال ذخیره...' : 'ذخیره' }}
+                    @if (savingScheduleEdit()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ savingScheduleEdit() ? 'در حال ذخیره…' : 'ذخیره' }}
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditSchedule()">انصراف</button>
+                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditSchedule()"><app-icon name="close" [size]="16" />انصراف</button>
                 </div>
               } @else {
                 <div class="schedule-row">
@@ -118,7 +120,7 @@
                   </span>
                   <div class="row-actions">
                     <button type="button" class="btn-ghost btn-sm" (click)="startEditSchedule(schedule)">
-                      ویرایش
+                      <app-icon name="edit" [size]="16" />ویرایش
                     </button>
                     <button
                       type="button"
@@ -126,7 +128,7 @@
                       [disabled]="deletingScheduleId() === schedule.id"
                       (click)="deleteSchedule(schedule.id)"
                     >
-                      حذف
+                      <app-icon name="trash" [size]="16" />حذف
                     </button>
                   </div>
                 </div>
@@ -157,7 +159,8 @@
         <input type="time" [ngModel]="scheduleEnd()" (ngModelChange)="scheduleEnd.set($event)" />
       </div>
       <button type="button" class="btn-primary btn-sm" [disabled]="savingSchedule()" (click)="addSchedule()">
-        {{ savingSchedule() ? 'در حال ثبت...' : 'افزودن برنامه' }}
+        @if (savingSchedule()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
+              {{ savingSchedule() ? 'در حال ثبت…' : 'افزودن برنامه' }}
       </button>
     </div>
   </div>

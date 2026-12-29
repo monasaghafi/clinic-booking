@@ -1,6 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 :host {
   display: block;
@@ -36,15 +37,16 @@
 .video-tile {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: $color-pine;
-  border-radius: $radius-lg;
+  background: $lapis-depth;
+  box-shadow: $shadow-float;
+  border-radius: $radius-xl;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 
   &.local {
-    background: $color-sage;
+    background: linear-gradient(#565F96, #2C3468);
   }
 
   video {
@@ -81,8 +83,12 @@
 }
 
 .ctrl-btn {
-  width: 52px;
-  height: 52px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: $color-pine;
+  box-shadow: $shadow-card;
   border-radius: 50%;
   border: none;
   background: $color-white;
@@ -92,7 +98,7 @@
 
   &.off {
     background: $color-neutral-bg;
-    opacity: 0.6;
+    color: $color-danger;
   }
 
   &.end-call {

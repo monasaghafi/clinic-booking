@@ -8,6 +8,7 @@ import { AdminService } from '../../services/admin.service';
 import { Appointment, AppointmentStatus, Doctor } from '../../models/models';
 import { StatusTagComponent } from '../../shared/status-tag/status-tag.component';
 import { PillOption, PillToggleComponent } from '../../shared/pill-toggle/pill-toggle.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 const ALL_STATUSES = 'all' as const;
 type StatusFilter = AppointmentStatus | typeof ALL_STATUSES;
@@ -23,7 +24,7 @@ const STATUS_OPTIONS: PillOption<StatusFilter>[] = [
 @Component({
   selector: 'app-admin-appointments',
   standalone: true,
-  imports: [StatusTagComponent, PillToggleComponent, FaDatePipe, VisitTypeTagComponent],
+  imports: [StatusTagComponent, PillToggleComponent, FaDatePipe, VisitTypeTagComponent, EmptyStateComponent],
   templateUrl: './admin-appointments.component.html',
   styleUrl: './admin-appointments.component.scss'
 })

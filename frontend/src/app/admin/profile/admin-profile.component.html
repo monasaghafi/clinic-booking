@@ -30,7 +30,8 @@
     </div>
 
     <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">
-      {{ saving() ? 'در حال ذخیره...' : 'ذخیره تغییرات' }}
+      @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ saving() ? 'در حال ذخیره…' : 'ذخیره تغییرات' }}
     </button>
   </div>
 </div>

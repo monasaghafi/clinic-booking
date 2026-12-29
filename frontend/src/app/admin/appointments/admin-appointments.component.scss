@@ -82,3 +82,8 @@ app-pill-toggle {
   gap: $space-2;
   flex-wrap: wrap;
 }
+
+.wait {
+  display: grid;
+  gap: $space-4;
+}

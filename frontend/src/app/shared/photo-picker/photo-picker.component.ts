@@ -1,6 +1,7 @@
 import { Component, input, output, signal } from '@angular/core';
 
 import { AvatarCircleComponent } from '../avatar-circle/avatar-circle.component';
+import { IconComponent } from '../icon/icon.component';
 
 const OUTPUT_SIZE = 400; // px, square
 const MAX_INPUT_BYTES = 15 * 1024 * 1024;
@@ -13,17 +14,17 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
 @Component({
   selector: 'app-photo-picker',
   standalone: true,
-  imports: [AvatarCircleComponent],
+  imports: [AvatarCircleComponent, IconComponent],
   template: `
     <div class="picker">
       <app-avatar-circle [name]="name()" [src]="value()" [size]="size()" />
       <div class="actions">
         <label class="pick">
-          {{ value() ? 'تغییر عکس' : 'انتخاب عکس' }}
+          <app-icon name="camera" [size]="17" />{{ value() ? 'تغییر عکس' : 'انتخاب عکس' }}
           <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onFile($event)" hidden />
         </label>
         @if (value()) {
-          <button type="button" class="remove" (click)="changed.emit(null)">حذف عکس</button>
+          <button type="button" class="remove" (click)="changed.emit(null)"><app-icon name="trash" [size]="17" />حذف عکس</button>
         }
       </div>
       @if (error()) {
@@ -45,21 +46,24 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
       }
       .pick,
       .remove {
-        border: 1px solid #c4c5be;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #c0c6e2;
         background: #fff;
         border-radius: 10px;
         padding: 6px 12px;
         font: inherit;
         font-size: 13px;
         font-weight: 600;
-        color: #1f3f8c;
+        color: #2441c0;
         cursor: pointer;
       }
       .remove {
-        color: #b0362b;
+        color: #c0341d;
       }
       .error {
-        color: #b0362b;
+        color: #c0341d;
         font-size: 12px;
       }
     `

@@ -1,4 +1,5 @@
-<section class="day">
+<section class="day" data-lit>
+  <app-wall-light />
   <div class="day-head">
     <div>
       <h2>{{ today | faDate: 'weekday' }}</h2>
@@ -13,7 +14,7 @@
         </p>
       }
     </div>
-    <a routerLink="/admin/appointments" class="day-btn">همه نوبت‌ها</a>
+    <a routerLink="/admin/appointments" class="day-btn"><app-icon name="appointments" [size]="18" />همه نوبت‌ها</a>
   </div>
   <div class="day-board">
     @if (rows(); as list) {
@@ -35,7 +36,7 @@
     @for (card of cards(); track card.label) {
       @if (card.link) {
         <a class="stat-card" [class]="'tone-' + card.tone" [routerLink]="card.link">
-          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-icon"><app-icon [name]="card.icon" [size]="26" /></span>
           <span class="stat-body">
             <span class="stat-label">{{ card.label }}</span>
             <span class="stat-value">{{ card.value | faNum }}</span>
@@ -44,7 +45,7 @@
         </a>
       } @else {
         <div class="stat-card static" [class]="'tone-' + card.tone">
-          <span class="stat-icon"><app-icon [name]="card.icon" /></span>
+          <span class="stat-icon"><app-icon [name]="card.icon" [size]="26" /></span>
           <span class="stat-body">
             <span class="stat-label">{{ card.label }}</span>
             <span class="stat-value">{{ card.value | faNum }}</span>
@@ -56,7 +57,7 @@
 
   <div class="lower">
     <section class="panel">
-      <h3>منتظر تایید</h3>
+      <h3 class="tone-saffron"><span class="h-icon"><app-icon name="hourglass" [size]="20" /></span>منتظر تایید</h3>
       @if (waiting().length) {
         <ul class="waiting">
           @for (a of waiting(); track a.id) {
@@ -68,11 +69,11 @@
           }
         </ul>
       } @else {
-        <p class="text-muted">همه نوبت‌ها تایید شده‌اند.</p>
+        <app-empty-state class="plain" icon="verified" title="همه نوبت‌ها تایید شده‌اند" />
       }
     </section>
     <section class="panel revenue">
-      <h3>درآمد کل</h3>
+      <h3 class="tone-pesteh"><span class="h-icon"><app-icon name="wallet" [size]="20" /></span>درآمد کل</h3>
       <p class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></p>
       <p class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</p>
     </section>

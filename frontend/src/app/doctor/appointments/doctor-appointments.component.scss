@@ -21,3 +21,8 @@
     padding-inline: $space-4;
   }
 }
+
+.wait {
+  display: grid;
+  gap: $space-4;
+}

@@ -77,7 +77,7 @@ $who: 210px;
   position: absolute;
   inset-block: 0;
   width: 1px;
-  background: rgba(15, 27, 51, 0.08);
+  background: rgba(23, 36, 126, 0.08);
 }
 
 .visit {
@@ -134,11 +134,17 @@ $who: 210px;
 }
 
 .completed {
-  --c: #8C9AB0;
+  --c: #8E95BA;
 }
 
 .visit {
   background: var(--c);
+  transition: translate 0.18s $ease-out, box-shadow 0.18s $ease-standard;
+
+  &:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 14px -6px var(--c);
+  }
 }
 
 .none {
@@ -235,7 +241,7 @@ $who: 210px;
 
     &.completed {
       color: $color-ink;
-      background: #C9D2DE;
+      background: #CDD1E8;
     }
   }
 

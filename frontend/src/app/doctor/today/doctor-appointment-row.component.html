@@ -28,17 +28,17 @@
 
   <div class="actions">
     @if (appointment().status === 'pending') {
-      <button type="button" class="btn-primary" (click)="confirm.emit()">تایید نوبت</button>
+      <button type="button" class="btn-primary" (click)="confirm.emit()"><app-icon name="check" [size]="18" />تایید نوبت</button>
     }
     @if (appointment().status === 'confirmed') {
       @if (appointment().visit_type === 'online') {
-        <button type="button" class="btn-primary" (click)="startCall.emit()">شروع تماس تصویری</button>
+        <button type="button" class="btn-primary" (click)="startCall.emit()"><app-icon name="video" [size]="18" />شروع تماس تصویری</button>
       }
-      <button type="button" class="btn-ghost" (click)="complete.emit()">پایان ویزیت</button>
+      <button type="button" class="btn-ghost" (click)="complete.emit()"><app-icon name="success" [size]="18" />پایان ویزیت</button>
     }
-    <button type="button" class="btn-ghost" (click)="openRecord.emit()">پرونده بیمار</button>
+    <button type="button" class="btn-ghost" (click)="openRecord.emit()"><app-icon name="records" [size]="18" />پرونده بیمار</button>
     @if (appointment().status === 'pending' || appointment().status === 'confirmed') {
-      <button type="button" class="btn-text btn-danger" (click)="cancel.emit()">لغو نوبت</button>
+      <button type="button" class="btn-text btn-danger" (click)="cancel.emit()"><app-icon name="calendar-x" [size]="18" />لغو نوبت</button>
     }
   </div>
 </div>

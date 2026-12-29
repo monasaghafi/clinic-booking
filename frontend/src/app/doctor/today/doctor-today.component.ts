@@ -9,6 +9,7 @@ import { ScheduleBoardComponent, ScheduleRow } from '../../shared/schedule-board
 import { DoctorAppointmentRowComponent } from './doctor-appointment-row.component';
 import { PatientRecordModalComponent } from '../records/patient-record-modal.component';
 import { ToastService } from '../../shared/toast/toast.service';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 interface SelectedPatient {
   patientId: number;
@@ -29,7 +30,7 @@ function isToday(isoDateTime: string): boolean {
 @Component({
   selector: 'app-doctor-today',
   standalone: true,
-  imports: [ScheduleBoardComponent, FaNumberPipe, DoctorAppointmentRowComponent, PatientRecordModalComponent],
+  imports: [ScheduleBoardComponent, FaNumberPipe, DoctorAppointmentRowComponent, PatientRecordModalComponent, EmptyStateComponent],
   templateUrl: './doctor-today.component.html',
   styleUrl: './doctor-today.component.scss'
 })

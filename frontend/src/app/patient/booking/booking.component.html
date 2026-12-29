@@ -1,5 +1,5 @@
 @if (!clinic.isSingleDoctor()) {
-  <a class="back-link" role="button" tabindex="0" (click)="cancel()" (keydown.enter)="cancel()">بازگشت به فهرست پزشکان</a>
+  <a class="back-link" role="button" tabindex="0" (click)="cancel()" (keydown.enter)="cancel()"><app-icon name="back" [size]="17" />بازگشت به فهرست پزشکان</a>
 }
 
 <div class="layout">
@@ -17,7 +17,7 @@
         [class.selected]="selectedService()?.id === service.id"
         (click)="pickService(service)"
       >
-        <span class="radio" aria-hidden="true"></span>
+        <app-service-icon [name]="service.name" [size]="44" />
         <span class="service-text">
           <span class="service-name">{{ service.name }}</span>
           @if (service.description) {
@@ -26,6 +26,7 @@
         </span>
         <span class="service-dur">{{ service.effective_duration | faNum }} دقیقه</span>
         <span class="service-price">{{ service.effective_price | faNum }} تومان</span>
+        <span class="radio" aria-hidden="true"></span>
       </button>
     }
   </div>
@@ -43,7 +44,7 @@
     [class.selected]="visitType() === 'in_person'"
     (click)="pickVisitType('in_person')"
   >
-    <span class="vt-icon"><app-icon name="pin" /></span>
+    <span class="vt-icon"><app-icon name="clinic" /></span>
     <span class="vt-text">
       <span class="vt-name">حضوری</span>
       <span class="vt-desc">مراجعه به مطب در ساعت نوبت</span>
@@ -57,7 +58,7 @@
     [class.selected]="visitType() === 'online'"
     (click)="pickVisitType('online')"
   >
-    <span class="vt-icon"><app-icon name="phone" /></span>
+    <span class="vt-icon"><app-icon name="video" /></span>
     <span class="vt-text">
       <span class="vt-name">آنلاین</span>
       <span class="vt-desc">تماس تصویری از داخل سایت، از صفحه نوبت‌های من</span>
@@ -87,7 +88,7 @@
 </section>
 
 <div class="step reason-box">
-  <label for="reason">توضیحات یا علت مراجعه (اختیاری)</label>
+  <label for="reason"><app-icon name="message" [size]="18" />توضیحات یا علت مراجعه (اختیاری)</label>
   <textarea
     id="reason"
     rows="3"
@@ -108,11 +109,11 @@
 
   <dl class="picked">
     @if (needsService()) {
-      <div><dt>خدمت</dt><dd [class.todo]="!selectedService()">{{ selectedService()?.name ?? 'انتخاب نشده' }}</dd></div>
+      <div><dt><app-icon name="services" [size]="18" />خدمت</dt><dd [class.todo]="!selectedService()">{{ selectedService()?.name ?? 'انتخاب نشده' }}</dd></div>
     }
-    <div><dt>نوع ویزیت</dt><dd>{{ visitTypeName() }}</dd></div>
+    <div><dt><app-icon name="video" [size]="18" />نوع ویزیت</dt><dd>{{ visitTypeName() }}</dd></div>
     <div class="when">
-      <dt>زمان</dt>
+      <dt><app-icon name="clock" [size]="18" />زمان</dt>
       @if (selectedSlot(); as slot) {
         <dd>{{ slot.start | faDate: 'datetime' }}</dd>
       } @else {
@@ -120,12 +121,12 @@
       }
     </div>
     @if (!needsService() || selectedService()) {
-      <div class="price"><dt>هزینه</dt><dd>{{ selectedService()?.effective_price ?? doctor().visit_price | faNum }} <small>تومان</small></dd></div>
+      <div class="price"><dt><app-icon name="cash" [size]="18" />هزینه</dt><dd>{{ selectedService()?.effective_price ?? doctor().visit_price | faNum }} <small>تومان</small></dd></div>
     }
   </dl>
 
   <div class="confirm-bar">
-    <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()">ادامه و پرداخت</button>
+    <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="goToPayment()"><app-icon name="card" [size]="20" />ادامه و پرداخت</button>
     <button type="button" class="btn-outline-muted" (click)="cancel()">انصراف</button>
   </div>
 </aside>

@@ -26,11 +26,16 @@
 }
 
 .rx {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   color: $color-bronze;
 }
 
 .visibility-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-top: $space-2;
   font-size: $fs-xs;
   color: $color-sage;
@@ -63,4 +68,9 @@ hr {
 .btn-primary {
   @include btn-primary;
   width: 100%;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

@@ -33,6 +33,25 @@
   }
 }
 
+// on phones the time and status go under the message
+@include mobile {
+  .notif-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .notif-meta {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
+
+.n-icon {
+  --tone: #{$color-pine};
+  --tone-bg: #{$color-primary-tint};
+  @include star-icon(44px);
+}
+
 .notif-message {
   flex: 1;
 }
@@ -47,4 +66,9 @@
 .notif-time {
   color: $color-sage;
   font-size: $fs-sm;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

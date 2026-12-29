@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
+import { IconComponent } from '../icon/icon.component';
 import { VisitType } from '../../models/models';
 
 export const VISIT_TYPE_LABEL: Record<VisitType, string> = {
@@ -15,8 +16,9 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
 @Component({
   selector: 'app-visit-type-tag',
   standalone: true,
+  imports: [IconComponent],
   template: `<span class="vt" [class.online]="online()">
-    <span class="vt-dot" aria-hidden="true"></span>{{ label() }}
+    <app-icon [name]="online() ? 'video' : 'clinic'" [size]="15" />{{ label() }}
   </span>`,
   styles: [
     `
@@ -29,26 +31,17 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
         gap: 6px;
         padding: 3px 10px;
         border-radius: 6px;
-        border: 1px solid #d5dde6;
+        border: 1px solid #e1e4f3;
         background: #fff;
-        color: #34415b;
+        color: #363d63;
         font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
       }
-      .vt-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #5c6880;
-      }
       .vt.online {
-        border-color: #c9d6f5;
-        background: #e8eefb;
-        color: #1d3f9e;
-      }
-      .vt.online .vt-dot {
-        background: #1d3f9e;
+        border-color: #c5cff8;
+        background: #e9edfd;
+        color: #2441c0;
       }
     `
   ]

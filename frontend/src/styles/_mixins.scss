@@ -3,6 +3,7 @@
 // button, input or card looks the same everywhere.
 // ============================================================
 @use 'variables' as *;
+@use 'kashi' as *;
 
 @mixin mobile {
   @media (max-width: $breakpoint-mobile) {
@@ -26,7 +27,12 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard, color 0.15s $ease-standard;
+  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard, color 0.15s $ease-standard,
+    box-shadow 0.2s $ease-standard, transform 0.2s $ease-out;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 
   &:disabled {
     cursor: not-allowed;
@@ -38,6 +44,7 @@
   background: $color-pine;
   color: $color-white;
   border: 1px solid $color-pine;
+  box-shadow: $shadow-primary;
 
   &:hover {
     background: $color-pine-soft;
@@ -48,6 +55,7 @@
     background: $color-line;
     border-color: $color-line;
     color: $color-sage;
+    box-shadow: none;
   }
 }
 
@@ -59,8 +67,10 @@
   border: 1px solid $color-line-strong;
   box-shadow: $shadow-xs;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: $color-bone;
+    border-color: $color-pine;
+    color: $color-pine;
   }
 }
 
@@ -73,7 +83,7 @@
 @mixin card {
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $radius-md;
+  border-radius: $radius-xl;
   box-shadow: $shadow-card;
   padding: $space-6;
 }
@@ -105,7 +115,7 @@
 
   &.active {
     background: $color-white;
-    color: $color-ink;
+    color: $color-pine;
     font-weight: 600;
     box-shadow: 0 0 0 1px $color-line, $shadow-xs;
   }
@@ -115,6 +125,7 @@
 @mixin status-tag($bg, $fg) {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   font-size: $fs-xs;
   line-height: 1;
   padding: 6px 9px;
@@ -165,9 +176,74 @@
   font-weight: 600;
 }
 
-// The signed-in canvas: cool mist, so white panels and tiles read clearly.
+// The signed-in canvas: the star outline of the tile wall, drawn faintly at
+// the top of the page and fading out before the content gets dense, with the
+// coloured light of the wall falling in from the far corner.
 @mixin app-canvas {
+  position: relative;
+  isolation: isolate;
   background: $color-canvas;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 460px;
+    z-index: -1;
+    background:
+      radial-gradient(480px 300px at 6% 0, rgba(255, 111, 163, 0.16), transparent 70%),
+      radial-gradient(560px 340px at 34% 0, rgba(69, 218, 203, 0.2), transparent 70%),
+      linear-gradient($color-canvas, $color-canvas);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 460px;
+    z-index: -1;
+    background: var(--kashi-line) 0 0 / 256px 256px;
+    opacity: 0.13;
+    mask-image: linear-gradient(115deg, transparent 45%, #000 100%), linear-gradient(#000, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+}
+
+// A soft public band: lilac-white ground, star outlines fading in from the
+// far side, and a little of the wall's coloured light.
+@mixin star-ground {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(520px 320px at 4% 100%, rgba(255, 193, 69, 0.16), transparent 70%),
+    radial-gradient(620px 380px at 96% 0, rgba(69, 218, 203, 0.18), transparent 70%),
+    $color-bone;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--kashi-line) 0 0 / 256px 256px;
+    opacity: 0.12;
+    mask-image: linear-gradient(to right, #000, transparent 62%);
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 62%);
+    pointer-events: none;
+  }
+}
+
+// An icon on a star tile, in one of the seven colours (see tones in styles.scss).
+@mixin star-icon($size: 48px) {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: $size;
+  height: $size;
+  clip-path: $khatam;
+  background: var(--tone-bg);
+  color: var(--tone);
 }
 
 // Page title row used by every signed-in screen.

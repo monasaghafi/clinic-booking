@@ -2,51 +2,58 @@
 // Design tokens: the single source of truth for the visual identity.
 // See DESIGN.md at the repo root for how they are meant to be used.
 //
-// Star-and-cross tilework on lapis; see _kashi.scss for the pattern.
+// The "haft-rang" (seven-colour) palette of Persian tilework on lapis; see
+// _kashi.scss for the pattern and the light that crosses it.
 // ============================================================
 
 // ---- Colour ----
 // Variable names are kept from the first design so every component picks
 // up the new values: pine = primary, bone = app background, sage = muted
 // text, bronze = money, parchment / primary-tint = selected state.
-$color-ink:          #0F1B33;  // headings, primary text
-$color-body:         #34415B;  // long-form body text
-$color-sage:         #5C6880;  // secondary text, labels
-$color-pine:         #1D3F9E;  // primary: buttons, links, focus, selection
-$color-pine-soft:    #15307C;  // primary pressed / hover
-$color-pine-deep:    #0C1C4D;  // dark surface (footer, ticket stub)
-$color-primary-tint: #E8EEFB;  // selected row, active nav, chosen chip
-$color-parchment:    #E8EEFB;
-$color-bronze:       #0F1B33;  // prices are set in ink, weight 600
+$color-ink:          #10163A;  // headings, primary text
+$color-body:         #363D63;  // long-form body text
+$color-sage:         #5B6289;  // secondary text, labels
+$color-pine:         #2441C0;  // primary: buttons, links, focus, selection
+$color-pine-soft:    #1A2F96;  // primary pressed / hover
+$color-pine-deep:    #0B1250;  // dark surface (footer, ticket stub)
+$color-primary-tint: #E9EDFD;  // selected row, active nav, chosen chip
+$color-parchment:    #E9EDFD;
+$color-bronze:       #10163A;  // prices are set in ink, weight 600
 $color-white:        #FFFFFF;  // canvas
-$color-bone:         #F5F8FA;  // app background, soft surface
-$color-surface:      #EBF0F4;  // grouped content (feature cards, wells)
-$color-canvas:       #EEF2F5;  // signed-in app canvas behind white panels
+$color-bone:         #F7F7FD;  // app background, soft surface
+$color-surface:      #ECEEF9;  // grouped content (feature cards, wells)
+$color-canvas:       #F1F2FB;  // signed-in app canvas behind white panels
 
-$color-line:        #DDE4EB;  // hairline
-$color-line-strong: #C3CDD9;  // input borders
-$color-bronze-soft: rgba(29, 63, 158, 0.22); // focus ring
+$color-line:        #E1E4F3;  // hairline
+$color-line-strong: #C0C6E2;  // input borders
+$color-bronze-soft: rgba(36, 65, 192, 0.24); // focus ring
 
 // ---- Tilework ----
 // One meaning each, on every screen: firuzeh = a free time, lapis = yours
 // or chosen, saffron = now, or waiting for someone.
-$color-lapis:          #122C78;  // large fields: hero, rail, sign-in wall
-$color-firuzeh:        #0B7A80;
-$color-firuzeh-deep:   #075E63;
-$color-firuzeh-tint:   #DDF1F0;
-$color-firuzeh-bright: #4FD1C5;  // on lapis only
+$color-lapis:          #17247E;  // large fields: hero, rail, sign-in wall
+$color-firuzeh:        #08807F;
+$color-firuzeh-deep:   #05605F;
+$color-firuzeh-tint:   #DAF3F0;
+$color-firuzeh-bright: #45DACB;  // on lapis only
 $color-saffron:        #C98A0B;
-$color-saffron-bright: #F2B632;  // on lapis only
+$color-saffron-bright: #FFC145;  // on lapis only
+$color-saffron-tint:   #FDF0D5;
+$color-rose:           #C42E68;  // people and care: patients, heart, warm light
+$color-rose-tint:      #FCE8F0;
+$color-rose-bright:    #FF6FA3;  // on lapis only
+$color-violet:         #6A45C4;
+$color-violet-tint:    #F0EBFC;
 
 // ---- Status ----
-$color-success:    #17784A;
-$color-success-bg: #E5F4EC;
-$color-pending:    #965C00;
-$color-pending-bg: #FBF0DC;
-$color-neutral-bg: #E9EDF2;
-$color-danger:     #C0392B;
-$color-danger-bg:  #FBE9E7;
-$color-stamp:      #C0392B;
+$color-success:    #2A7A3B;
+$color-success-bg: #E4F4E3;
+$color-pending:    #8A5600;
+$color-pending-bg: #FDF0D5;
+$color-neutral-bg: #E8EAF6;
+$color-danger:     #C0341D;
+$color-danger-bg:  #FDEBE6;
+$color-stamp:      #C0341D;
 
 // ---- Typography ----
 // One family for everything: Vazirmatn, the common Persian interface face,
@@ -88,14 +95,19 @@ $radius-lg: 14px;
 $radius-xl: 16px;   // hero product card, modals
 $radius-pill: 9999px; // segmented control, badges
 // ---- Elevation ----
-$shadow-xs: 0 1px 2px rgba(17, 21, 28, 0.05);
-$shadow-card: 0 1px 2px rgba(17, 21, 28, 0.04);
-$shadow-card-hover: 0 1px 2px rgba(17, 21, 28, 0.04), 0 8px 24px -12px rgba(17, 21, 28, 0.18);
-$shadow-float: 0 1px 2px rgba(17, 21, 28, 0.05), 0 24px 48px -20px rgba(17, 21, 28, 0.25);
-$shadow-modal: 0 24px 60px -16px rgba(17, 21, 28, 0.35);
+// Shadows are lapis, never grey, and come in three heights: resting on the
+// page, lifted under the pointer, and floating over other content.
+$shadow-xs: 0 1px 2px rgba(23, 36, 126, 0.07);
+$shadow-card: 0 1px 2px rgba(23, 36, 126, 0.05), 0 6px 16px -8px rgba(23, 36, 126, 0.12);
+$shadow-card-hover: 0 2px 4px rgba(23, 36, 126, 0.05), 0 18px 32px -16px rgba(23, 36, 126, 0.32);
+$shadow-float: 0 2px 6px rgba(11, 18, 80, 0.06), 0 32px 64px -28px rgba(11, 18, 80, 0.45);
+$shadow-modal: 0 4px 12px rgba(11, 18, 80, 0.1), 0 40px 80px -24px rgba(11, 18, 80, 0.55);
+$shadow-primary: 0 1px 2px rgba(23, 36, 126, 0.3), 0 8px 16px -8px rgba(36, 65, 192, 0.65);
 
 // ---- Motion ----
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 
 // ---- Layout ----
 $rail-width: 240px;

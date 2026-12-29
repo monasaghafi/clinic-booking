@@ -16,7 +16,7 @@
     }
   </div>
 } @else if (filteredDoctors().length === 0) {
-  <p class="text-muted">در این تخصص پزشکی ثبت نشده است.</p>
+  <app-empty-state icon="doctors" title="در این تخصص پزشکی ثبت نشده است" />
 } @else {
   <div class="doc-grid">
     @for (doctor of filteredDoctors(); track doctor.id) {
@@ -25,7 +25,7 @@
           <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
           <div>
             <h3 class="doc-name">{{ doctor.user.full_name }}</h3>
-            <span class="badge">{{ doctor.specialty.name }}</span>
+            <span class="badge" [class]="'tone-' + tone(doctor.specialty.name)"><app-icon [name]="icon(doctor.specialty.name)" [size]="15" />{{ doctor.specialty.name }}</span>
           </div>
         </div>
         @if (doctor.bio) {
@@ -33,16 +33,16 @@
         }
         <p class="next">
           @if (nextOf(doctor.id) | async; as next) {
-            <span class="dot"></span>نزدیک‌ترین نوبت: <b>{{ next.start | faSlot }}</b>
+            <app-icon name="schedule" [size]="20" />نزدیک‌ترین نوبت: <b>{{ next.start | faSlot }}</b>
           } @else {
-            <span class="dot off"></span>این هفته نوبت خالی ندارد
+            <app-icon class="off" name="calendar-x" [size]="20" />این هفته نوبت خالی ندارد
           }
         </p>
         <dl class="facts">
-          <div><dt>مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes | faNum }} دقیقه</dd></div>
-          <div><dt>هزینه ویزیت</dt><dd>{{ doctor.visit_price | faNum }} تومان</dd></div>
+          <div><dt><app-icon name="clock" [size]="15" />مدت ویزیت</dt><dd>{{ doctor.visit_duration_minutes | faNum }} دقیقه</dd></div>
+          <div><dt><app-icon name="cash" [size]="15" />هزینه ویزیت</dt><dd>{{ doctor.visit_price | faNum }} تومان</dd></div>
         </dl>
-        <button type="button" class="btn-book" (click)="bookWith(doctor.id)">دیدن ساعت‌های خالی</button>
+        <button type="button" class="btn-book" (click)="bookWith(doctor.id)"><app-icon name="calendar-plus" [size]="18" />دیدن ساعت‌های خالی</button>
       </article>
     }
   </div>

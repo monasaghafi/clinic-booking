@@ -40,3 +40,8 @@
   @include card;
   color: $color-body;
 }
+
+.wait {
+  display: grid;
+  gap: $space-4;
+}

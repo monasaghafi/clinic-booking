@@ -14,7 +14,7 @@
   height: 100vh;
   width: $rail-width;
   flex-shrink: 0;
-  background: $color-lapis;
+  background: linear-gradient(200deg, #2338AE, #{$color-lapis} 38%, #101A66);
   color: $color-white;
   display: flex;
   flex-direction: column;
@@ -107,6 +107,14 @@
   cursor: pointer;
   transition: color 0.15s $ease-standard, background 0.15s $ease-standard;
 
+  app-icon {
+    transition: scale 0.25s $ease-spring;
+  }
+
+  &:hover app-icon {
+    scale: 1.12;
+  }
+
   &:hover {
     color: $color-white;
     background: rgba(255, 255, 255, 0.1);
@@ -121,6 +129,9 @@
     background: $color-white;
     color: $color-pine;
     font-weight: 700;
+    box-shadow: 0 10px 20px -10px rgba(7, 12, 56, 0.8);
+    // on a page change the marker slides to its new place
+    view-transition-name: rail-marker;
   }
 
   @include mobile {
@@ -138,7 +149,7 @@
 // Sits on the brightest part of the tiles, so it carries its own ground.
 .rail-item.logout {
   width: 100%;
-  background: $color-lapis;
+  background: rgba(16, 26, 102, 0.92);
 
   &:hover {
     background: $color-pine-deep;

@@ -7,11 +7,13 @@ import { MedicalRecordsService } from '../../services/medical-records.service';
 import { MedicalRecord, RecordVisibility } from '../../models/models';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { ToastService } from '../../shared/toast/toast.service';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-patient-record-modal',
   standalone: true,
-  imports: [ModalComponent, FormsModule, FaDatePipe],
+  imports: [ModalComponent, FormsModule, FaDatePipe, IconComponent, EmptyStateComponent],
   templateUrl: './patient-record-modal.component.html',
   styleUrl: './patient-record-modal.component.scss'
 })

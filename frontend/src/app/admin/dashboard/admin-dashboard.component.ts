@@ -10,6 +10,8 @@ import { AdminStats, Appointment, Doctor } from '../../models/models';
 import { ScheduleBoardComponent, ScheduleRow } from '../../shared/schedule-board/schedule-board.component';
 import { VisitTypeTagComponent } from '../../shared/visit-type/visit-type-tag.component';
 import { toIsoDate } from '../../shared/dates';
+import { WallLightComponent } from '../../shared/wall-light/wall-light.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 interface StatCard {
   label: string;
@@ -22,7 +24,7 @@ interface StatCard {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, FaNumberPipe, FaDatePipe, IconComponent, ScheduleBoardComponent, VisitTypeTagComponent],
+  imports: [RouterLink, FaNumberPipe, FaDatePipe, IconComponent, ScheduleBoardComponent, VisitTypeTagComponent, WallLightComponent, EmptyStateComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })
@@ -82,12 +84,12 @@ export class AdminDashboardComponent {
     this.adminService.getStats().subscribe((stats) => {
       this.stats.set(stats);
       this.cards.set([
-        { label: 'نوبت‌های امروز', value: stats.appointments_today, icon: 'today', tone: 'blue', link: '/admin/appointments' },
-        { label: 'در انتظار تایید', value: stats.pending_appointments, icon: 'clock', tone: 'amber', link: '/admin/appointments' },
-        { label: 'تایید شده', value: stats.confirmed_appointments, icon: 'check', tone: 'green', link: '/admin/appointments' },
+        { label: 'نوبت‌های امروز', value: stats.appointments_today, icon: 'today', tone: 'lapis', link: '/admin/appointments' },
+        { label: 'در انتظار تایید', value: stats.pending_appointments, icon: 'hourglass', tone: 'saffron', link: '/admin/appointments' },
+        { label: 'تایید شده', value: stats.confirmed_appointments, icon: 'success', tone: 'pesteh', link: '/admin/appointments' },
         { label: 'کل بیماران', value: stats.total_patients, icon: 'users', tone: 'rose' },
         { label: 'کل پزشکان', value: stats.total_doctors, icon: 'doctors', tone: 'violet', link: '/admin/doctors' },
-        { label: 'تخصص‌ها', value: stats.total_specialties, icon: 'tag', tone: 'teal', link: '/admin/specialties' }
+        { label: 'تخصص‌ها', value: stats.total_specialties, icon: 'tag', tone: 'firuzeh', link: '/admin/specialties' }
       ]);
       this.loading.set(false);
     });

@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-admin-profile',
   standalone: true,
-  imports: [FormsModule, AvatarCircleComponent],
+  imports: [FormsModule, AvatarCircleComponent, IconComponent],
   templateUrl: './admin-profile.component.html',
   styleUrl: './admin-profile.component.scss'
 })

@@ -1,15 +1,70 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'kashi' as *;
 
 .ticket-wrap {
   max-width: 640px;
   margin: 0 auto;
 }
 
+// The booking is confirmed: the star turns in and the tick is drawn on it.
+.stamp {
+  @include khatam(84px, linear-gradient(135deg, #12A29C, #{$color-firuzeh-deep}));
+  display: grid;
+  margin: 0 auto $space-4;
+  animation: stamp 0.7s $ease-spring both;
+
+  svg {
+    width: 46px;
+    height: 46px;
+    fill: none;
+    stroke: $color-white;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  path {
+    stroke-dasharray: 1;
+    animation: tick 0.45s 0.45s $ease-out both;
+  }
+}
+
+app-ticket-card {
+  display: block;
+  animation: ticket-out 0.6s 0.25s $ease-out both;
+}
+
+@keyframes stamp {
+  from {
+    rotate: -135deg;
+    scale: 0;
+  }
+}
+
+@keyframes tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+// the slip slides out from under the star, like a printed ticket
+@keyframes ticket-out {
+  from {
+    clip-path: inset(0 -40px 100% -40px);
+    translate: 0 -24px;
+  }
+
+  to {
+    clip-path: inset(0 -40px -80px -40px);
+  }
+}
+
 .eyebrow {
   text-align: center;
-  color: $color-pine;
-  font-weight: 600;
+  color: $color-ink;
+  font-size: $fs-xl;
+  font-weight: 700;
   margin-bottom: $space-5;
 }
 

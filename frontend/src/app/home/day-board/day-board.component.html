@@ -21,7 +21,7 @@
     <div class="axis" aria-hidden="true">
       <div class="axis-label">
         @if (!loading()) {
-          {{ freeCount() | faNum }} ساعت خالی
+          <app-icon name="clock" [size]="16" />{{ freeCount() | faNum }} ساعت خالی
         }
       </div>
       <div class="axis-track">

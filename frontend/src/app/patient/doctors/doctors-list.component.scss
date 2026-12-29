@@ -27,11 +27,12 @@
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+  transition: box-shadow 0.25s $ease-standard, border-color 0.2s $ease-standard, translate 0.25s $ease-out;
 
   &:hover {
     border-color: $color-line-strong;
     box-shadow: $shadow-card-hover;
+    translate: 0 -3px;
   }
 }
 
@@ -48,7 +49,7 @@
 }
 
 .badge {
-  @include status-tag($color-surface, $color-body);
+  @include status-tag(var(--tone-bg), var(--tone));
 }
 
 .doc-bio {
@@ -65,6 +66,9 @@
   border-top: 1px solid $color-line;
 
   dt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: $fs-xs;
     color: $color-sage;
   }
@@ -91,6 +95,14 @@
   border-radius: $radius-sm;
   background: $color-firuzeh-tint;
 
+  app-icon {
+    color: $color-firuzeh;
+
+    &.off {
+      color: $color-sage;
+    }
+  }
+
   &:has(.off) {
     background: $color-surface;
   }
@@ -98,17 +110,5 @@
   b {
     font-weight: 600;
     color: $color-ink;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: $color-firuzeh;
-    flex: none;
-
-    &.off {
-      background: $color-line-strong;
-    }
   }
 }

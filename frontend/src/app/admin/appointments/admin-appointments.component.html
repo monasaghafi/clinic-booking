@@ -9,9 +9,9 @@
 />
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else if (filteredAppointments().length === 0) {
-  <p class="text-muted">نوبتی با این فیلتر پیدا نشد.</p>
+  <app-empty-state icon="calendar-x" title="نوبتی با این فیلتر پیدا نشد" />
 } @else {
   <div class="list card">
     @for (appointment of filteredAppointments(); track appointment.id) {

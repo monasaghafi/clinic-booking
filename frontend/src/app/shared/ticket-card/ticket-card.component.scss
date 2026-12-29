@@ -8,7 +8,7 @@
   background: $color-white;
   border: 1px solid $color-line;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-float;
   overflow: hidden;
 
   @include mobile {
@@ -28,6 +28,9 @@
 }
 
 .t-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: $color-sage;
   font-size: $fs-xs;
 }
@@ -39,6 +42,12 @@
   border-bottom: 1px dashed $color-line;
   color: $color-sage;
 
+  span {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
   span:last-child {
     color: $color-ink;
   }
@@ -49,7 +58,7 @@
 }
 
 .ticket-stub {
-  width: 150px;
+  width: 196px;
   flex-shrink: 0;
   @include kashi-wall;
   border-right: 2px dashed $color-white;

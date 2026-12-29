@@ -13,7 +13,6 @@
 // ---- hero ----
 .hero {
   padding-bottom: $space-7;
-  scroll-margin-top: 72px;
 
   @include mobile {
     padding-bottom: $space-6;
@@ -28,46 +27,29 @@
 .hero {
   position: relative;
   isolation: isolate;
+}
 
-  &::after {
-    content: '';
-    position: absolute;
-    z-index: -2;
-    inset: 0 0 auto;
-    height: 440px;
-    background: $color-lapis;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 auto;
-    height: 440px;
-    background: $kashi-tile 0 0 / 256px 256px;
-    mask-image: linear-gradient(to right, #000 0%, #000 18%, transparent 60%);
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 18%, transparent 60%);
-  }
+.field {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  isolation: isolate;
+  height: 512px;
+  background: $lapis-depth;
+  --fade: 64%;
+  --mask-mobile: linear-gradient(to bottom, transparent 30%, #000 90%);
+  --opacity-mobile: 0.8;
 
   @include mobile {
-    &::after,
-    &::before {
-      height: 400px;
-    }
-
-    &::before {
-      mask-image: linear-gradient(to bottom, transparent 45%, #000 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 100%);
-      opacity: 0.6;
-    }
+    height: 460px;
   }
 }
 
 .hero-head {
-  padding: $space-9 0 $space-7;
+  padding: calc(72px + #{$space-9}) 0 $space-7;
 
   @include mobile {
-    padding: $space-6 $space-4 $space-5;
+    padding: calc(60px + #{$space-6}) $space-4 $space-5;
   }
 }
 
@@ -96,7 +78,7 @@ h1 {
   overflow: hidden;
   background: $color-white;
   border-radius: $radius-xl;
-  box-shadow: 0 0 0 1px $color-line, 0 28px 60px -32px rgba(12, 28, 77, 0.55);
+  box-shadow: 0 0 0 1px $color-line, $shadow-float;
 
   app-pill-toggle {
     padding: $space-5 $space-5 $space-2;
@@ -120,7 +102,21 @@ h1 {
   font-size: $fs-sm;
 }
 
+.board-wait {
+  align-content: center;
+  gap: $space-3;
+
+  .star-spin {
+    width: 34px;
+    height: 34px;
+    color: $color-firuzeh;
+  }
+}
+
 .board-note {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   margin-top: $space-4;
   font-size: $fs-sm;
   color: $color-sage;
@@ -131,37 +127,48 @@ h1 {
 }
 
 // ---- specialties: a wall of tiles, set edge to edge with a thin grout ----
+.specialties {
+  @include star-ground;
+}
+
 .specialties h2 {
   margin-bottom: $space-6;
 }
 
 .wall {
+  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 3px;
-  padding: 3px;
-  border-radius: $radius-md;
+  gap: 1px;
+  border-radius: $radius-xl;
   background: $color-line;
+  box-shadow: 0 0 0 1px $color-line, $shadow-float;
 
   a {
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: 188px;
-    padding: $space-5;
+    min-height: 236px;
+    padding: $space-6 $space-5 $space-5;
     background: $color-white;
     color: $color-body;
     text-decoration: none;
     font-size: $fs-sm;
-    transition: background 0.18s $ease-standard, color 0.18s $ease-standard;
+    transition: background 0.25s $ease-standard, color 0.25s $ease-standard;
+
+    app-service-icon {
+      align-self: flex-start;
+      margin-bottom: $space-4;
+      transition: rotate 0.5s $ease-spring;
+    }
   }
 
   li:first-child a {
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 $radius-xl $radius-xl 0;
   }
 
   li:last-child a {
-    border-radius: 8px 0 0 8px;
+    border-radius: $radius-xl 0 0 $radius-xl;
   }
 
   strong {
@@ -171,19 +178,40 @@ h1 {
   }
 
   b {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-top: auto;
+    padding-top: $space-4;
     font-weight: 600;
-    color: $color-firuzeh-deep;
+    color: var(--tone);
+
+    app-icon {
+      transition: translate 0.25s $ease-out;
+    }
   }
 
   a:hover,
   a:focus-visible {
-    background: $color-firuzeh;
-    color: rgba(255, 255, 255, 0.9);
+    background: var(--tone);
+    color: rgba(255, 255, 255, 0.92);
 
     strong,
     b {
       color: $color-white;
+    }
+
+    // the star turns one point, as the light on the hero wall does
+    app-service-icon {
+      rotate: 45deg;
+
+      ::ng-deep app-icon {
+        rotate: -45deg;
+      }
+    }
+
+    b app-icon {
+      translate: -4px 0;
     }
   }
 
@@ -191,7 +219,7 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     a {
-      min-height: 132px;
+      min-height: 176px;
       padding: $space-4;
     }
 
@@ -209,7 +237,7 @@ h1 {
       grid-column: 1 / -1;
 
       a {
-        min-height: 104px;
+        min-height: 150px;
       }
     }
   }
@@ -217,7 +245,7 @@ h1 {
 
 // ---- after picking a time: a real sequence, so it is numbered ----
 .after {
-  background: $color-bone;
+  background: $color-white;
 
   h2 {
     margin-bottom: $space-8;
@@ -234,21 +262,40 @@ h1 {
     counter-increment: step;
     padding-inline-end: $space-8;
 
+    // the number sits on the shoulder of its star
     &::before {
       content: counter(step, persian);
-      @include khatam(48px);
-      font-size: $fs-xl;
+      position: absolute;
+      z-index: 1;
+      top: -2px;
+      inset-inline-start: 50px;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: $color-saffron-bright;
+      box-shadow: 0 0 0 3px $color-white;
+      font-size: $fs-sm;
+      font-weight: 700;
+      line-height: 1;
     }
 
     // the line that runs on to the next star
     &:not(:last-child)::after {
       content: '';
       position: absolute;
-      top: 23px;
-      inset-inline: 60px 12px;
+      top: 35px;
+      inset-inline: 92px 16px;
       height: 2px;
-      background: $color-line-strong;
+      border-radius: 2px;
+      background: linear-gradient(to left, $color-pine, $color-firuzeh);
+      transform-origin: right;
     }
+  }
+
+  .star {
+    @include khatam(72px, linear-gradient(135deg, #3E5BE0, #{$color-lapis}));
   }
 
   h3 {
@@ -268,20 +315,22 @@ h1 {
 
     li {
       display: grid;
-      grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-columns: 72px minmax(0, 1fr);
       column-gap: $space-4;
       padding: 0 0 $space-7;
 
-      &::before {
+      .star {
         grid-row: 1 / 3;
       }
 
       &:not(:last-child)::after {
-        top: 54px;
-        bottom: 6px;
-        inset-inline: 23px auto;
+        top: 80px;
+        bottom: 8px;
+        inset-inline: 35px auto;
         width: 2px;
         height: auto;
+        background: linear-gradient($color-pine, $color-firuzeh);
+        transform-origin: top;
       }
     }
 
@@ -293,9 +342,8 @@ h1 {
 
 // ---- FAQ column with the account prompt beneath its intro ----
 .account {
-  margin-top: $space-8;
-  padding-top: $space-5;
-  border-top: 1px solid $color-line;
+  @include card;
+  margin-top: $space-7;
 
   p {
     color: $color-body;
@@ -308,4 +356,52 @@ h1 {
   display: flex;
   gap: $space-2;
   margin-top: $space-4;
+}
+
+// The steps draw themselves in order as they scroll into view: a star turns
+// into place, then its line runs on to the next one.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps {
+      view-timeline: --steps block;
+    }
+
+    .steps li {
+      @for $i from 1 through 3 {
+        &:nth-child(#{$i}) .star {
+          animation: star-in linear both;
+          animation-timeline: --steps;
+          animation-range: cover #{$i * 9%} cover #{$i * 9% + 12%};
+        }
+
+        &:nth-child(#{$i})::after {
+          animation: line-in linear both;
+          animation-timeline: --steps;
+          animation-range: cover #{$i * 9% + 8%} cover #{$i * 9% + 18%};
+        }
+      }
+    }
+  }
+}
+
+@keyframes star-in {
+  from {
+    rotate: -90deg;
+    scale: 0.5;
+    opacity: 0.2;
+  }
+}
+
+@keyframes line-in {
+  from {
+    scale: 0 1;
+  }
+}
+
+@include mobile {
+  @keyframes line-in {
+    from {
+      scale: 1 0;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 .topline {
   margin-bottom: $space-5;
@@ -16,12 +17,12 @@
   flex-direction: column;
   gap: $space-4;
   position: relative;
-  padding-inline-start: $space-6;
+  padding-inline-start: 56px;
 
   &::before {
     content: '';
     position: absolute;
-    inset-inline-start: 7px;
+    inset-inline-start: 19px;
     top: 8px;
     bottom: 8px;
     width: 2px;
@@ -37,13 +38,9 @@
 
 .record-dot {
   position: absolute;
-  inset-inline-start: calc(-1 * #{$space-6} + 1px);
-  top: 26px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: $color-white;
-  border: 3px solid $color-pine;
+  inset-inline-start: -56px;
+  top: 18px;
+  @include khatam(40px);
 }
 
 .record-body {
@@ -65,10 +62,17 @@
 }
 
 .rx {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
   padding: 8px 14px;
   border-radius: $radius-sm;
   background: $color-primary-tint;
   color: $color-pine-deep;
   font-weight: 600;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

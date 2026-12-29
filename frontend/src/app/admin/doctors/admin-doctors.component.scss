@@ -117,6 +117,9 @@ li {
 }
 
 .doctor-specialty {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: $color-sage;
   font-size: $fs-sm;
 }
@@ -222,4 +225,9 @@ li {
 .edit-form app-photo-picker {
   display: block;
   margin-bottom: $space-4;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

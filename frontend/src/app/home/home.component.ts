@@ -11,12 +11,16 @@ import { ClinicSettingsService } from '../services/clinic-settings.service';
 import { PracticeHomeComponent } from './practice/practice-home.component';
 import { DemoModeSwitchComponent } from '../demo/demo-mode-switch.component';
 import { environment } from '../../environments/environment';
+import { ServiceIconComponent, serviceTone } from '../shared/service-icon/service-icon.component';
 import { FaNumberPipe } from '../shared/fa-format';
 import { bookingUrl } from '../shared/booking-url';
 import { SeoService } from '../seo/seo.service';
 import { doctorPath, specialtyPath } from '../seo/slug';
 import { clinicSchema, faqSchema } from '../seo/structured-data';
 import { groupBySpecialty } from '../specialties/specialty-page.component';
+import { IconComponent } from '../shared/icon/icon.component';
+import { WallLightComponent } from '../shared/wall-light/wall-light.component';
+import { EmptyStateComponent } from '../shared/empty-state/empty-state.component';
 
 const ALL_SPECIALTIES = -1;
 
@@ -29,7 +33,7 @@ const HOME_BY_ROLE: Record<string, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [DayBoardComponent, PillToggleComponent, RouterLink, FaNumberPipe, PracticeHomeComponent, DemoModeSwitchComponent],
+  imports: [DayBoardComponent, PillToggleComponent, RouterLink, FaNumberPipe, PracticeHomeComponent, DemoModeSwitchComponent, IconComponent, ServiceIconComponent, WallLightComponent, EmptyStateComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -58,9 +62,9 @@ export class HomeComponent {
   }
 
   readonly steps = [
-    { title: 'وارد حساب شوید', text: 'اگر حساب ندارید با ایمیل و شماره موبایل یکی بسازید. ساعتی که زده‌اید سر جایش می‌ماند.' },
-    { title: 'حضوری یا آنلاین', text: 'ویزیت حضوری در کلینیک است. برای ویزیت آنلاین، سر ساعت در حساب‌تان دکمه تماس تصویری می‌آید.' },
-    { title: 'پرداخت', text: 'پرداخت آنلاین نوبت را همان لحظه تایید می‌کند. می‌توانید هزینه را روز ویزیت در کلینیک هم بپردازید.' }
+    { icon: 'profile' as const, title: 'وارد حساب شوید', text: 'اگر حساب ندارید با ایمیل و شماره موبایل یکی بسازید. ساعتی که زده‌اید سر جایش می‌ماند.' },
+    { icon: 'video' as const, title: 'حضوری یا آنلاین', text: 'ویزیت حضوری در کلینیک است. برای ویزیت آنلاین، سر ساعت در حساب‌تان دکمه تماس تصویری می‌آید.' },
+    { icon: 'card' as const, title: 'پرداخت', text: 'پرداخت آنلاین نوبت را همان لحظه تایید می‌کند. می‌توانید هزینه را روز ویزیت در کلینیک هم بپردازید.' }
   ];
 
   readonly specialtyOptions = computed<PillOption<number>[]>(() => {
@@ -101,6 +105,7 @@ export class HomeComponent {
   }
 
   readonly specialtyPath = specialtyPath;
+  readonly tone = serviceTone;
   /** Footer links to each specialty page: helps visitors and search engines find them. */
   readonly specialtyGroups = computed(() => groupBySpecialty(this.doctors()));
 

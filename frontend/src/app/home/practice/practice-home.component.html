@@ -15,30 +15,31 @@
       }
     </nav>
     <div class="nav-actions">
-      <a routerLink="/login" class="btn-text">ورود</a>
-      <button type="button" class="btn-primary" (click)="book()">گرفتن نوبت</button>
+      <a routerLink="/login" class="btn-text"><app-icon name="login" [size]="18" />ورود</a>
+      <button type="button" class="btn-primary" (click)="book()"><app-icon name="calendar-plus" [size]="18" />گرفتن نوبت</button>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-lit>
+    <app-wall-light />
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="field-line">{{ doctor().specialty.name }}</p>
+        <p class="field-line"><app-icon [name]="fieldIcon()" [size]="20" />{{ doctor().specialty.name }}</p>
         <h1>{{ doctor().user.full_name }}</h1>
         @if (settings().tagline) {
           <p class="lead">{{ settings().tagline }}</p>
         }
         <div class="hero-actions">
-          <button type="button" class="btn-primary lg" (click)="book()">گرفتن نوبت آنلاین</button>
+          <button type="button" class="btn-primary lg" (click)="book()"><app-icon name="calendar-plus" [size]="20" />گرفتن نوبت آنلاین</button>
           <a href="#services" class="btn-secondary lg">خدمات و هزینه‌ها</a>
         </div>
         <dl class="card-facts">
-          <div><dt>مدت ویزیت</dt><dd>{{ doctor().visit_duration_minutes | faNum }} دقیقه</dd></div>
-          <div><dt>هزینه ویزیت</dt><dd>{{ doctor().visit_price | faNum }} تومان</dd></div>
+          <div><dt><app-icon name="clock" [size]="16" />مدت ویزیت</dt><dd>{{ doctor().visit_duration_minutes | faNum }} دقیقه</dd></div>
+          <div><dt><app-icon name="cash" [size]="16" />هزینه ویزیت</dt><dd>{{ doctor().visit_price | faNum }} تومان</dd></div>
           @if (settings().phone) {
-            <div><dt>تلفن مطب</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
+            <div><dt><app-icon name="phone" [size]="16" />تلفن مطب</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
           }
         </dl>
       </div>
@@ -62,6 +63,7 @@
       } @else if (services().length === 0) {
         <ul class="rows">
           <li class="row">
+            <app-service-icon [name]="doctor().specialty.name" [size]="48" />
             <div class="what">
               <h3>ویزیت {{ doctor().specialty.name }}</h3>
             </div>
@@ -74,6 +76,7 @@
         <ul class="rows">
           @for (service of services(); track service.id) {
             <li class="row">
+              <app-service-icon [name]="service.name" [size]="48" />
               <div class="what">
                 <h3>{{ service.name }}</h3>
                 @if (service.description) {
@@ -121,14 +124,14 @@
           <h2 id="contact-title">نشانی و تلفن</h2>
           <dl class="contact-list">
             @if (settings().address) {
-              <div><dt>نشانی</dt><dd>{{ settings().address }}</dd></div>
+              <div><dt><app-icon name="pin" [size]="16" />نشانی</dt><dd>{{ settings().address }}</dd></div>
             }
             @if (settings().phone) {
-              <div><dt>تلفن</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
+              <div><dt><app-icon name="phone" [size]="16" />تلفن</dt><dd><a [href]="phoneHref()" dir="ltr">{{ settings().phone }}</a></dd></div>
             }
           </dl>
         </div>
-        <button type="button" class="btn-primary lg" (click)="book()">گرفتن نوبت آنلاین</button>
+        <button type="button" class="btn-primary lg" (click)="book()"><app-icon name="calendar-plus" [size]="20" />گرفتن نوبت آنلاین</button>
         </div>
       </div>
     </section>
@@ -154,10 +157,10 @@
 @if (settings().phone) {
   <div class="float-btns">
     <a class="fb" [href]="phoneHref()" aria-label="تماس تلفنی با مطب">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      <app-icon name="phone" [size]="18" />
     </a>
     <a class="fb" [href]="whatsappHref()" target="_blank" rel="noopener" aria-label="پیام در واتساپ">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-5.3-3.9c-1.1-1.4-1.7-2.7-1.8-3.2s.2-1.2.7-1.7c.2-.2.4-.2.6-.2h.4c.2 0 .3 0 .5.4l.7 1.7c.1.2.1.3 0 .5l-.4.5c-.1.1-.2.3-.1.5.5.9 1.2 1.6 2.2 2.1.3.2.4.1.6-.1l.7-.9c.2-.2.3-.2.5-.1l1.7.8c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+      <app-icon name="whatsapp" [size]="22" />
     </a>
   </div>
 }

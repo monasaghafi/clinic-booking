@@ -4,7 +4,7 @@
   display: flex;
   gap: $space-2;
   overflow-x: auto;
-  padding: 2px 2px 4px;
+  padding: 2px 2px 14px;
   scrollbar-width: thin;
 }
 
@@ -21,7 +21,7 @@
   background: $color-white;
   font-family: $font-body;
   cursor: pointer;
-  transition: border-color 0.15s $ease-standard, background 0.15s $ease-standard;
+  transition: border-color 0.15s $ease-standard, background 0.15s $ease-standard, box-shadow 0.2s $ease-standard;
 
   .dow,
   .mon {
@@ -39,12 +39,13 @@
   }
 
   &:hover {
-    border-color: $color-line-strong;
+    border-color: $color-pine;
   }
 
   &.active {
     background: $color-pine;
     border-color: $color-pine;
+    box-shadow: $shadow-primary;
 
     .dow,
     .mon,

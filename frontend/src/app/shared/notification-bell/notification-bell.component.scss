@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 .bell-wrap {
   position: relative;
@@ -15,6 +16,35 @@
   justify-content: center;
   cursor: pointer;
   position: relative;
+  color: $color-body;
+  transition: color 0.15s $ease-standard, border-color 0.15s $ease-standard;
+
+  app-icon {
+    transform-origin: 50% 10%;
+  }
+
+  &:hover {
+    color: $color-pine;
+    border-color: $color-pine;
+  }
+
+  // the bell rings when there is something to read and you reach for it
+  &.unread:hover app-icon {
+    animation: ring 0.7s $ease-standard;
+  }
+}
+
+@keyframes ring {
+  20% { rotate: 16deg; }
+  40% { rotate: -13deg; }
+  60% { rotate: 8deg; }
+  80% { rotate: -4deg; }
+}
+
+.n-icon {
+  --tone: #{$color-pine};
+  --tone-bg: #{$color-primary-tint};
+  @include star-icon(36px);
 }
 
 .dot {
@@ -24,7 +54,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: $color-danger;
+  background: $color-rose;
   border: 1.5px solid $color-white;
 }
 
@@ -32,7 +62,10 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  width: 280px;
+  width: 320px;
+  overflow: hidden;
+  transform-origin: top left;
+  animation: open 0.25s $ease-out both;
   background: $color-white;
   border: 1px solid $color-line;
   border-radius: $radius-md;
@@ -42,12 +75,23 @@
   flex-direction: column;
 }
 
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
 .notif-scroll {
   max-height: 280px;
   overflow-y: auto;
 }
 
 .notif-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: none;
   border-top: 1px solid $color-line;
   background: transparent;
@@ -64,6 +108,8 @@
 }
 
 .notif-item {
+  display: flex;
+  gap: $space-3;
   padding: $space-3 $space-4;
   border-bottom: 1px solid $color-line;
   font-size: $fs-sm;

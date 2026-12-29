@@ -39,7 +39,7 @@ import { Component, computed, input, signal } from '@angular/core';
         flex-shrink: 0;
         border-radius: 50%;
         object-fit: cover;
-        background: #e8eefb;
+        background: #e9edfd;
       }
     `
   ]

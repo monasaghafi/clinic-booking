@@ -8,6 +8,7 @@ import { FaDigitsPipe } from '../../shared/fa-format';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { Doctor, Schedule } from '../../models/models';
 import { PhotoPickerComponent } from '../../shared/photo-picker/photo-picker.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 // day_of_week 0=Monday .. 6=Sunday (matches the backend's Python weekday() convention).
 const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'];
@@ -15,7 +16,7 @@ const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پن
 @Component({
   selector: 'app-doctor-profile',
   standalone: true,
-  imports: [FaDigitsPipe, FormsModule, AvatarCircleComponent, PhotoPickerComponent],
+  imports: [FaDigitsPipe, FormsModule, AvatarCircleComponent, PhotoPickerComponent, IconComponent],
   templateUrl: './doctor-profile.component.html',
   styleUrl: './doctor-profile.component.scss'
 })

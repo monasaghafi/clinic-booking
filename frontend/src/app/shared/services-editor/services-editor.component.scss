@@ -105,6 +105,7 @@
   border: 1px solid $color-line;
   border-radius: $radius-md;
   background: $color-white;
+  box-shadow: $shadow-xs;
 
   @include mobile {
     flex-wrap: wrap;
@@ -135,8 +136,11 @@
   gap: 2px;
 
   button {
-    width: 24px;
-    height: 20px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 28px;
+    height: 24px;
     border: 1px solid $color-line;
     border-radius: 6px;
     background: $color-white;
@@ -197,6 +201,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 0;
   background: transparent;
   color: $color-pine;
@@ -218,4 +225,9 @@
       background: $color-danger-bg;
     }
   }
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

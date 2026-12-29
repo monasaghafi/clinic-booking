@@ -8,15 +8,15 @@
     <span class="sk sk-block"></span>
   </div>
 } @else if (appointments().length === 0) {
-  <div class="empty">
-    <p>هنوز نوبتی نگرفته‌اید.</p>
-    <a routerLink="/patient/doctors" class="btn-primary">دیدن پزشکان و ساعت‌های خالی</a>
-  </div>
+  <app-empty-state icon="appointments" title="هنوز نوبتی نگرفته‌اید" text="پزشک و ساعت را انتخاب کنید؛ نوبت‌تان این‌جا می‌آید.">
+    <a routerLink="/patient/doctors" class="btn-primary"><app-icon name="calendar-plus" [size]="18" />دیدن پزشکان و ساعت‌های خالی</a>
+  </app-empty-state>
 } @else {
   @if (next(); as a) {
-    <section class="next" aria-labelledby="next-title">
+    <section class="next" aria-labelledby="next-title" data-lit>
+      <app-wall-light />
       <div class="next-main">
-        <h3 id="next-title">نوبت بعدی شما</h3>
+        <h3 id="next-title"><app-icon name="schedule" [size]="20" />نوبت بعدی شما</h3>
         <p class="next-when">{{ a.scheduled_at | faSlot }}</p>
         <p class="next-who">{{ doctorFor(a)?.user?.full_name }}، {{ a.service?.name ?? doctorFor(a)?.specialty?.name }}</p>
         <div class="tags">
@@ -39,6 +39,7 @@
             <b>{{ a.scheduled_at | faDate: 'time' }}</b>
             <span>{{ a.scheduled_at | faDate: 'date' }}</span>
           </div>
+          <app-avatar-circle [name]="doctorFor(a)?.user?.full_name ?? ''" [src]="doctorFor(a)?.user?.avatar_url" [size]="48" />
           <div class="who">
             <strong>{{ doctorFor(a)?.user?.full_name }}</strong>
             <span>{{ a.service?.name ?? doctorFor(a)?.specialty?.name }}</span>
@@ -58,11 +59,12 @@
 
 <ng-template #actions let-a>
   @if (a.status === 'confirmed' && a.visit_type === 'online') {
-    <button type="button" class="btn-primary" (click)="startCall(a)">تماس تصویری</button>
+    <button type="button" class="btn-primary" (click)="startCall(a)"><app-icon name="video" [size]="18" />تماس تصویری</button>
   }
   @if (a.status === 'pending' || a.status === 'confirmed') {
-    <a class="btn-ghost" [routerLink]="['/patient', 'appointments', a.id, 'ticket']">برگه نوبت</a>
+    <a class="btn-ghost" [routerLink]="['/patient', 'appointments', a.id, 'ticket']"><app-icon name="ticket" [size]="18" />برگه نوبت</a>
     <button type="button" class="btn-ghost btn-danger" [disabled]="cancellingId() === a.id" (click)="cancel(a)">
+      <app-icon name="calendar-x" [size]="18" />
       {{ cancellingId() === a.id ? 'در حال لغو…' : 'لغو نوبت' }}
     </button>
   }

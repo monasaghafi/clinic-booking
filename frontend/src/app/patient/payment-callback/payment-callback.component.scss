@@ -8,6 +8,23 @@
   text-align: center;
 }
 
+.mark {
+  --tone: #{$color-pine};
+  --tone-bg: #{$color-primary-tint};
+  @include star-icon(84px);
+  margin-bottom: $space-4;
+
+  &.error {
+    --tone: #{$color-danger};
+    --tone-bg: #{$color-danger-bg};
+  }
+
+  .star-spin {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 .title {
   font-weight: 600;
   color: $color-pine;

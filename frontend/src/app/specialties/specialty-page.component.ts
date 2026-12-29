@@ -9,6 +9,9 @@ import { FaNumberPipe } from '../shared/fa-format';
 import { SeoService } from '../seo/seo.service';
 import { doctorPath, idFromSlug, specialtyPath } from '../seo/slug';
 import { breadcrumbSchema, clinicSchema, itemListSchema } from '../seo/structured-data';
+import { IconComponent } from '../shared/icon/icon.component';
+import { ServiceIconComponent, serviceTone } from '../shared/service-icon/service-icon.component';
+import { WallLightComponent } from '../shared/wall-light/wall-light.component';
 
 interface SpecialtyGroup {
   specialty: Specialty;
@@ -25,11 +28,12 @@ interface SpecialtyGroup {
 @Component({
   selector: 'app-specialty-page',
   standalone: true,
-  imports: [RouterLink, AvatarCircleComponent, FaNumberPipe],
+  imports: [RouterLink, AvatarCircleComponent, FaNumberPipe, IconComponent, ServiceIconComponent, WallLightComponent],
   templateUrl: './specialty-page.component.html',
   styleUrl: './specialty-page.component.scss'
 })
 export class SpecialtyPageComponent implements OnInit {
+  readonly tone = serviceTone;
   private readonly doctorsService = inject(DoctorsService);
   private readonly seo = inject(SeoService);
   readonly clinic = inject(ClinicSettingsService);

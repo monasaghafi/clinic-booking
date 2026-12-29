@@ -1,5 +1,5 @@
 @if (!appointment()) {
-  <p class="text-muted">این نوبت پیدا نشد.</p>
+  <app-empty-state icon="calendar-x" title="این نوبت پیدا نشد" />
 } @else {
   <div class="topline">
     <h2>ویزیت آنلاین</h2>
@@ -26,8 +26,8 @@
   </div>
 
   <div class="video-controls">
-    <button type="button" class="ctrl-btn" [class.off]="!micOn()" (click)="toggleMic()">🎙</button>
-    <button type="button" class="ctrl-btn" [class.off]="!cameraOn()" (click)="toggleCamera()">📷</button>
-    <button type="button" class="ctrl-btn end-call" (click)="endCall()">☎</button>
+    <button type="button" class="ctrl-btn" [class.off]="!micOn()" [attr.aria-label]="micOn() ? 'قطع میکروفون' : 'وصل میکروفون'" (click)="toggleMic()"><app-icon [name]="micOn() ? 'mic' : 'mic-off'" [size]="24" /></button>
+    <button type="button" class="ctrl-btn" [class.off]="!cameraOn()" [attr.aria-label]="cameraOn() ? 'قطع دوربین' : 'وصل دوربین'" (click)="toggleCamera()"><app-icon [name]="cameraOn() ? 'video' : 'video-off'" [size]="24" /></button>
+    <button type="button" class="ctrl-btn end-call" aria-label="پایان تماس" (click)="endCall()"><app-icon name="call-end" [size]="24" /></button>
   </div>
 }

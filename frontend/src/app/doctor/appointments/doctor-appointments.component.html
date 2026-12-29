@@ -3,9 +3,9 @@
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else if (appointments().length === 0) {
-  <p class="text-muted">هنوز نوبتی برای شما ثبت نشده است.</p>
+  <app-empty-state icon="appointments" title="هنوز نوبتی برای شما ثبت نشده است" />
 } @else {
   <div class="timeline card">
     @for (appointment of appointments(); track appointment.id) {

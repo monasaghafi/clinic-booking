@@ -15,6 +15,7 @@
           (click)="pickMode(option.value)"
         >
           <span class="radio">@if (mode() === option.value) { <app-icon name="check" [size]="14" /> }</span>
+          <app-icon class="mode-icon" [name]="option.value === 'single_doctor' ? 'doctors' : 'clinic'" [size]="26" />
           <span class="mode-title">{{ option.title }}</span>
           <span class="mode-text">{{ option.text }}</span>
         </button>
@@ -69,9 +70,10 @@
   </section>
 
   <div class="save-bar">
-    <a routerLink="/" target="_blank" class="btn-outline-muted">مشاهده سایت</a>
+    <a routerLink="/" target="_blank" class="btn-outline-muted"><app-icon name="external" [size]="18" />مشاهده سایت</a>
     <button type="submit" class="btn-primary" [disabled]="saving() || !clinicName().trim()">
-      {{ saving() ? 'در حال ذخیره...' : 'ذخیره تنظیمات' }}
+      @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
+              {{ saving() ? 'در حال ذخیره…' : 'ذخیره تنظیمات' }}
     </button>
   </div>
 </form>

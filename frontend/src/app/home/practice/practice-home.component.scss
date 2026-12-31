@@ -30,7 +30,7 @@
   gap: $space-10;
   align-items: center;
 
-  @include mobile {
+  @include tablet {
     grid-template-columns: minmax(0, 1fr);
     gap: $space-8;
   }
@@ -39,6 +39,10 @@
 h1 {
   @include display-xl;
   color: $color-white;
+
+  @include tablet {
+    font-size: $fs-4xl;
+  }
 
   @include mobile {
     font-size: $fs-3xl;
@@ -70,14 +74,14 @@ h1 {
   dt {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: $space-2;
     font-size: $fs-sm;
     color: rgba(255, 255, 255, 0.78);
   }
 
   dd {
-    margin: 2px 0 0;
-    font-weight: 600;
+    margin: $space-half 0 0;
+    font-weight: $fw-semibold;
   }
 
   a {
@@ -92,7 +96,7 @@ h1 {
     align-items: center;
     gap: $space-2;
     font-size: $fs-md;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     color: $color-firuzeh-bright;
   }
 
@@ -141,7 +145,7 @@ h1 {
 
   .btn-secondary,
   .btn-primary {
-    min-height: 36px;
+    min-height: $control-sm;
   }
 
   @include mobile {
@@ -182,7 +186,7 @@ h1 {
 }
 
 .price {
-  font-weight: 600;
+  font-weight: $fw-semibold;
   white-space: nowrap;
   text-align: end;
 
@@ -194,7 +198,7 @@ h1 {
 // ---- about ----
 .about-text {
   font-size: $fs-md;
-  line-height: 2;
+  line-height: $lh-body;
   color: $color-body;
   max-width: 62ch;
   white-space: pre-line;
@@ -209,7 +213,7 @@ h1 {
   dt {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: $space-2;
     font-size: $fs-xs;
     color: rgba(255, 255, 255, 0.7);
   }
@@ -230,9 +234,9 @@ h1 {
   position: fixed;
   inset-inline-end: 20px;
   bottom: 84px;
-  z-index: 20;
+  z-index: $z-rail;
   display: grid;
-  gap: 10px;
+  gap: $space-3;
 }
 
 .fb {
@@ -244,7 +248,7 @@ h1 {
   background: $color-white;
   color: $color-pine;
   box-shadow: 0 0 0 1px $color-line, $shadow-float;
-  transition: translate 0.25s $ease-out;
+  transition: translate $dur-base $ease-out;
 
   &:hover {
     translate: 0 -3px;

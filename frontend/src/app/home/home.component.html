@@ -131,7 +131,7 @@
       <div class="footer-cols">
         @if (clinic.settings().address || clinic.settings().phone) {
           <div>
-            <h4>تماس</h4>
+            <h3>تماس</h3>
             @if (clinic.settings().address) {
               <p class="with-icon"><app-icon name="pin" [size]="18" />{{ clinic.settings().address }}@if (clinic.settings().city) {، {{ clinic.settings().city }}}</p>
             }
@@ -142,7 +142,7 @@
         }
         @if (specialtyGroups().length) {
           <div>
-            <h4>تخصص‌ها</h4>
+            <h3>تخصص‌ها</h3>
             @for (g of specialtyGroups(); track g.specialty.id) {
               <p><a [routerLink]="specialtyPath(g.specialty)">نوبت {{ g.specialty.name }}</a></p>
             }
@@ -150,7 +150,7 @@
           </div>
         }
         <div>
-          <h4>حساب کاربری</h4>
+          <h3>حساب کاربری</h3>
           <p><a routerLink="/login">ورود</a></p>
           <p><a routerLink="/register">ساخت حساب</a></p>
         </div>

@@ -1,7 +1,7 @@
 <div class="modal-backdrop" (click)="closed.emit()">
   <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
     <div class="modal-header">
-      <h3>{{ title() }}</h3>
+      <h2>{{ title() }}</h2>
       <button type="button" class="close-modal" aria-label="بستن" (click)="closed.emit()"><app-icon name="close" [size]="20" /></button>
     </div>
     <ng-content></ng-content>

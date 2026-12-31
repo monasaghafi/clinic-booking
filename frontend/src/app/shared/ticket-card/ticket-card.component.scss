@@ -20,7 +20,7 @@
   flex: 1;
   padding: $space-6;
 
-  h3 {
+  h2 {
     @include display-font;
     font-size: $fs-xl;
     margin: $space-1 0 $space-4;
@@ -30,7 +30,7 @@
 .t-label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-2;
   color: $color-sage;
   font-size: $fs-xs;
 }
@@ -87,8 +87,8 @@
 
 .ticket-code {
   font-size: $fs-sm;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: $space-1 $space-3;
+  border-radius: $radius-sm;
   background: $color-pine-deep;
   color: $color-white;
 }

@@ -6,14 +6,18 @@
   align-items: center;
   gap: $space-4;
   padding: $space-2 $space-8;
-  min-height: 60px;
+  min-height: 64px;
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px) saturate(1.5);
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
   border-bottom: 1px solid $color-line;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: $z-bar;
+
+  @include tablet {
+    padding-inline: $space-6;
+  }
 
   @include mobile {
     padding: $space-3 $space-4;
@@ -24,7 +28,7 @@
 
 .crumb {
   font-family: $font-body;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   font-size: $fs-base;
   color: $color-ink;
 }
@@ -45,10 +49,10 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 2px;
+  padding: $space-half;
   line-height: 0;
   border-radius: 50%;
-  transition: box-shadow 0.18s $ease-standard;
+  transition: box-shadow $dur-fast $ease-standard;
 
   &:hover {
     box-shadow: 0 0 0 3px $color-primary-tint;

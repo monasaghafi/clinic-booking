@@ -64,17 +64,18 @@ app-ticket-card {
   text-align: center;
   color: $color-ink;
   font-size: $fs-xl;
-  font-weight: 700;
+  font-weight: $fw-bold;
   margin-bottom: $space-5;
 }
 
 .ticket-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: $space-3;
   margin-top: $space-6;
 
   button {
-    flex: 1;
+    flex: 1 1 auto;
   }
 }
 

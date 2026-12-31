@@ -1,14 +1,14 @@
 <div class="topline">
-  <h2>تخصص‌ها</h2>
+  <h1>تخصص‌ها</h1>
 </div>
 
 <div class="admin-grid">
   <div class="card form-card">
-    <h3>افزودن تخصص جدید</h3>
+    <h2>افزودن تخصص جدید</h2>
 
     <div class="field">
-      <label>نام تخصص</label>
-      <input
+      <label for="adminspecialties-1">نام تخصص</label>
+      <input id="adminspecialties-1"
         type="text"
         [ngModel]="name()"
         (ngModelChange)="name.set($event)"
@@ -17,8 +17,8 @@
     </div>
 
     <div class="field">
-      <label>توضیحات</label>
-      <textarea rows="2" [ngModel]="description()" (ngModelChange)="description.set($event)"></textarea>
+      <label for="adminspecialties-2">توضیحات</label>
+      <textarea id="adminspecialties-2" rows="2" [ngModel]="description()" (ngModelChange)="description.set($event)"></textarea>
     </div>
 
     <button type="button" class="btn-primary" [disabled]="saving()" (click)="create()">
@@ -28,7 +28,7 @@
   </div>
 
   <div class="card list-card">
-    <h3>تخصص‌های موجود</h3>
+    <h2>تخصص‌های موجود</h2>
 
     @if (loading()) {
       <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>

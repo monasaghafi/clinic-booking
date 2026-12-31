@@ -57,7 +57,7 @@ h1 {
   @include display-font;
   max-width: 17em;
   font-size: $fs-4xl;
-  line-height: 1.45;
+  line-height: $lh-heading;
   color: $color-white;
   text-wrap: balance;
 
@@ -70,14 +70,14 @@ h1 {
   margin-top: $space-3;
   max-width: 56ch;
   font-size: $fs-md;
-  line-height: 1.9;
+  line-height: $lh-body;
   color: rgba(255, 255, 255, 0.88);
 }
 
 .hero-board {
   overflow: hidden;
   background: $color-white;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
   box-shadow: 0 0 0 1px $color-line, $shadow-float;
 
   app-pill-toggle {
@@ -140,7 +140,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1px;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
   background: $color-line;
   box-shadow: 0 0 0 1px $color-line, $shadow-float;
 
@@ -154,21 +154,21 @@ h1 {
     color: $color-body;
     text-decoration: none;
     font-size: $fs-sm;
-    transition: background 0.25s $ease-standard, color 0.25s $ease-standard;
+    transition: background $dur-base $ease-standard, color $dur-base $ease-standard;
 
     app-service-icon {
       align-self: flex-start;
       margin-bottom: $space-4;
-      transition: rotate 0.5s $ease-spring;
+      transition: rotate $dur-slow $ease-spring;
     }
   }
 
   li:first-child a {
-    border-radius: 0 $radius-xl $radius-xl 0;
+    border-radius: 0 $radius-lg $radius-lg 0;
   }
 
   li:last-child a {
-    border-radius: $radius-xl 0 0 $radius-xl;
+    border-radius: $radius-lg 0 0 $radius-lg;
   }
 
   strong {
@@ -183,11 +183,11 @@ h1 {
     justify-content: space-between;
     margin-top: auto;
     padding-top: $space-4;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     color: var(--tone);
 
     app-icon {
-      transition: translate 0.25s $ease-out;
+      transition: translate $dur-base $ease-out;
     }
   }
 
@@ -277,7 +277,7 @@ h1 {
       background: $color-saffron-bright;
       box-shadow: 0 0 0 3px $color-white;
       font-size: $fs-sm;
-      font-weight: 700;
+      font-weight: $fw-bold;
       line-height: 1;
     }
 
@@ -288,7 +288,7 @@ h1 {
       top: 35px;
       inset-inline: 92px 16px;
       height: 2px;
-      border-radius: 2px;
+      border-radius: $radius-xs;
       background: linear-gradient(to left, $color-pine, $color-firuzeh);
       transform-origin: right;
     }
@@ -307,7 +307,7 @@ h1 {
     margin-top: $space-1;
     max-width: 36ch;
     color: $color-body;
-    line-height: 1.85;
+    line-height: $lh-body;
   }
 
   @include mobile {
@@ -348,7 +348,7 @@ h1 {
   p {
     color: $color-body;
     max-width: 36ch;
-    line-height: 1.8;
+    line-height: $lh-body;
   }
 }
 

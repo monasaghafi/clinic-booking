@@ -4,17 +4,13 @@
 @use 'kashi' as *;
 
 .topline {
-  margin-bottom: $space-5;
-
-  h2 {
-    @include page-title;
-  }
+  @include topline;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: $space-2;
   margin-top: $space-2;
 }
 
@@ -45,9 +41,9 @@
   flex-wrap: wrap;
   gap: $space-5;
   padding: $space-6 $space-7;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
 
-  h3 {
+  h2 {
     display: flex;
     align-items: center;
     gap: $space-2;
@@ -73,8 +69,8 @@
 .next-when {
   font-family: $font-body;
   font-size: $fs-3xl;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: $fw-bold;
+  line-height: $lh-ui;
 
   @include mobile {
     font-size: $fs-2xl;
@@ -130,7 +126,7 @@
 
       > * {
         flex: 1;
-        min-height: 44px;
+        min-height: $control;
       }
     }
   }
@@ -151,11 +147,11 @@
 .when b {
   font-family: $font-body;
   font-size: $fs-xl;
-  font-weight: 700;
-  line-height: 1.4;
+  font-weight: $fw-bold;
+  line-height: $lh-heading;
 }
 
 .who strong {
   font-size: $fs-md;
-  font-weight: 700;
+  font-weight: $fw-bold;
 }

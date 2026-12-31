@@ -3,14 +3,7 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
-
-  h2 {
-    @include page-title;
-  }
+  @include topline;
 }
 
 .settings {
@@ -23,9 +16,9 @@
 .card {
   @include card;
 
-  h3 {
+  h2 {
     font-size: $fs-lg;
-    font-weight: 700;
+    font-weight: $fw-bold;
     margin-bottom: $space-4;
   }
 }
@@ -55,7 +48,7 @@
   border-radius: $radius-md;
   cursor: pointer;
   box-shadow: $shadow-xs;
-  transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
+  transition: border-color $dur-fast $ease-standard, box-shadow $dur-fast $ease-standard;
 
   &:hover {
     border-color: $color-line-strong;
@@ -64,7 +57,7 @@
   &.selected {
     border-color: $color-pine;
     background: $color-parchment;
-    box-shadow: 0 0 0 3px $color-bronze-soft;
+    box-shadow: $focus-ring;
 
     .radio {
       background: $color-pine;
@@ -92,14 +85,14 @@
 }
 
 .mode-title {
-  font-weight: 700;
+  font-weight: $fw-bold;
   font-size: $fs-md;
 }
 
 .mode-text {
   color: $color-sage;
   font-size: $fs-sm;
-  line-height: 1.8;
+  line-height: $lh-body;
 }
 
 .single-doctor {
@@ -122,34 +115,18 @@
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: $fs-sm;
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  input,
-  select,
-  textarea {
-    @include form-input;
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .hint {
   margin-top: $space-2;
   font-size: $fs-xs;
   color: $color-sage;
-  line-height: 1.8;
+  line-height: $lh-body;
 
   a {
     color: $color-pine;
-    font-weight: 600;
+    font-weight: $fw-semibold;
   }
 }
 

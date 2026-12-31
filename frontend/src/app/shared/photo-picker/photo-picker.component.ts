@@ -34,37 +34,31 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
   `,
   styles: [
     `
+      @use 'variables' as *;
+      @use 'mixins' as *;
+
       .picker {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: $space-3;
       }
       .actions {
         display: flex;
-        gap: 6px;
+        gap: $space-2;
       }
       .pick,
       .remove {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border: 1px solid #c0c6e2;
-        background: #fff;
-        border-radius: 10px;
-        padding: 6px 12px;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        color: #2441c0;
-        cursor: pointer;
+        @include btn-ghost;
+        @include btn-sm;
+        color: $color-pine;
       }
       .remove {
-        color: #c0341d;
+        @include btn-danger;
       }
       .error {
-        color: #c0341d;
-        font-size: 12px;
+        color: $color-danger;
+        font-size: $fs-xs;
       }
     `
   ]

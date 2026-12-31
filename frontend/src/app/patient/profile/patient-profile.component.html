@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>پروفایل کاربری</h2>
+  <h1>پروفایل کاربری</h1>
 </div>
 
 <div class="profile-grid">
@@ -10,23 +10,23 @@
   <div class="profile-form card">
     <div class="form-row">
       <div class="field">
-        <label>نام کامل</label>
-        <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+        <label for="patientprofile-1">نام کامل</label>
+        <input id="patientprofile-1" type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
       </div>
       <div class="field">
-        <label>تلفن</label>
-        <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+        <label for="patientprofile-2">تلفن</label>
+        <input id="patientprofile-2" type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
       </div>
     </div>
 
     <div class="form-row">
       <div class="field">
-        <label>تاریخ تولد</label>
-        <input type="date" [ngModel]="dateOfBirth()" (ngModelChange)="dateOfBirth.set($event)" />
+        <label for="patientprofile-3">تاریخ تولد</label>
+        <input id="patientprofile-3" type="date" [ngModel]="dateOfBirth()" (ngModelChange)="dateOfBirth.set($event)" />
       </div>
       <div class="field">
-        <label>جنسیت</label>
-        <select [ngModel]="gender()" (ngModelChange)="gender.set($event)">
+        <label for="patientprofile-4">جنسیت</label>
+        <select id="patientprofile-4" [ngModel]="gender()" (ngModelChange)="gender.set($event)">
           <option value="">انتخاب کنید</option>
           <option value="female">زن</option>
           <option value="male">مرد</option>
@@ -36,13 +36,13 @@
     </div>
 
     <div class="field single">
-      <label>کد ملی</label>
-      <input type="text" [ngModel]="nationalId()" (ngModelChange)="nationalId.set($event)" />
+      <label for="patientprofile-5">کد ملی</label>
+      <input id="patientprofile-5" type="text" [ngModel]="nationalId()" (ngModelChange)="nationalId.set($event)" />
     </div>
 
     <div class="field single">
-      <label>آدرس</label>
-      <textarea rows="3" [ngModel]="address()" (ngModelChange)="address.set($event)"></textarea>
+      <label for="patientprofile-6">آدرس</label>
+      <textarea id="patientprofile-6" rows="3" [ngModel]="address()" (ngModelChange)="address.set($event)"></textarea>
     </div>
 
     <button type="button" class="btn-primary" [disabled]="saving()" (click)="save()">

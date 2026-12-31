@@ -22,26 +22,20 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
   </span>`,
   styles: [
     `
+      @use 'variables' as *;
+      @use 'mixins' as *;
+
       :host {
         display: inline-flex;
       }
       .vt {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 3px 10px;
-        border-radius: 6px;
-        border: 1px solid #e1e4f3;
-        background: #fff;
-        color: #363d63;
-        font-size: 12px;
-        font-weight: 600;
-        white-space: nowrap;
+        @include status-tag($color-white, $color-body);
+        box-shadow: inset 0 0 0 1px $color-line-strong;
       }
       .vt.online {
-        border-color: #c5cff8;
-        background: #e9edfd;
-        color: #2441c0;
+        box-shadow: none;
+        background: $color-primary-tint;
+        color: $color-pine;
       }
     `
   ]

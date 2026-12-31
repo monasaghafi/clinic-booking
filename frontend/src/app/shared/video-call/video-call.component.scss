@@ -14,7 +14,7 @@
 .topline {
   margin-bottom: $space-5;
 
-  h2 {
+  h1 {
     @include page-title;
   }
 
@@ -39,7 +39,7 @@
   aspect-ratio: 4 / 3;
   background: $lapis-depth;
   box-shadow: $shadow-float;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -71,7 +71,7 @@
   background: rgba(0, 0, 0, 0.45);
   color: $color-bone;
   font-size: $fs-xs;
-  padding: 4px 10px;
+  padding: $space-1 $space-3;
   border-radius: $radius-pill;
 }
 

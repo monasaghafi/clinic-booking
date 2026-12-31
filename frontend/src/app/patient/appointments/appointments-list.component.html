@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>نوبت‌های من</h2>
+  <h1>نوبت‌های من</h1>
 </div>
 
 @if (loading()) {
@@ -16,7 +16,7 @@
     <section class="next" aria-labelledby="next-title" data-lit>
       <app-wall-light />
       <div class="next-main">
-        <h3 id="next-title"><app-icon name="schedule" [size]="20" />نوبت بعدی شما</h3>
+        <h2 id="next-title"><app-icon name="schedule" [size]="20" />نوبت بعدی شما</h2>
         <p class="next-when">{{ a.scheduled_at | faSlot }}</p>
         <p class="next-who">{{ doctorFor(a)?.user?.full_name }}، {{ a.service?.name ?? doctorFor(a)?.specialty?.name }}</p>
         <div class="tags">
@@ -31,7 +31,7 @@
   }
 
   @for (group of groups(); track group.title) {
-    <h3 class="group">{{ group.title }}</h3>
+    <h2 class="group">{{ group.title }}</h2>
     <div class="list">
       @for (a of group.items; track a.id) {
         <div class="appt-row">

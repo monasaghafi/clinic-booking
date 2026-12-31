@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>برنامه امروز شما</h2>
+  <h1>برنامه امروز شما</h1>
   @if (todaysAppointments().length) {
     <p class="sub">
       {{ todaysAppointments().length | faNum }} نوبت{{ pendingCount() ? '، ' + faNumber(pendingCount()) + ' نوبت منتظر تایید شما' : '' }}

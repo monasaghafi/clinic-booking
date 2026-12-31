@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>پروفایل پزشک</h2>
+  <h1>پروفایل پزشک</h1>
 </div>
 
 @if (loading()) {
@@ -18,29 +18,29 @@
     <div class="profile-form card">
       <div class="form-row">
         <div class="field">
-          <label>نام کامل</label>
-          <input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
+          <label for="doctorprofile-1">نام کامل</label>
+          <input id="doctorprofile-1" type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" />
         </div>
         <div class="field">
-          <label>تلفن</label>
-          <input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
+          <label for="doctorprofile-2">تلفن</label>
+          <input id="doctorprofile-2" type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)" />
         </div>
       </div>
 
       <div class="field single">
-        <label>تخصص</label>
-        <input type="text" [value]="doctor()?.specialty?.name" disabled />
+        <label for="doctorprofile-3">تخصص</label>
+        <input id="doctorprofile-3" type="text" [value]="doctor()?.specialty?.name" disabled />
       </div>
 
       <div class="field single">
-        <label>بیوگرافی</label>
-        <textarea rows="3" [ngModel]="bio()" (ngModelChange)="bio.set($event)"></textarea>
+        <label for="doctorprofile-4">بیوگرافی</label>
+        <textarea id="doctorprofile-4" rows="3" [ngModel]="bio()" (ngModelChange)="bio.set($event)"></textarea>
       </div>
 
       <div class="form-row">
         <div class="field">
-          <label>مدت ویزیت (دقیقه)</label>
-          <input
+          <label for="doctorprofile-5">مدت ویزیت (دقیقه)</label>
+          <input id="doctorprofile-5"
             type="number"
             class="text-mono"
             [ngModel]="visitDurationMinutes()"
@@ -48,8 +48,8 @@
           />
         </div>
         <div class="field">
-          <label>هزینه ویزیت (تومان)</label>
-          <input
+          <label for="doctorprofile-6">هزینه ویزیت (تومان)</label>
+          <input id="doctorprofile-6"
             type="number"
             class="text-mono"
             [ngModel]="visitPrice()"
@@ -66,7 +66,7 @@
   </div>
 
   <div class="schedule-card card">
-    <h3>برنامه‌ی کاری هفتگی</h3>
+    <h2>برنامه‌ی کاری هفتگی</h2>
 
     @if (loadingSchedules()) {
       <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
@@ -78,24 +78,24 @@
               @if (editingScheduleId() === schedule.id) {
                 <div class="schedule-form">
                   <div class="field">
-                    <label>روز هفته</label>
-                    <select [ngModel]="editScheduleDay()" (ngModelChange)="editScheduleDay.set($event)">
+                    <label for="doctorprofile-7">روز هفته</label>
+                    <select id="doctorprofile-7" [ngModel]="editScheduleDay()" (ngModelChange)="editScheduleDay.set($event)">
                       @for (day of dayIndexes; track day) {
                         <option [ngValue]="day">{{ dayLabels[day] }}</option>
                       }
                     </select>
                   </div>
                   <div class="field">
-                    <label>ساعت شروع</label>
-                    <input
+                    <label for="doctorprofile-8">ساعت شروع</label>
+                    <input id="doctorprofile-8"
                       type="time"
                       [ngModel]="editScheduleStart()"
                       (ngModelChange)="editScheduleStart.set($event)"
                     />
                   </div>
                   <div class="field">
-                    <label>ساعت پایان</label>
-                    <input
+                    <label for="doctorprofile-9">ساعت پایان</label>
+                    <input id="doctorprofile-9"
                       type="time"
                       [ngModel]="editScheduleEnd()"
                       (ngModelChange)="editScheduleEnd.set($event)"
@@ -103,14 +103,14 @@
                   </div>
                   <button
                     type="button"
-                    class="btn-primary btn-sm"
+                    class="btn-primary"
                     [disabled]="savingScheduleEdit()"
                     (click)="saveScheduleEdit(schedule.id)"
                   >
                     @if (savingScheduleEdit()) {<span class="star-spin"></span>} @else {<app-icon name="save" [size]="18" />}
               {{ savingScheduleEdit() ? 'در حال ذخیره…' : 'ذخیره' }}
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" (click)="cancelEditSchedule()"><app-icon name="close" [size]="16" />انصراف</button>
+                  <button type="button" class="btn-ghost" (click)="cancelEditSchedule()"><app-icon name="close" [size]="16" />انصراف</button>
                 </div>
               } @else {
                 <div class="schedule-row">
@@ -143,22 +143,22 @@
 
     <div class="schedule-form">
       <div class="field">
-        <label>روز هفته</label>
-        <select [ngModel]="scheduleDay()" (ngModelChange)="scheduleDay.set($event)">
+        <label for="doctorprofile-10">روز هفته</label>
+        <select id="doctorprofile-10" [ngModel]="scheduleDay()" (ngModelChange)="scheduleDay.set($event)">
           @for (day of dayIndexes; track day) {
             <option [ngValue]="day">{{ dayLabels[day] }}</option>
           }
         </select>
       </div>
       <div class="field">
-        <label>ساعت شروع</label>
-        <input type="time" [ngModel]="scheduleStart()" (ngModelChange)="scheduleStart.set($event)" />
+        <label for="doctorprofile-11">ساعت شروع</label>
+        <input id="doctorprofile-11" type="time" [ngModel]="scheduleStart()" (ngModelChange)="scheduleStart.set($event)" />
       </div>
       <div class="field">
-        <label>ساعت پایان</label>
-        <input type="time" [ngModel]="scheduleEnd()" (ngModelChange)="scheduleEnd.set($event)" />
+        <label for="doctorprofile-12">ساعت پایان</label>
+        <input id="doctorprofile-12" type="time" [ngModel]="scheduleEnd()" (ngModelChange)="scheduleEnd.set($event)" />
       </div>
-      <button type="button" class="btn-primary btn-sm" [disabled]="savingSchedule()" (click)="addSchedule()">
+      <button type="button" class="btn-primary" [disabled]="savingSchedule()" (click)="addSchedule()">
         @if (savingSchedule()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
               {{ savingSchedule() ? 'در حال ثبت…' : 'افزودن برنامه' }}
       </button>

@@ -2,11 +2,13 @@
   <a class="back-link" role="button" tabindex="0" (click)="cancel()" (keydown.enter)="cancel()"><app-icon name="back" [size]="17" />بازگشت به فهرست پزشکان</a>
 }
 
+<h1>رزرو نوبت با {{ doctor().user.full_name }}</h1>
+
 <div class="layout">
 <div class="flow">
 @if (needsService()) {
   <section class="step">
-  <h3><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h3>
+  <h2><span class="step-no">۱</span> خدمت مورد نظر را انتخاب کنید</h2>
   <div class="services" role="radiogroup" aria-label="خدمت">
     @for (service of services(); track service.id) {
       <button
@@ -34,7 +36,7 @@
 }
 
 <section class="step">
-<h3><span class="step-no">{{ stepNo(0) }}</span> نوع ویزیت را انتخاب کنید</h3>
+<h2><span class="step-no">{{ stepNo(0) }}</span> نوع ویزیت را انتخاب کنید</h2>
 <div class="visit-types" role="radiogroup" aria-label="نوع ویزیت">
   <button
     type="button"
@@ -68,12 +70,12 @@
 </section>
 
 <section class="step">
-<h3><span class="step-no">{{ stepNo(1) }}</span> تاریخ را انتخاب کنید</h3>
+<h2><span class="step-no">{{ stepNo(1) }}</span> تاریخ را انتخاب کنید</h2>
 <app-date-chip-strip [dates]="dates" [selected]="selectedDate()" (selectedChange)="pickDate($event)" />
 </section>
 
 <section class="step">
-<h3><span class="step-no">{{ stepNo(2) }}</span> ساعت را انتخاب کنید</h3>
+<h2><span class="step-no">{{ stepNo(2) }}</span> ساعت را انتخاب کنید</h2>
 @if (needsService() && !selectedService()) {
   <p class="text-muted">اول خدمت مورد نظر را انتخاب کنید تا ساعت‌های خالی نمایش داده شود.</p>
 } @else if (loadingSlots() || loadingServices()) {

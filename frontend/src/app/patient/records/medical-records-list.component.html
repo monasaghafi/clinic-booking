@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>پرونده پزشکی</h2>
+  <h1>پرونده پزشکی</h1>
 </div>
 
 @if (loading()) {
@@ -12,7 +12,7 @@
       <div class="record-item">
         <span class="record-dot"><app-icon name="note" [size]="17" /></span>
         <div class="record-body">
-          <h4>{{ record.diagnosis || 'یادداشت پزشک' }}</h4>
+          <h2>{{ record.diagnosis || 'یادداشت پزشک' }}</h2>
           <div class="meta text-mono">{{ record.created_at | faDate: 'date' }}</div>
           @if (record.notes) {
             <p>{{ record.notes }}</p>

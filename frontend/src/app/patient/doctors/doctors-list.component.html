@@ -1,5 +1,5 @@
 <div class="topline">
-  <h2>پزشکان کلینیک</h2>
+  <h1>پزشکان کلینیک</h1>
   <p class="sub">پزشک را انتخاب کنید تا ساعت‌های خالی‌اش را ببینید.</p>
 </div>
 
@@ -24,7 +24,7 @@
         <div class="doc-top">
           <app-avatar-circle [name]="doctor.user.full_name" [src]="doctor.user.avatar_url" [size]="56" />
           <div>
-            <h3 class="doc-name">{{ doctor.user.full_name }}</h3>
+            <h2 class="doc-name">{{ doctor.user.full_name }}</h2>
             <span class="badge" [class]="'tone-' + tone(doctor.specialty.name)"><app-icon [name]="icon(doctor.specialty.name)" [size]="15" />{{ doctor.specialty.name }}</span>
           </div>
         </div>

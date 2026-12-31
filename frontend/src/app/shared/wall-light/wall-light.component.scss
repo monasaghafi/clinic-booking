@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 @use 'variables' as *;
 @use 'kashi' as *;
 
@@ -12,7 +13,7 @@
   mask-image: linear-gradient(to right, #000 0%, #000 14%, transparent var(--fade, 62%));
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 14%, transparent var(--fade, 62%));
 
-  @media (max-width: $breakpoint-mobile) {
+  @include mobile {
     mask-image: var(--mask-mobile, linear-gradient(to right, #000, transparent 90%));
     -webkit-mask-image: var(--mask-mobile, linear-gradient(to right, #000, transparent 90%));
     opacity: var(--opacity-mobile, 0.5);
@@ -57,7 +58,7 @@
   opacity: 0;
   mask-image: radial-gradient(150px circle at var(--px, -200px) var(--py, -200px), rgba(0, 0, 0, 0.9), transparent);
   -webkit-mask-image: radial-gradient(150px circle at var(--px, -200px) var(--py, -200px), rgba(0, 0, 0, 0.9), transparent);
-  transition: opacity 0.5s $ease-standard;
+  transition: opacity $dur-slow $ease-standard;
 }
 
 :host(.on) .near {

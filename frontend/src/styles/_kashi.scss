@@ -33,7 +33,7 @@ $khatam: polygon(100.00% 50.00%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50
     pointer-events: none;
 
     // Narrow fields have no empty side, so the wall steps back behind the text.
-    @media (max-width: $breakpoint-mobile) {
+    @media (max-width: $bp-phone) {
       opacity: 0.4;
     }
   }

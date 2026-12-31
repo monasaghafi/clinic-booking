@@ -11,14 +11,14 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-2;
   color: $color-sage;
   font-size: $fs-sm;
   cursor: pointer;
   margin-bottom: $space-4;
 }
 
-h2 {
+h1 {
   @include page-title;
   margin-bottom: $space-5;
 }
@@ -47,11 +47,11 @@ h2 {
 
   &.total {
     border-bottom: none;
-    font-weight: 600;
+    font-weight: $fw-semibold;
 
     span:last-child {
       font-size: $fs-xl;
-      font-weight: 700;
+      font-weight: $fw-bold;
       color: $color-ink;
     }
   }
@@ -77,7 +77,7 @@ h2 {
   text-align: start;
   padding: $space-4;
   box-shadow: $shadow-xs;
-  transition: border-color 0.18s $ease-standard, box-shadow 0.18s $ease-standard;
+  transition: border-color $dur-fast $ease-standard, box-shadow $dur-fast $ease-standard;
 
   &:hover {
     border-color: $color-pine;
@@ -100,8 +100,8 @@ h2 {
   cursor: pointer;
 
   .po-title {
-    font-weight: 600;
-    margin-bottom: 4px;
+    font-weight: $fw-semibold;
+    margin-bottom: $space-1;
   }
 
   .po-sub {
@@ -126,7 +126,7 @@ h2 {
   background: $color-success-bg;
   color: $color-body;
   font-size: $fs-sm;
-  line-height: 1.8;
+  line-height: $lh-body;
 }
 
 .gateway-note app-icon {
@@ -136,5 +136,5 @@ h2 {
 .confirm-bar button {
   @include btn-primary;
   width: 100%;
-  min-height: 48px;
+  min-height: $control-lg;
 }

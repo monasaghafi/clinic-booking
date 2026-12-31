@@ -2,6 +2,11 @@
 @use 'mixins' as *;
 @use 'typography' as *;
 
+h3 {
+  @include panel-title;
+  margin-bottom: $space-4;
+}
+
 .history {
   margin-bottom: $space-4;
 }
@@ -10,9 +15,10 @@
   padding: $space-3 0;
   border-bottom: 1px solid $color-line;
 
-  h4 {
+  h3 {
     @include display-font;
     font-size: $fs-base;
+    margin: 0;
   }
 
   p {
@@ -35,7 +41,7 @@
 .visibility-tag {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: $space-1;
   margin-top: $space-2;
   font-size: $fs-xs;
   color: $color-sage;
@@ -54,7 +60,7 @@ hr {
     display: block;
     color: $color-sage;
     font-size: $fs-sm;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     margin-bottom: $space-2;
   }
 

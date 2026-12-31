@@ -3,11 +3,7 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-5;
-
-  h2 {
-    @include page-title;
-  }
+  @include topline;
 }
 
 .profile-grid {
@@ -34,37 +30,14 @@
 }
 
 .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-3;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-  }
+  @include form-row;
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: $fs-sm;
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  input,
-  select,
-  textarea {
-    @include form-input;
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .btn-primary {
   @include btn-primary;
   align-self: flex-start;
-  padding: 12px $space-6;
 }

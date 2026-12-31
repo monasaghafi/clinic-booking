@@ -5,7 +5,7 @@
 .topline {
   margin-bottom: $space-6;
 
-  h2 {
+  h1 {
     @include page-title;
   }
 
@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  transition: box-shadow 0.25s $ease-standard, border-color 0.2s $ease-standard, translate 0.25s $ease-out;
+  transition: box-shadow $dur-base $ease-standard, border-color $dur-base $ease-standard, translate $dur-base $ease-out;
 
   &:hover {
     border-color: $color-line-strong;
@@ -45,7 +45,7 @@
 .doc-name {
   @include display-font;
   font-size: $fs-lg;
-  margin-bottom: 4px;
+  margin-bottom: $space-1;
 }
 
 .badge {
@@ -68,21 +68,21 @@
   dt {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: $space-1;
     font-size: $fs-xs;
     color: $color-sage;
   }
 
   dd {
-    margin: 2px 0 0;
-    font-weight: 600;
+    margin: $space-half 0 0;
+    font-weight: $fw-semibold;
   }
 }
 
 .btn-book {
   @include btn-primary;
   width: 100%;
-  min-height: 44px;
+  min-height: $control;
 }
 
 .next {
@@ -91,7 +91,7 @@
   gap: $space-2;
   font-size: $fs-sm;
   color: $color-body;
-  padding: 10px $space-3;
+  padding: $space-3 $space-3;
   border-radius: $radius-sm;
   background: $color-firuzeh-tint;
 
@@ -108,7 +108,7 @@
   }
 
   b {
-    font-weight: 600;
+    font-weight: $fw-semibold;
     color: $color-ink;
   }
 }

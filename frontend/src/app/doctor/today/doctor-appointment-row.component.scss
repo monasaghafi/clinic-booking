@@ -17,7 +17,7 @@
   gap: $space-5;
   padding: $space-5 0;
 
-  @include mobile {
+  @include tablet {
     grid-template-columns: 84px minmax(0, 1fr);
     align-items: start;
     gap: $space-3 $space-4;
@@ -29,8 +29,8 @@
     display: block;
     font-family: $font-body;
     font-size: $fs-xl;
-    font-weight: 700;
-    line-height: 1.35;
+    font-weight: $fw-bold;
+    line-height: $lh-heading;
     color: $color-pine;
   }
 
@@ -49,7 +49,7 @@
 
   strong {
     font-size: $fs-md;
-    font-weight: 700;
+    font-weight: $fw-bold;
   }
 
   p {
@@ -61,7 +61,7 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: $space-2;
   margin-top: $space-2;
 }
 
@@ -71,13 +71,16 @@
   justify-content: flex-end;
   gap: $space-2;
 
+  @include tablet {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
   @include mobile {
     grid-column: 1 / -1;
-    justify-content: flex-start;
 
     button {
       flex: 1 1 auto;
-      min-height: 44px;
     }
   }
 }
@@ -92,7 +95,7 @@
 
 .btn-text {
   @include btn-base;
-  padding: 0 12px;
+  padding: 0 $space-3;
   border: 1px solid transparent;
   background: transparent;
 }

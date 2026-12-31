@@ -19,16 +19,16 @@
   gap: $space-10;
   align-items: start;
 
-  @include mobile {
+  @include tablet {
     grid-template-columns: minmax(0, 1fr);
     gap: $space-8;
   }
 }
 
 .band-copy {
-  padding-inline-end: 500px;
+  padding-inline-end: 504px;
 
-  @include mobile {
+  @include tablet {
     padding: 0;
   }
 
@@ -40,9 +40,9 @@
 .field-line {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-2;
   color: $color-firuzeh-bright;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   text-decoration: none;
 
   &:hover {
@@ -73,7 +73,7 @@
 
 .bio {
   font-size: $fs-md;
-  line-height: 1.9;
+  line-height: $lh-body;
   color: $color-body;
   max-width: 60ch;
 }
@@ -117,8 +117,8 @@
   }
 
   dd {
-    margin: 4px 0 0;
-    font-weight: 600;
+    margin: $space-1 0 0;
+    font-weight: $fw-semibold;
   }
 
   @include mobile {
@@ -166,13 +166,13 @@ h2 {
 
       .sm {
         grid-column: 1 / -1;
-        min-height: 42px;
+        min-height: $control;
       }
     }
   }
 
   strong {
-    font-weight: 600;
+    font-weight: $fw-semibold;
   }
 
   p {
@@ -187,27 +187,27 @@ h2 {
   }
 
   .price {
-    font-weight: 600;
+    font-weight: $fw-semibold;
     white-space: nowrap;
   }
 }
 
 .sm {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: $control-sm;
+  padding: 0 $space-4;
   font-size: $fs-sm;
 }
 
 .place {
   app-icon {
-    margin-top: 3px;
+    margin-top: $space-1;
     color: $color-pine;
   }
 
   display: flex;
   gap: $space-3;
   color: $color-body;
-  line-height: 1.9;
+  line-height: $lh-body;
 }
 
 .side {
@@ -217,7 +217,7 @@ h2 {
   margin-top: -216px;
   z-index: 1;
 
-  @include mobile {
+  @include tablet {
     position: static;
     margin-top: 0;
   }

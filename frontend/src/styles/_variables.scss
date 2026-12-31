@@ -26,13 +26,15 @@ $color-canvas:       #F1F2FB;  // signed-in app canvas behind white panels
 
 $color-line:        #E1E4F3;  // hairline
 $color-line-strong: #C0C6E2;  // input borders
+$color-line-control: #858CB4;  // edge of inputs and checkboxes, 3:1 on white
+$color-placeholder:  #686F97;  // 4.5:1 on white
 $color-bronze-soft: rgba(36, 65, 192, 0.24); // focus ring
 
 // ---- Tilework ----
 // One meaning each, on every screen: firuzeh = a free time, lapis = yours
 // or chosen, saffron = now, or waiting for someone.
 $color-lapis:          #17247E;  // large fields: hero, rail, sign-in wall
-$color-firuzeh:        #08807F;
+$color-firuzeh:        #077573;
 $color-firuzeh-deep:   #05605F;
 $color-firuzeh-tint:   #DAF3F0;
 $color-firuzeh-bright: #45DACB;  // on lapis only
@@ -62,19 +64,30 @@ $color-stamp:      #C0341D;
 $font-body:    'Vazirmatn Variable', 'Segoe UI', Tahoma, sans-serif;
 $font-mono:    $font-body; // tabular figures
 
-// Type scale (px / line-height in _typography.scss)
-$fs-xs:   12px;   // caption-sm
-$fs-sm:   13px;   // caption
-$fs-base: 15px;   // body-sm, UI default
-$fs-md:   16px;   // body, title-sm
-$fs-lg:   18px;   // title-md
-$fs-xl:   22px;   // title-lg
-$fs-2xl:  28px;   // display-sm
-$fs-3xl:  36px;   // display-md
-$fs-4xl:  48px;   // display-lg
-$fs-5xl:  60px;   // display-xl (home hero)
+// Type scale. Neighbouring levels differ by at least 2px, so a level is
+// always visible: note, secondary, body, card title, section, page, display.
+$fs-xs:   12px;   // notes, tags, axis labels
+$fs-sm:   14px;   // secondary text, field labels
+$fs-base: 16px;   // body, buttons, inputs, names
+$fs-md:   $fs-base;
+$fs-lg:   18px;   // card title
+$fs-xl:   22px;   // section title in a panel, big times
+$fs-2xl:  28px;   // page title
+$fs-3xl:  36px;   // public section title
+$fs-4xl:  48px;   // public page title
+$fs-5xl:  60px;
 
-// ---- Spacing (4px base) ----
+$fw-regular:  400;
+$fw-medium:   500;
+$fw-semibold: 600;
+$fw-bold:     700;
+
+$lh-heading: 1.4;
+$lh-ui:      1.5;
+$lh-body:    1.8;  // Persian needs the room for its dots and descenders
+
+// ---- Spacing: 4px grid. The 2px half step is only for optical nudges ----
+$space-half: 2px;
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
@@ -87,29 +100,59 @@ $space-9: 48px;
 $space-10: 64px;
 $space-section: 96px;
 
-// ---- Radius (hierarchical) ----
-$radius-xs: 4px;    // tags inside dense tables
-$radius-sm: 8px;    // buttons, inputs, nav items
-$radius-md: 10px;   // cards, panels
-$radius-lg: 14px;
-$radius-xl: 16px;   // hero product card, modals
-$radius-pill: 9999px; // segmented control, badges
-// ---- Elevation ----
-// Shadows are lapis, never grey, and come in three heights: resting on the
-// page, lifted under the pointer, and floating over other content.
-$shadow-xs: 0 1px 2px rgba(23, 36, 126, 0.07);
-$shadow-card: 0 1px 2px rgba(23, 36, 126, 0.05), 0 6px 16px -8px rgba(23, 36, 126, 0.12);
-$shadow-card-hover: 0 2px 4px rgba(23, 36, 126, 0.05), 0 18px 32px -16px rgba(23, 36, 126, 0.32);
-$shadow-float: 0 2px 6px rgba(11, 18, 80, 0.06), 0 32px 64px -28px rgba(11, 18, 80, 0.45);
-$shadow-modal: 0 4px 12px rgba(11, 18, 80, 0.1), 0 40px 80px -24px rgba(11, 18, 80, 0.55);
-$shadow-primary: 0 1px 2px rgba(23, 36, 126, 0.3), 0 8px 16px -8px rgba(36, 65, 192, 0.65);
+// ---- Control heights: three sizes for everything that is pressed or typed in ----
+$control-sm: 36px;  // actions inside a table row, segmented control
+$control:    44px;  // buttons, inputs, selects, icon buttons
+$control-lg: 48px;  // the one main action of a public page or the booking
+
+// ---- Radius: grows with the size of the thing ----
+$radius-xs: 4px;    // tiles on a board
+$radius-sm: 8px;    // buttons, inputs, tags
+$radius-md: 12px;   // wells, rows, cards inside a panel
+$radius-lg: 16px;   // panels, dialogs
+$radius-pill: 9999px;
+
+// ---- Elevation: soft, lapis-tinted, built from a contact and a cast shadow ----
+// Level 0 is the canvas; 1 rests on it; 2 is lifted by the pointer; 3 floats
+// over a coloured field or other content; 4 is a dialog over a veil.
+$shadow-xs: 0 1px 2px rgba(23, 36, 126, 0.06);
+$shadow-card: 0 1px 2px rgba(23, 36, 126, 0.04), 0 4px 12px -2px rgba(23, 36, 126, 0.06);
+$shadow-card-hover: 0 2px 4px rgba(23, 36, 126, 0.04), 0 16px 32px -8px rgba(23, 36, 126, 0.16);
+$shadow-float: 0 2px 6px rgba(11, 18, 80, 0.05), 0 12px 24px -8px rgba(11, 18, 80, 0.1), 0 32px 64px -16px rgba(11, 18, 80, 0.2);
+$shadow-modal: 0 8px 16px -4px rgba(11, 18, 80, 0.12), 0 40px 80px -16px rgba(11, 18, 80, 0.38);
+$shadow-primary: 0 1px 2px rgba(23, 36, 126, 0.2), 0 6px 14px -4px rgba(36, 65, 192, 0.36);
+$shadow-primary-hover: 0 2px 4px rgba(23, 36, 126, 0.2), 0 12px 22px -6px rgba(36, 65, 192, 0.46);
+$shadow-dock: 0 -1px 0 rgba(23, 36, 126, 0.06), 0 -12px 28px -8px rgba(11, 18, 80, 0.16);
+$shadow-tile: 0 8px 14px -6px rgba(36, 65, 192, 0.5);
+$shadow-tile-free: 0 8px 14px -6px rgba(8, 128, 127, 0.5);
+$shadow-marker: 0 8px 20px -8px rgba(7, 12, 56, 0.6);
+$focus-ring: 0 0 0 3px $color-bronze-soft;
+
+// ---- Layers, bottom to top ----
+$z-bar: 10;
+$z-rail: 20;
+$z-nav: 30;
+$z-dock: 40;
+$z-popover: 100;
+$z-dialog: 500;
+$z-toast: 1000;
 
 // ---- Motion ----
+$dur-fast: 0.15s;  // colour and press
+$dur-base: 0.25s;  // something moves or opens
+$dur-slow: 0.45s;  // a star turns, a page part arrives
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 $ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 
 // ---- Layout ----
 $rail-width: 240px;
+$rail-compact: 88px;
 $content-max-width: 1160px;
-$breakpoint-mobile: 760px;
+$content-max-wide: 1320px;
+
+// Breakpoints: phone (tab bar, one column), tablet (compact rail, side
+// panels stack), desktop, and wide (more room, same line lengths).
+$bp-phone: 760px;
+$bp-tablet: 1080px;
+$bp-wide: 1600px;

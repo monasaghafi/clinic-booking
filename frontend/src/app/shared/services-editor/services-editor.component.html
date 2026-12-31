@@ -1,6 +1,6 @@
 <div class="editor">
   <form class="service-form" (ngSubmit)="save()">
-    <h4>{{ editingId() ? 'ویرایش خدمت' : 'افزودن خدمت جدید' }}</h4>
+    <h2>{{ editingId() ? 'ویرایش خدمت' : 'افزودن خدمت جدید' }}</h2>
     <div class="field">
       <label for="svc-name">نام خدمت</label>
       <input
@@ -30,7 +30,7 @@
           name="duration"
           type="number"
           min="5"
-          [placeholder]="defaultDuration() + ' (پیش‌فرض)'"
+          [placeholder]="defaultDuration() | faNum"
           [ngModel]="form().duration"
           (ngModelChange)="patchForm({ duration: $event })"
         />
@@ -42,7 +42,7 @@
           name="price"
           type="number"
           min="0"
-          [placeholder]="(defaultPrice() | faNum) + ' (پیش‌فرض)'"
+          [placeholder]="defaultPrice() | faNum"
           [ngModel]="form().price"
           (ngModelChange)="patchForm({ price: $event })"
         />

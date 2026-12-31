@@ -5,31 +5,31 @@
 
 @mixin display-font {
   font-family: $font-body;
-  font-weight: 700;
+  font-weight: $fw-bold;
   letter-spacing: 0;
-  line-height: 1.45;
+  line-height: $lh-heading;
   color: $color-ink;
 }
 
-@mixin display-xl { @include display-font; font-size: $fs-5xl; line-height: 1.35; }
-@mixin display-lg { @include display-font; font-size: $fs-4xl; line-height: 1.35; }
-@mixin display-md { @include display-font; font-size: $fs-3xl; line-height: 1.4; }
-@mixin display-sm { @include display-font; font-size: $fs-2xl; line-height: 1.35; }
-@mixin title-lg { font-family: $font-body; font-size: $fs-xl; font-weight: 700; line-height: 1.45; }
-@mixin title-md { font-family: $font-body; font-size: $fs-lg; font-weight: 600; line-height: 1.5; }
-@mixin title-sm { font-family: $font-body; font-size: $fs-md; font-weight: 600; line-height: 1.5; }
+@mixin display-xl { @include display-font; font-size: $fs-5xl; line-height: $lh-heading; }
+@mixin display-lg { @include display-font; font-size: $fs-4xl; line-height: $lh-heading; }
+@mixin display-md { @include display-font; font-size: $fs-3xl; line-height: $lh-heading; }
+@mixin display-sm { @include display-font; font-size: $fs-2xl; line-height: $lh-heading; }
+@mixin title-lg { font-family: $font-body; font-size: $fs-xl; font-weight: $fw-bold; line-height: $lh-heading; }
+@mixin title-md { font-family: $font-body; font-size: $fs-lg; font-weight: $fw-semibold; line-height: $lh-ui; }
+@mixin title-sm { font-family: $font-body; font-size: $fs-md; font-weight: $fw-semibold; line-height: $lh-ui; }
 
 // Kept for screens that still use it: a quiet caption, not an eyebrow.
 @mixin eyebrow {
   font-family: $font-body;
   font-size: $fs-sm;
-  font-weight: 500;
+  font-weight: $fw-medium;
   color: $color-sage;
 }
 
 @mixin body-font {
   font-family: $font-body;
-  font-weight: 400;
+  font-weight: $fw-regular;
 }
 
 @mixin mono-font {

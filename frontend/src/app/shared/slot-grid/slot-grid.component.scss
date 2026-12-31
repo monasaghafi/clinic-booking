@@ -3,7 +3,7 @@
 .slots {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 6px;
+  gap: $space-2;
 }
 
 .none {
@@ -26,23 +26,23 @@
 // Same language as the clinic board: a firuzeh tile is a free time, a
 // lapis tile is the one you chose.
 .slot {
-  min-height: 46px;
+  min-height: $control;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: $radius-sm;
   background: $color-firuzeh-tint;
   color: $color-firuzeh-deep;
   font-family: inherit;
   font-size: $fs-md;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, color 0.15s $ease-standard, translate 0.2s $ease-out, box-shadow 0.2s $ease-standard;
+  transition: background $dur-fast $ease-standard, color $dur-fast $ease-standard, translate $dur-base $ease-out, box-shadow $dur-base $ease-standard;
 
   &:hover {
     background: $color-firuzeh;
     color: $color-white;
     translate: 0 -2px;
-    box-shadow: 0 8px 14px -8px rgba(8, 128, 127, 0.8);
+    box-shadow: $shadow-tile-free;
   }
 
   &.selected {

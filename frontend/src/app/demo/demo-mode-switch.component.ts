@@ -20,30 +20,34 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
   `,
   styles: [
     `
+      @use 'variables' as *;
+      @use 'mixins' as *;
+
       .switch {
         position: fixed;
-        bottom: 18px;
+        bottom: $space-4;
         left: 50%;
         transform: translateX(-50%);
-        z-index: 50;
+        z-index: $z-dock;
         display: flex;
         align-items: center;
-        gap: 4px;
-        padding: 6px;
-        border-radius: 10px;
-        background: #0b1250;
-        box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
-        font-size: 13px;
+        gap: $space-1;
+        padding: $space-1;
+        border-radius: $radius-md;
+        background: $color-pine-deep;
+        box-shadow: $shadow-float;
+        font-size: $fs-sm;
         white-space: nowrap;
       }
       .label {
-        color: rgba(255, 255, 255, 0.6);
-        padding: 0 10px;
+        color: rgba(255, 255, 255, 0.72);
+        padding: 0 $space-3;
       }
       button {
         border: 0;
-        border-radius: 10px;
-        padding: 8px 14px;
+        border-radius: $radius-sm;
+        min-height: $control-sm;
+        padding: 0 $space-4;
         font: inherit;
         font-weight: 600;
         color: rgba(255, 255, 255, 0.85);
@@ -51,10 +55,10 @@ import { setDemoClinicMode } from './mock-backend.interceptor';
         cursor: pointer;
       }
       button.on {
-        background: #fff;
-        color: #2441c0;
+        background: $color-white;
+        color: $color-pine;
       }
-      @media (max-width: 560px) {
+      @include mobile {
         .switch {
           bottom: 84px;
         }

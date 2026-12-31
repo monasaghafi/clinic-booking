@@ -12,7 +12,7 @@ Each colour has one meaning, on every screen.
 |---|---|---|
 | `lapis` | `#17247E` | large fields: hero, side rail, sign-in wall, ticket stub. Always lit from a corner (`$lapis-depth`), never flat |
 | `pine` (primary) | `#2441C0` | actions, and what you chose or booked |
-| `firuzeh` | `#08807F` (tint `#DAF3F0`, on lapis `#45DACB`) | a free time, a doctor available, an in-person visit |
+| `firuzeh` | `#077573` (tint `#DAF3F0`, on lapis `#45DACB`) | a free time, a doctor available, an in-person visit |
 | `saffron` | `#C98A0B` (tint `#FDF0D5`, on lapis `#FFC145`) | now, or waiting for someone |
 | `rose` | `#C42E68` (tint `#FCE8F0`, on lapis `#FF6FA3`) | people and care: patients, heart |
 | `violet` | `#6A45C4` (tint `#F0EBFC`) | online visits, skin and hair |
@@ -31,12 +31,13 @@ A medical field keeps its tone everywhere (`serviceTone()` in `shared/service-ic
 
 - **Wall light** (`<app-wall-light>`): the tile wall with a shaft of seven-colour light on it, as through an orosi window. It belongs to a lapis field marked `data-lit`.
 - **Star ground** (`star-ground` and `app-canvas` mixins): faint star outlines with a little turquoise, rose or saffron light at the edges. For public bands and panel backgrounds.
-- Shadows are lapis, never grey, in three heights: `$shadow-card` (resting), `$shadow-card-hover` (lifted), `$shadow-float` (over other content).
+- Shadows are lapis, never grey, and soft: a contact shadow plus a cast one. Depth has five levels: canvas (none), `$shadow-card` (resting), `$shadow-card-hover` (lifted), `$shadow-float` (over a lapis field or other content), `$shadow-modal` (dialog). Stacking order uses the `$z-*` tokens.
 
 ## Type
 
 - **Vazirmatn** for everything. Headings, doctor names and big times are 700, card titles 600, text 400.
-- Sizes come only from the `$fs-*` scale in `_variables.scss`: 12, 13, 15, 16, 18, 22, 28, 36, 48, 60.
+- Sizes come only from the `$fs-*` scale: 12 note, 14 secondary, 16 body and controls, 18 panel title, 22 section, 28 page title, 36, 48 and 60 on public pages. Weights are `$fw-*`, line heights `$lh-heading` 1.4, `$lh-ui` 1.5, `$lh-body` 1.8.
+- One `h1` per page (the page title), `h2` for panels, `h3` inside them. No level is skipped.
 - The font is served from the site itself through `@fontsource-variable`. No request goes to Google Fonts.
 - Persian is never letter-spaced.
 
@@ -46,12 +47,22 @@ A medical field keeps its tone everywhere (`serviceTone()` in `shared/service-ic
 - **Board**: doctors as rows, the day as a time axis. Public (`home/day-board`) shows free times; `shared/schedule-board` shows booked visits on the admin dashboard and the doctor's day. On phones both become rows of readable tiles.
 - **Khatam**: an eight-point star with a number, only for real sequences (booking steps, what happens after choosing a time).
 
+## Scales
+
+- **Spacing:** a 4px grid, `$space-1` to `$space-10` (4, 8, 12, 16, 20, 24, 32, 40, 48, 64) and `$space-section` 96. `$space-half` (2px) is only for optical nudges. Panels pad with `--card-pad`: 24, or 16 on phones.
+- **Controls:** `$control` 44px for every button, input and select; `$control-sm` 36px inside table rows; `$control-lg` 48px for the main action of a page. A field and the button beside it are always the same height.
+- **Radius:** 4 tiles, 8 controls and tags, 12 wells and rows, 16 panels and dialogs.
+- **Motion:** `$dur-fast` 0.15s for colour and press, `$dur-base` 0.25s when something moves, `$dur-slow` 0.45s when a star turns.
+- **Contrast:** text is at least 4.5:1 on the ground it sits on, tints included; the edge of an input (`$color-line-control`) at least 3:1. Check both when changing a colour.
+
+Shared blocks are mixins in `_mixins.scss`: `topline`, `panel-title`, `field`, `form-row`, `card`, `btn-*`, `btn-sm`. Use them rather than repeating the rules in a component.
+
 ## Layout
 
 - Public pages open with a lapis nav that joins the field below it. A white panel (board, booking card) is set into the lower edge of the field.
-- Panels: lapis rail on desktop, bottom tab bar on phones.
+- Four sizes, through the `mobile`, `tablet` and `wide` mixins: phone up to 760 (tab bar, one column), tablet up to 1080 (88px rail with labels under the icons, side panels stack, boards become rows of readable times), desktop, and wide from 1600 (the page column grows from 1160 to 1320).
+- Every page uses `page-column`, so the edges of title, panels and actions line up.
 - Booking: steps on one side, a sticky summary with price and the main button on the other. On phones the summary is a bar above the tabs.
-- Radius: 4px tiles, 6px tags, 8px buttons and inputs, 14–16px panels.
 - One main button per row. Cancelling is red text and never filled.
 
 ## Motion

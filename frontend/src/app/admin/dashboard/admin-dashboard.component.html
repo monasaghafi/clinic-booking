@@ -2,7 +2,7 @@
   <app-wall-light />
   <div class="day-head">
     <div>
-      <h2>{{ today | faDate: 'weekday' }}</h2>
+      <h1>{{ today | faDate: 'weekday' }}</h1>
       @if (stats(); as s) {
         <p>
           امروز {{ s.appointments_today | faNum }} نوبت ثبت شده
@@ -57,7 +57,7 @@
 
   <div class="lower">
     <section class="panel">
-      <h3 class="tone-saffron"><span class="h-icon"><app-icon name="hourglass" [size]="20" /></span>منتظر تایید</h3>
+      <h2 class="tone-saffron"><span class="h-icon"><app-icon name="hourglass" [size]="20" /></span>منتظر تایید</h2>
       @if (waiting().length) {
         <ul class="waiting">
           @for (a of waiting(); track a.id) {
@@ -73,7 +73,7 @@
       }
     </section>
     <section class="panel revenue">
-      <h3 class="tone-pesteh"><span class="h-icon"><app-icon name="wallet" [size]="20" /></span>درآمد کل</h3>
+      <h2 class="tone-pesteh"><span class="h-icon"><app-icon name="wallet" [size]="20" /></span>درآمد کل</h2>
       <p class="revenue-value">{{ stats()!.total_revenue | faNum }} <small>تومان</small></p>
       <p class="revenue-sub">مجموع پرداخت‌های آنلاین موفق</p>
     </section>

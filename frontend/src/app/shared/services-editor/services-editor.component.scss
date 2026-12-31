@@ -7,7 +7,7 @@
   gap: $space-6;
   align-items: start;
 
-  @include mobile {
+  @include tablet {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -21,9 +21,8 @@
   background: $color-bone;
   border: 1px solid $color-line;
 
-  h4 {
-    font-size: $fs-md;
-    font-weight: 700;
+  h2 {
+    @include panel-title;
   }
 }
 
@@ -34,28 +33,13 @@
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: $fs-sm;
-    font-weight: 600;
-    margin-bottom: $space-1;
-  }
-
-  input,
-  textarea {
-    @include form-input;
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .hint {
   font-size: $fs-xs;
   color: $color-sage;
-  line-height: 1.7;
+  line-height: $lh-body;
 }
 
 .actions {
@@ -116,7 +100,11 @@
     }
 
     .link {
-      min-height: 40px;
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: $space-1;
+      white-space: nowrap;
+      min-height: $control;
     }
   }
 
@@ -126,26 +114,26 @@
 
   &.editing {
     border-color: $color-pine;
-    box-shadow: 0 0 0 3px $color-bronze-soft;
+    box-shadow: $focus-ring;
   }
 }
 
 .order {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: $space-1;
 
   button {
     display: grid;
     place-items: center;
     padding: 0;
     width: 28px;
-    height: 24px;
+    height: 28px;
     border: 1px solid $color-line;
-    border-radius: 6px;
+    border-radius: $radius-sm;
     background: $color-white;
     color: $color-sage;
-    font-size: 9px;
+    font-size: $fs-xs;
     cursor: pointer;
 
     &:disabled {
@@ -161,34 +149,34 @@
 }
 
 .name {
-  font-weight: 700;
+  font-weight: $fw-bold;
 }
 
 .tag-off {
   margin-inline-start: $space-2;
-  padding: 1px 8px;
+  padding: 1px $space-2;
   border-radius: $radius-pill;
   background: $color-neutral-bg;
   color: $color-sage;
   font-size: $fs-xs;
-  font-weight: 600;
+  font-weight: $fw-semibold;
 }
 
 .desc {
   color: $color-sage;
   font-size: $fs-sm;
-  margin-top: 2px;
+  margin-top: $space-half;
 }
 
 .meta {
   margin-top: $space-1;
   font-size: $fs-sm;
   color: $color-pine;
-  font-weight: 600;
+  font-weight: $fw-semibold;
 
   .muted {
     color: $color-sage;
-    font-weight: 400;
+    font-weight: $fw-regular;
     font-size: $fs-xs;
   }
 }
@@ -203,15 +191,16 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: $space-1;
   border: 0;
   background: transparent;
   color: $color-pine;
   font: inherit;
   font-size: $fs-sm;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 8px;
+  font-weight: $fw-semibold;
+  min-height: $control-sm;
+  padding: 0 $space-2;
+  border-radius: $radius-sm;
   cursor: pointer;
 
   &:hover {

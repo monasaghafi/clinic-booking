@@ -96,16 +96,16 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: $space-3;
   font-family: $font-body;
-  font-weight: 700;
+  font-weight: $fw-bold;
   font-size: $fs-lg;
   color: $color-ink;
   text-decoration: none;
 
   .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -138,7 +138,7 @@
     inset-inline-start: 13px;
     color: $color-sage;
     pointer-events: none;
-    transition: color 0.15s $ease-standard;
+    transition: color $dur-fast $ease-standard;
   }
 
   &:focus-within > app-icon {
@@ -148,14 +148,14 @@
 
 .peek {
   position: absolute;
-  top: 3px;
-  inset-inline-end: 3px;
+  top: 2px;
+  inset-inline-end: 2px;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 6px;
+  border-radius: $radius-sm;
   background: none;
   color: $color-sage;
 
@@ -177,13 +177,13 @@
     display: block;
     color: $color-ink;
     font-size: $fs-sm;
-    font-weight: 600;
-    margin-bottom: 6px;
+    font-weight: $fw-semibold;
+    margin-bottom: $space-2;
   }
 
   input {
     @include form-input;
-    min-height: 46px;
+    min-height: $control;
     padding-inline: 44px;
   }
 }
@@ -203,7 +203,7 @@
 button.btn-primary {
   @include btn-primary;
   width: 100%;
-  min-height: 48px;
+  min-height: $control-lg;
   font-size: $fs-md;
 }
 
@@ -215,6 +215,6 @@ button.btn-primary {
 
   a {
     color: $color-pine;
-    font-weight: 600;
+    font-weight: $fw-semibold;
   }
 }

@@ -6,29 +6,52 @@
 @use 'kashi' as *;
 
 @mixin mobile {
-  @media (max-width: $breakpoint-mobile) {
+  @media (max-width: $bp-phone) {
     @content;
   }
 }
 
-// ---- Buttons: 40px high, 8px radius, weight 600 ----
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+// The page column: one width for every page, so edges line up between them.
+@mixin page-column {
+  width: 100%;
+  max-width: $content-max-width;
+  margin-inline: auto;
+
+  @include wide {
+    max-width: $content-max-wide;
+  }
+}
+
+// ---- Buttons: 44px high, 8px radius, weight 600 ----
 @mixin btn-base {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: $space-2;
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: $control;
+  padding: 0 $space-5;
   border-radius: $radius-sm;
   font-family: $font-body;
   font-size: $fs-base;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, border-color 0.15s $ease-standard, color 0.15s $ease-standard,
-    box-shadow 0.2s $ease-standard, transform 0.2s $ease-out;
+  transition: background $dur-fast $ease-standard, border-color $dur-fast $ease-standard, color $dur-fast $ease-standard,
+    box-shadow $dur-base $ease-standard, transform $dur-base $ease-out;
 
   &:active:not(:disabled) {
     transform: scale(0.97);
@@ -49,6 +72,7 @@
   &:hover {
     background: $color-pine-soft;
     border-color: $color-pine-soft;
+    box-shadow: $shadow-primary-hover;
   }
 
   &:disabled {
@@ -74,6 +98,14 @@
   }
 }
 
+// The same button inside a table row.
+@mixin btn-sm {
+  min-height: $control-sm;
+  padding: 0 $space-3;
+  gap: $space-1;
+  font-size: $fs-sm;
+}
+
 @mixin btn-outline-muted {
   @include btn-ghost;
   color: $color-sage;
@@ -83,9 +115,9 @@
 @mixin card {
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
   box-shadow: $shadow-card;
-  padding: $space-6;
+  padding: var(--card-pad);
 }
 
 // A grey well for grouped or secondary content.
@@ -99,24 +131,28 @@
 @mixin pill {
   border: 0;
   background: transparent;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 7px;
+  min-height: $control-sm;
+  padding: 0 $space-4;
+  border-radius: $radius-sm;
   font-family: $font-body;
   font-size: $fs-sm;
-  font-weight: 500;
+  font-weight: $fw-medium;
   color: $color-sage;
   cursor: pointer;
-  transition: background 0.15s $ease-standard, color 0.15s $ease-standard;
+  transition: background $dur-fast $ease-standard, color $dur-fast $ease-standard;
 
   &:hover {
     color: $color-ink;
   }
 
+  &:active {
+    transform: scale(0.97);
+  }
+
   &.active {
     background: $color-white;
     color: $color-pine;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     box-shadow: 0 0 0 1px $color-line, $shadow-xs;
   }
 }
@@ -125,12 +161,12 @@
 @mixin status-tag($bg, $fg) {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: $space-1;
   font-size: $fs-xs;
   line-height: 1;
-  padding: 6px 9px;
-  border-radius: 6px;
-  font-weight: 600;
+  padding: $space-2 $space-2;
+  border-radius: $radius-sm;
+  font-weight: $fw-semibold;
   white-space: nowrap;
   background: $bg;
   color: $fg;
@@ -139,26 +175,86 @@
 // ---- Text input: 42px, 8px radius, primary focus ring ----
 @mixin form-input {
   width: 100%;
-  min-height: 42px;
-  padding: 9px 12px;
-  border: 1px solid $color-line-strong;
+  min-height: $control;
+  padding: $space-2 $space-3;
+  border: 1px solid $color-line-control;
   border-radius: $radius-sm;
   font-size: $fs-base;
   font-family: $font-body;
   background: $color-white;
   color: $color-ink;
   box-shadow: $shadow-xs;
-  transition: border-color 0.15s $ease-standard, box-shadow 0.15s $ease-standard;
+  transition: border-color $dur-fast $ease-standard, box-shadow $dur-fast $ease-standard;
 
   &::placeholder {
-    color: rgba($color-sage, 0.75);
+    color: $color-placeholder;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: $color-sage;
   }
 
   &:focus {
     outline: none;
     border-color: $color-pine;
-    box-shadow: 0 0 0 3px $color-bronze-soft;
+    box-shadow: $focus-ring;
   }
+}
+
+// A label over its input, the same on every form.
+@mixin field {
+  label {
+    display: block;
+    margin-bottom: $space-2;
+    color: $color-body;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+  }
+
+  input,
+  select,
+  textarea {
+    @include form-input;
+
+    &:disabled {
+      background: $color-neutral-bg;
+      color: $color-sage;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+@mixin form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Page title and its one-line explanation.
+@mixin topline {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  margin-bottom: $space-6;
+
+  h1 {
+    @include page-title;
+  }
+}
+
+// Title of a panel on a page.
+@mixin panel-title {
+  font-size: $fs-lg;
+  font-weight: $fw-bold;
+  line-height: $lh-ui;
 }
 
 // ---- Avatar fallback (initials) ----
@@ -173,7 +269,7 @@
   justify-content: center;
   flex-shrink: 0;
   font-family: $font-body;
-  font-weight: 600;
+  font-weight: $fw-semibold;
 }
 
 // The signed-in canvas: the star outline of the tile wall, drawn faintly at
@@ -247,9 +343,9 @@
 // Page title row used by every signed-in screen.
 @mixin page-title {
   font-family: $font-body;
-  font-weight: 700;
+  font-weight: $fw-bold;
   font-size: $fs-2xl;
-  line-height: 1.45;
+  line-height: $lh-heading;
   color: $color-ink;
 
   @include mobile {

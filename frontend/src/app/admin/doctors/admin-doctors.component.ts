@@ -4,8 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { Doctor, Schedule, Specialty } from '../../models/models';
+import { FaDigitsPipe } from '../../shared/fa-format';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { PhotoPickerComponent } from '../../shared/photo-picker/photo-picker.component';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
+import { serviceIcon } from '../../shared/service-icon/service-icon.component';
 
 // day_of_week 0=Monday .. 6=Sunday (matches the backend's Python weekday() convention).
 const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'];
@@ -13,11 +17,12 @@ const DAY_LABELS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پن
 @Component({
   selector: 'app-admin-doctors',
   standalone: true,
-  imports: [FormsModule, AvatarCircleComponent, PhotoPickerComponent],
+  imports: [FaDigitsPipe, FormsModule, AvatarCircleComponent, PhotoPickerComponent, IconComponent, EmptyStateComponent],
   templateUrl: './admin-doctors.component.html',
   styleUrl: './admin-doctors.component.scss'
 })
 export class AdminDoctorsComponent {
+  readonly icon = serviceIcon;
   private readonly adminService = inject(AdminService);
   private readonly toastService = inject(ToastService);
 
@@ -26,6 +31,7 @@ export class AdminDoctorsComponent {
 
   readonly loading = signal(true);
   readonly saving = signal(false);
+  readonly showForm = signal(false);
   readonly doctors = signal<Doctor[]>([]);
   readonly specialties = signal<Specialty[]>([]);
 
@@ -100,6 +106,7 @@ export class AdminDoctorsComponent {
           this.fullName.set('');
           this.phone.set('');
           this.bio.set('');
+          this.showForm.set(false);
           this.toastService.show('حساب پزشک ساخته شد.');
           this.refreshDoctors();
         },

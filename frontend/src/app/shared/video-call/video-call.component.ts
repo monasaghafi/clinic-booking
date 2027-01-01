@@ -8,13 +8,15 @@ import { VideoService } from '../../services/video.service';
 import { Appointment } from '../../models/models';
 import { SignalingMessage } from '../../models/video-signaling.model';
 import { AvatarCircleComponent } from '../avatar-circle/avatar-circle.component';
+import { IconComponent } from '../icon/icon.component';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
 
 const STUN_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
 
 @Component({
   selector: 'app-video-call',
   standalone: true,
-  imports: [AvatarCircleComponent],
+  imports: [AvatarCircleComponent, IconComponent, EmptyStateComponent],
   templateUrl: './video-call.component.html',
   styleUrl: './video-call.component.scss'
 })

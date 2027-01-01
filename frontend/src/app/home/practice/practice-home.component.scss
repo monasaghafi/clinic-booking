@@ -1,6 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 @use 'public' as *;
 
 // Public home of a single doctor's practice. Same system as the clinic
@@ -12,11 +13,14 @@
 // ---- hero ----
 .hero {
   position: relative;
-  padding: 80px 0 $space-section;
-  @include hero-gradient;
+  isolation: isolate;
+  background: $lapis-depth;
+  color: $color-white;
+  --fade: 60%;
+  padding: calc(72px + #{$space-10}) 0 80px;
 
   @include mobile {
-    padding: $space-8 0 $space-10;
+    padding: calc(60px + #{$space-8}) 0 $space-10;
   }
 }
 
@@ -26,7 +30,7 @@
   gap: $space-10;
   align-items: center;
 
-  @include mobile {
+  @include tablet {
     grid-template-columns: minmax(0, 1fr);
     gap: $space-8;
   }
@@ -34,10 +38,14 @@
 
 h1 {
   @include display-xl;
-  margin-top: $space-4;
+  color: $color-white;
+
+  @include tablet {
+    font-size: $fs-4xl;
+  }
 
   @include mobile {
-    font-size: 38px;
+    font-size: $fs-3xl;
   }
 }
 
@@ -45,7 +53,7 @@ h1 {
   margin-top: $space-4;
   max-width: 44ch;
   font-size: $fs-lg;
-  color: $color-body;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .hero-actions {
@@ -61,22 +69,61 @@ h1 {
   gap: $space-4 $space-8;
   margin: $space-8 0 0;
   padding-top: $space-5;
-  border-top: 1px solid $color-line;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 
   dt {
-    font-size: $fs-xs;
-    color: $color-sage;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $fs-sm;
+    color: rgba(255, 255, 255, 0.78);
   }
 
   dd {
-    margin: 2px 0 0;
-    font-weight: 600;
+    margin: $space-half 0 0;
+    font-weight: $fw-semibold;
   }
 
   a {
-    color: $color-ink;
+    color: $color-white;
     text-decoration: none;
   }
+}
+
+.hero {
+  .field-line {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $fs-md;
+    font-weight: $fw-semibold;
+    color: $color-firuzeh-bright;
+  }
+
+  .hero-actions .btn-primary {
+    background: $color-white;
+    border-color: $color-white;
+    color: $color-pine;
+
+    &:hover {
+      background: $color-primary-tint;
+    }
+  }
+
+  .hero-actions .btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: $color-white;
+    box-shadow: none;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+}
+
+.hero-product {
+  color: $color-ink;
 }
 
 // ---- services price list ----
@@ -87,7 +134,7 @@ h1 {
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 90px 150px auto;
+  grid-template-columns: 48px minmax(0, 1fr) 90px 150px auto;
   align-items: center;
   gap: $space-6;
   padding: $space-5 $space-6;
@@ -98,15 +145,22 @@ h1 {
 
   .btn-secondary,
   .btn-primary {
-    min-height: 36px;
+    min-height: $control-sm;
   }
 
   @include mobile {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 48px 1fr auto;
     gap: $space-2 $space-4;
     padding: $space-5 $space-4;
 
-    .what,
+    .what {
+      grid-column: 2 / -1;
+    }
+
+    .dur {
+      grid-column: 1 / 3;
+    }
+
     .btn-secondary,
     .btn-primary {
       grid-column: 1 / -1;
@@ -132,10 +186,9 @@ h1 {
 }
 
 .price {
-  font-weight: 600;
+  font-weight: $fw-semibold;
   white-space: nowrap;
   text-align: end;
-  font-variant-numeric: tabular-nums;
 
   @include mobile {
     text-align: start;
@@ -145,7 +198,7 @@ h1 {
 // ---- about ----
 .about-text {
   font-size: $fs-md;
-  line-height: 2;
+  line-height: $lh-body;
   color: $color-body;
   max-width: 62ch;
   white-space: pre-line;
@@ -158,6 +211,9 @@ h1 {
   gap: $space-3;
 
   dt {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
     font-size: $fs-xs;
     color: rgba(255, 255, 255, 0.7);
   }
@@ -178,9 +234,9 @@ h1 {
   position: fixed;
   inset-inline-end: 20px;
   bottom: 84px;
-  z-index: 20;
+  z-index: $z-rail;
   display: grid;
-  gap: 10px;
+  gap: $space-3;
 }
 
 .fb {
@@ -190,7 +246,11 @@ h1 {
   display: grid;
   place-items: center;
   background: $color-white;
-  color: $color-ink;
-  border: 1px solid $color-line;
-  box-shadow: $shadow-float;
+  color: $color-pine;
+  box-shadow: 0 0 0 1px $color-line, $shadow-float;
+  transition: translate $dur-base $ease-out;
+
+  &:hover {
+    translate: 0 -3px;
+  }
 }

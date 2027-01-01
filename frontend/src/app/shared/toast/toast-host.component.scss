@@ -1,11 +1,17 @@
+@use 'mixins' as *;
 @use 'variables' as *;
 
 :host {
   position: fixed;
   bottom: $space-6;
+
+  @include mobile {
+    bottom: 88px;
+  }
+
   left: 50%;
   transform: translateX(-50%);
-  z-index: 1000;
+  z-index: $z-toast;
   pointer-events: none;
 }
 
@@ -17,14 +23,34 @@
 }
 
 .toast {
-  background: $color-pine;
-  color: $color-bone;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  background: $color-pine-deep;
+  color: $color-white;
   padding: $space-3 $space-5;
   border-radius: $radius-md;
   box-shadow: $shadow-modal;
-  font-size: $fs-sm;
+  font-size: $fs-base;
+  animation: toast-in 0.45s $ease-spring both;
+
+  app-icon {
+    color: $color-firuzeh-bright;
+  }
 
   &.error {
     background: $color-danger;
+
+    app-icon {
+      color: $color-white;
+    }
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.92;
   }
 }

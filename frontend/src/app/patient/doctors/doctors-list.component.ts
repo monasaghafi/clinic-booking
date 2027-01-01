@@ -9,17 +9,22 @@ import { DoctorsService } from '../../services/doctors.service';
 import { Doctor, Specialty } from '../../models/models';
 import { PillOption, PillToggleComponent } from '../../shared/pill-toggle/pill-toggle.component';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
+import { serviceIcon, serviceTone } from '../../shared/service-icon/service-icon.component';
 
 const ALL_SPECIALTIES = -1;
 
 @Component({
   selector: 'app-doctors-list',
   standalone: true,
-  imports: [PillToggleComponent, AvatarCircleComponent, FaNumberPipe, FaSlotPipe, AsyncPipe],
+  imports: [PillToggleComponent, AvatarCircleComponent, FaNumberPipe, FaSlotPipe, AsyncPipe, IconComponent, EmptyStateComponent],
   templateUrl: './doctors-list.component.html',
   styleUrl: './doctors-list.component.scss'
 })
 export class DoctorsListComponent {
+  readonly icon = serviceIcon;
+  readonly tone = serviceTone;
   private readonly nextSlots = inject(NextSlotService);
 
   nextOf(doctorId: number) {

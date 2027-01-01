@@ -17,20 +17,25 @@
 
 .main {
   flex: 1;
-  @include gradient-canvas;
+  @include app-canvas;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 .content {
+  // painted after the canvas light, without a stacking context of its own
+  position: relative;
+  order: 1;
   flex: 1;
   padding: $space-8 $space-8 $space-10;
-  max-width: $content-max-width;
+  @include page-column;
+
+  @include tablet {
+    padding: $space-7 $space-6 $space-9;
+  }
 
   @include mobile {
-    padding: $space-5 $space-4 $space-8;
+    padding: $space-5 $space-4 104px;
   }
-  width: 100%;
-  margin: 0 auto;
 }

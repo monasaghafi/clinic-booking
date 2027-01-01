@@ -1,5 +1,5 @@
 <div class="toast-stack">
   @for (toast of toastService.toasts(); track toast.id) {
-    <div class="toast" [class.error]="toast.variant === 'error'">{{ toast.message }}</div>
+    <div class="toast" [class.error]="toast.variant === 'error'" role="status"><app-icon [name]="toast.variant === 'error' ? 'error' : 'success'" [size]="20" />{{ toast.message }}</div>
   }
 </div>

@@ -1,0 +1,66 @@
+// ============================================================
+// Kashi: the star-and-cross wall (shamseh va chalipa) of Persian
+// tilework. The ground left between four stars is a cross, which is why
+// a clinic can own this pattern. It covers lapis fields only: the home
+// hero, the sign-in wall, the side rail and tickets.
+// ============================================================
+@use 'variables' as *;
+
+// The drawing itself is one custom property on :root (styles.scss), so it
+// is not repeated in every component stylesheet.
+$kashi-tile: var(--kashi);
+// Lapis is lit from the far top corner, so a field is never one flat blue.
+$lapis-depth: radial-gradient(120% 150% at 0% 0%, #2A3FBE 0%, #1C2C95 34%, #{$color-lapis} 62%, #101A66 100%);
+$khatam: polygon(100.00% 50.00%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50.00% 100.00%, 35.36% 85.36%, 14.64% 85.36%, 14.64% 64.64%, 0.00% 50.00%, 14.64% 35.36%, 14.64% 14.64%, 35.36% 14.64%, 50.00% 0.00%, 64.64% 14.64%, 85.36% 14.64%, 85.36% 35.36%);
+
+// A lapis field with the tile wall showing through on the far side, away
+// from the text. Children need position: relative to sit above it.
+@mixin kashi-field($fade: 62%) {
+  position: relative;
+  isolation: isolate;
+  background: $lapis-depth;
+  color: $color-white;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: $kashi-tile 0 0 / 256px 256px;
+    mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 26%, transparent $fade);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 26%, transparent $fade);
+    pointer-events: none;
+
+    // Narrow fields have no empty side, so the wall steps back behind the text.
+    @media (max-width: $bp-phone) {
+      opacity: 0.4;
+    }
+  }
+}
+
+// The whole wall, unmasked.
+@mixin kashi-wall {
+  background: $color-lapis $kashi-tile 0 0 / 256px 256px;
+}
+
+// An eight-point star holding a step number.
+@mixin khatam($size: 34px, $bg: $color-pine, $fg: $color-white) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: $size;
+  height: $size;
+  clip-path: $khatam;
+  background: $bg;
+  color: $fg;
+  font-family: $font-body;
+  font-weight: 700;
+  line-height: 1;
+}
+
+// Light through a stained-glass (orosi) window: the same wall in its seven
+// colours, shown only inside a slanted shaft. Used by app-wall-light.
+@mixin kashi-lit {
+  background: var(--kashi-lit) 0 0 / 256px 256px;
+}

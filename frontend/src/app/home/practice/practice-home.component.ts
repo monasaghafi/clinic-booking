@@ -7,9 +7,12 @@ import { ClinicSettings, Doctor, Service } from '../../models/models';
 import { DoctorsService } from '../../services/doctors.service';
 import { bookingUrl } from '../../shared/booking-url';
 import { BookingPreviewComponent } from '../../shared/booking-preview/booking-preview.component';
+import { ServiceIconComponent, serviceIcon } from '../../shared/service-icon/service-icon.component';
 import { SeoService } from '../../seo/seo.service';
 import { doctorPath } from '../../seo/slug';
 import { clinicSchema, faqSchema, physicianSchema } from '../../seo/structured-data';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { WallLightComponent } from '../../shared/wall-light/wall-light.component';
 
 /**
  * Public home page of a single doctor's practice (clinic mode
@@ -18,7 +21,7 @@ import { clinicSchema, faqSchema, physicianSchema } from '../../seo/structured-d
 @Component({
   selector: 'app-practice-home',
   standalone: true,
-  imports: [BookingPreviewComponent, RouterLink, FaNumberPipe],
+  imports: [BookingPreviewComponent, RouterLink, FaNumberPipe, IconComponent, ServiceIconComponent, WallLightComponent],
   templateUrl: './practice-home.component.html',
   styleUrl: './practice-home.component.scss'
 })
@@ -30,6 +33,7 @@ export class PracticeHomeComponent implements OnInit {
   readonly settings = input.required<ClinicSettings>();
   readonly doctor = input.required<Doctor>();
 
+  readonly fieldIcon = computed(() => serviceIcon(this.doctor().specialty.name));
   readonly services = signal<Service[]>([]);
   readonly loading = signal(true);
 

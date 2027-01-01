@@ -5,23 +5,18 @@
 .topline {
   margin-bottom: $space-6;
   display: flex;
-  flex-direction: column;
-  gap: $space-1;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
 
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+  h1 {
+    @include page-title;
   }
 }
 
 .admin-grid {
-  display: flex;
-  gap: $space-6;
-  flex-wrap: wrap;
-
-  @include mobile {
-    flex-direction: column;
-  }
+  display: grid;
+  gap: $space-4;
 }
 
 .card {
@@ -29,60 +24,31 @@
 }
 
 .form-card {
-  flex: 0 0 380px;
   display: flex;
   flex-direction: column;
   gap: $space-4;
-
-  @include mobile {
-    flex: 1 1 auto;
-  }
 }
 
 .list-card {
-  flex: 1;
-  min-width: 280px;
+  min-width: 0;
+  padding-block: $space-2;
 }
 
-h3 {
-  font-size: $fs-lg;
-  font-weight: 600;
+h2 {
+  @include panel-title;
   margin-bottom: $space-2;
 }
 
 .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-3;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-  }
+  @include form-row;
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  input,
-  select,
-  textarea {
-    @include form-input;
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .btn-primary {
   @include btn-primary;
-  padding: 12px $space-6;
   align-self: flex-start;
 }
 
@@ -93,8 +59,6 @@ h3 {
 ul {
   display: flex;
   flex-direction: column;
-  gap: $space-3;
-  margin-top: $space-3;
 }
 
 li {
@@ -112,18 +76,26 @@ li {
   justify-content: space-between;
   gap: $space-3;
 
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   > div {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: $space-half;
   }
 }
 
 .doctor-name {
-  font-weight: 600;
+  font-weight: $fw-semibold;
 }
 
 .doctor-specialty {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
   color: $color-sage;
   font-size: $fs-sm;
 }
@@ -180,30 +152,22 @@ li {
 
 .inactive-tag {
   align-self: flex-start;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
   color: $color-danger;
   background: $color-danger-bg;
-  padding: 2px 9px;
+  padding: $space-half $space-2;
   border-radius: $radius-pill;
-  margin-top: 2px;
+  margin-top: $space-half;
 }
 
 .btn-sm {
-  padding: 6px 14px;
-  font-size: $fs-xs;
+  @include btn-sm;
   align-self: auto;
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
-
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+  @include btn-danger;
 }
 
 .doctor-row > .doctor-ident {
@@ -216,16 +180,29 @@ li {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: $space-half;
 }
 
 .doctor-row > .row-actions {
   flex-direction: row;
+  gap: $space-2;
   flex-wrap: wrap;
   justify-content: flex-end;
+
+  @include mobile {
+    button {
+      flex: 1;
+      min-height: $control;
+    }
+  }
 }
 
 .edit-form app-photo-picker {
   display: block;
   margin-bottom: $space-4;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

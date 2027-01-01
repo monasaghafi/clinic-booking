@@ -1,12 +1,13 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 .bell-wrap {
   position: relative;
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid $color-line-strong;
   background: $color-white;
@@ -15,6 +16,35 @@
   justify-content: center;
   cursor: pointer;
   position: relative;
+  color: $color-body;
+  transition: color $dur-fast $ease-standard, border-color $dur-fast $ease-standard;
+
+  app-icon {
+    transform-origin: 50% 10%;
+  }
+
+  &:hover {
+    color: $color-pine;
+    border-color: $color-pine;
+  }
+
+  // the bell rings when there is something to read and you reach for it
+  &.unread:hover app-icon {
+    animation: ring 0.7s $ease-standard;
+  }
+}
+
+@keyframes ring {
+  20% { rotate: 16deg; }
+  40% { rotate: -13deg; }
+  60% { rotate: 8deg; }
+  80% { rotate: -4deg; }
+}
+
+.n-icon {
+  --tone: #{$color-pine};
+  --tone-bg: #{$color-primary-tint};
+  @include star-icon(36px);
 }
 
 .dot {
@@ -24,7 +54,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: $color-danger;
+  background: $color-rose;
   border: 1.5px solid $color-white;
 }
 
@@ -32,14 +62,29 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  width: 280px;
+  width: 320px;
+
+  @include mobile {
+    width: 296px;
+  }
+
+  overflow: hidden;
+  transform-origin: top left;
+  animation: open 0.25s $ease-out both;
   background: $color-white;
   border: 1px solid $color-line;
   border-radius: $radius-md;
   box-shadow: $shadow-modal;
-  z-index: 100;
+  z-index: $z-popover;
   display: flex;
   flex-direction: column;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 .notif-scroll {
@@ -48,11 +93,15 @@
 }
 
 .notif-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
   border: none;
   border-top: 1px solid $color-line;
   background: transparent;
   color: $color-pine;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   font-size: $fs-sm;
   padding: $space-3 $space-4;
   cursor: pointer;
@@ -64,6 +113,8 @@
 }
 
 .notif-item {
+  display: flex;
+  gap: $space-3;
   padding: $space-3 $space-4;
   border-bottom: 1px solid $color-line;
   font-size: $fs-sm;
@@ -76,5 +127,5 @@
 .n-time {
   color: $color-sage;
   font-size: $fs-xs;
-  margin-top: 2px;
+  margin-top: $space-half;
 }

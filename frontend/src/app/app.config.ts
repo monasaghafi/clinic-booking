@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withHashLocation } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withHashLocation, withViewTransitions } from '@angular/router';
 import { HttpInterceptorFn, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideClientHydration } from '@angular/platform-browser';
 
@@ -18,12 +18,22 @@ const interceptors: HttpInterceptorFn[] = environment.demo
   ? [authInterceptor, mockBackendInterceptor]
   : [authInterceptor, serverApiInterceptor];
 
+// Pages cross-fade where the browser supports it (timing in styles.scss).
+const pageFade = withViewTransitions({
+  skipInitialTransition: true,
+  // A second click during the fade skips it, which is not an error.
+  onViewTransitionCreated: ({ transition }) => {
+    transition.ready.catch(() => undefined);
+    transition.finished.catch(() => undefined);
+  }
+});
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     environment.demo
-      ? provideRouter(routes, withComponentInputBinding(), withHashLocation())
-      : provideRouter(routes, withComponentInputBinding()),
+      ? provideRouter(routes, withComponentInputBinding(), pageFade, withHashLocation())
+      : provideRouter(routes, withComponentInputBinding(), pageFade),
     provideHttpClient(withFetch(), withInterceptors(interceptors)),
     // Public pages are rendered on the server (server.ts); the browser picks
     // up that page instead of drawing it again. The demo build has no server.

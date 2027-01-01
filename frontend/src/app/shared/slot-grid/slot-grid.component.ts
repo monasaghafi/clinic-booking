@@ -1,10 +1,12 @@
 import { Component, input, output } from '@angular/core';
 
 import { AvailableSlot } from '../../models/models';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-slot-grid',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './slot-grid.component.html',
   styleUrl: './slot-grid.component.scss'
 })

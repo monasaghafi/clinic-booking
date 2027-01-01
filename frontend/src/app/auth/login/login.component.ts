@@ -5,7 +5,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { FaDatePipe } from '../../shared/fa-format';
+import { pickedTimeFrom } from '../picked-time';
 import { ClinicSettingsService } from '../../services/clinic-settings.service';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { WallLightComponent } from '../../shared/wall-light/wall-light.component';
 
 const HOME_BY_ROLE: Record<string, string[]> = {
   patient: ['/patient', 'doctors'],
@@ -16,7 +20,7 @@ const HOME_BY_ROLE: Record<string, string[]> = {
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, FaDatePipe, IconComponent, WallLightComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
@@ -26,17 +30,19 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
+  readonly pickedTime = signal(pickedTimeFrom(this.route));
   readonly email = signal('');
   readonly password = signal('');
+  readonly showPassword = signal(false);
   readonly submitting = signal(false);
   readonly error = signal<string | null>(null);
 
   // Only shown in the demo build, which has these sample accounts built in.
   readonly demo = environment.demo;
   readonly demoAccounts = [
-    { role: 'بیمار', email: 'patient@clinic.example', password: 'demo12345' },
-    { role: 'پزشک', email: 'dr.ahmadi@clinic.example', password: 'demo12345' },
-    { role: 'ادمین', email: 'admin@clinic.example', password: 'admin12345' }
+    { role: 'بیمار', icon: 'user' as const, email: 'patient@clinic.example', password: 'demo12345' },
+    { role: 'پزشک', icon: 'doctors' as const, email: 'dr.ahmadi@clinic.example', password: 'demo12345' },
+    { role: 'ادمین', icon: 'settings' as const, email: 'admin@clinic.example', password: 'admin12345' }
   ];
 
   useDemoAccount(account: { email: string; password: string }): void {

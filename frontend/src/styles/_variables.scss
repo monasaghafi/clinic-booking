@@ -2,65 +2,92 @@
 // Design tokens: the single source of truth for the visual identity.
 // See DESIGN.md at the repo root for how they are meant to be used.
 //
-// Structure borrowed from the Cal.com system in
-// .claude/skills/awesome-design-md (white canvas, one strong primary,
-// light-grey surfaces for grouped content, hierarchical radii, a dark
-// footer that closes long pages). Colour and type are this clinic's own.
+// The "haft-rang" (seven-colour) palette of Persian tilework on lapis; see
+// _kashi.scss for the pattern and the light that crosses it.
 // ============================================================
 
 // ---- Colour ----
 // Variable names are kept from the first design so every component picks
 // up the new values: pine = primary, bone = app background, sage = muted
 // text, bronze = money, parchment / primary-tint = selected state.
-$color-ink:          #14171C;  // headings, primary text
-$color-body:         #3A4049;  // long-form body text
-$color-sage:         #6A707A;  // secondary text, labels
-$color-pine:         #1F3F8C;  // primary: buttons, links, focus, selection
-$color-pine-soft:    #18326F;  // primary pressed / hover
-$color-pine-deep:    #11151C;  // dark surface (footer, ticket stub)
-$color-primary-tint: #EBEFF8;  // selected row, active nav, chosen chip
-$color-parchment:    #EBEFF8;
-$color-bronze:       #14171C;  // prices are set in ink, weight 600
+$color-ink:          #10163A;  // headings, primary text
+$color-body:         #363D63;  // long-form body text
+$color-sage:         #5B6289;  // secondary text, labels
+$color-pine:         #2441C0;  // primary: buttons, links, focus, selection
+$color-pine-soft:    #1A2F96;  // primary pressed / hover
+$color-pine-deep:    #0B1250;  // dark surface (footer, ticket stub)
+$color-primary-tint: #E9EDFD;  // selected row, active nav, chosen chip
+$color-parchment:    #E9EDFD;
+$color-bronze:       #10163A;  // prices are set in ink, weight 600
 $color-white:        #FFFFFF;  // canvas
-$color-bone:         #F7F8FA;  // app background, soft surface
-$color-surface:      #F3F4F6;  // grouped content (feature cards, wells)
-$color-canvas:       #F1F3F8;  // signed-in app canvas behind white panels
+$color-bone:         #F7F7FD;  // app background, soft surface
+$color-surface:      #ECEEF9;  // grouped content (feature cards, wells)
+$color-canvas:       #F1F2FB;  // signed-in app canvas behind white panels
 
-$color-line:        #E6E7EA;  // hairline
-$color-line-strong: #D3D5DA;  // input borders
-$color-bronze-soft: rgba(31, 63, 140, 0.20); // focus ring
+$color-line:        #E1E4F3;  // hairline
+$color-line-strong: #C0C6E2;  // input borders
+$color-line-control: #858CB4;  // edge of inputs and checkboxes, 3:1 on white
+$color-placeholder:  #686F97;  // 4.5:1 on white
+$color-bronze-soft: rgba(36, 65, 192, 0.24); // focus ring
+
+// ---- Tilework ----
+// One meaning each, on every screen: firuzeh = a free time, lapis = yours
+// or chosen, saffron = now, or waiting for someone.
+$color-lapis:          #17247E;  // large fields: hero, rail, sign-in wall
+$color-firuzeh:        #077573;
+$color-firuzeh-deep:   #05605F;
+$color-firuzeh-tint:   #DAF3F0;
+$color-firuzeh-bright: #45DACB;  // on lapis only
+$color-saffron:        #C98A0B;
+$color-saffron-bright: #FFC145;  // on lapis only
+$color-saffron-tint:   #FDF0D5;
+$color-rose:           #C42E68;  // people and care: patients, heart, warm light
+$color-rose-tint:      #FCE8F0;
+$color-rose-bright:    #FF6FA3;  // on lapis only
+$color-violet:         #6A45C4;
+$color-violet-tint:    #F0EBFC;
 
 // ---- Status ----
-$color-success:    #17784A;
-$color-success-bg: #E5F4EC;
-$color-pending:    #965C00;
-$color-pending-bg: #FBF0DC;
-$color-neutral-bg: #F1F2F4;
-$color-danger:     #C0392B;
-$color-danger-bg:  #FBE9E7;
-$color-stamp:      #C0392B;
+$color-success:    #2A7A3B;
+$color-success-bg: #E4F4E3;
+$color-pending:    #8A5600;
+$color-pending-bg: #FDF0D5;
+$color-neutral-bg: #E8EAF6;
+$color-danger:     #C0341D;
+$color-danger-bg:  #FDEBE6;
+$color-stamp:      #C0341D;
 
 // ---- Typography ----
-// Display: Readex Pro, a geometric Arabic-script face with even strokes,
-// the role Cal Sans plays for Cal.com. Text: Vazirmatn, built for Persian
-// UI at small sizes. Persian is never letter-spaced.
-$font-display: 'Readex Pro', 'Vazirmatn', Tahoma, sans-serif;
-$font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-$font-mono:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; // tabular figures
+// One family for everything: Vazirmatn, the common Persian interface face,
+// served from the site itself (no Google Fonts request). Persian is never
+// letter-spaced.
+$font-body:    'Vazirmatn Variable', 'Segoe UI', Tahoma, sans-serif;
+$font-mono:    $font-body; // tabular figures
 
-// Type scale (px / line-height in _typography.scss)
-$fs-xs:   12px;   // caption-sm
-$fs-sm:   13px;   // caption
-$fs-base: 15px;   // body-sm, UI default
-$fs-md:   16px;   // body, title-sm
-$fs-lg:   18px;   // title-md
-$fs-xl:   22px;   // title-lg
-$fs-2xl:  28px;   // display-sm
-$fs-3xl:  36px;   // display-md
-$fs-4xl:  48px;   // display-lg
-$fs-5xl:  60px;   // display-xl (home hero)
+// Type scale. Neighbouring levels differ by at least 2px, so a level is
+// always visible: note, secondary, body, card title, section, page, display.
+$fs-xs:   12px;   // notes, tags, axis labels
+$fs-sm:   14px;   // secondary text, field labels
+$fs-base: 16px;   // body, buttons, inputs, names
+$fs-md:   $fs-base;
+$fs-lg:   18px;   // card title
+$fs-xl:   22px;   // section title in a panel, big times
+$fs-2xl:  28px;   // page title
+$fs-3xl:  36px;   // public section title
+$fs-4xl:  48px;   // public page title
+$fs-5xl:  60px;
 
-// ---- Spacing (4px base) ----
+$fw-regular:  400;
+$fw-medium:   500;
+$fw-semibold: 600;
+$fw-bold:     700;
+
+$lh-heading: 1.4;
+$lh-ui:      1.5;
+$lh-body:    1.8;  // Persian needs the room for its dots and descenders
+
+// ---- Spacing: 4px grid. The 2px half step is only for optical nudges ----
+$space-half: 2px;
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
@@ -73,24 +100,59 @@ $space-9: 48px;
 $space-10: 64px;
 $space-section: 96px;
 
-// ---- Radius (hierarchical) ----
-$radius-xs: 4px;    // tags inside dense tables
-$radius-sm: 8px;    // buttons, inputs, nav items
-$radius-md: 12px;   // cards, panels
-$radius-lg: 12px;
-$radius-xl: 16px;   // hero product card, modals
-$radius-pill: 9999px; // segmented control, badges
-// ---- Elevation ----
-$shadow-xs: 0 1px 2px rgba(17, 21, 28, 0.05);
-$shadow-card: 0 1px 2px rgba(17, 21, 28, 0.04);
-$shadow-card-hover: 0 1px 2px rgba(17, 21, 28, 0.04), 0 8px 24px -12px rgba(17, 21, 28, 0.18);
-$shadow-float: 0 1px 2px rgba(17, 21, 28, 0.05), 0 24px 48px -20px rgba(17, 21, 28, 0.25);
-$shadow-modal: 0 24px 60px -16px rgba(17, 21, 28, 0.35);
+// ---- Control heights: three sizes for everything that is pressed or typed in ----
+$control-sm: 36px;  // actions inside a table row, segmented control
+$control:    44px;  // buttons, inputs, selects, icon buttons
+$control-lg: 48px;  // the one main action of a public page or the booking
+
+// ---- Radius: grows with the size of the thing ----
+$radius-xs: 4px;    // tiles on a board
+$radius-sm: 8px;    // buttons, inputs, tags
+$radius-md: 12px;   // wells, rows, cards inside a panel
+$radius-lg: 16px;   // panels, dialogs
+$radius-pill: 9999px;
+
+// ---- Elevation: soft, lapis-tinted, built from a contact and a cast shadow ----
+// Level 0 is the canvas; 1 rests on it; 2 is lifted by the pointer; 3 floats
+// over a coloured field or other content; 4 is a dialog over a veil.
+$shadow-xs: 0 1px 2px rgba(23, 36, 126, 0.06);
+$shadow-card: 0 1px 2px rgba(23, 36, 126, 0.04), 0 4px 12px -2px rgba(23, 36, 126, 0.06);
+$shadow-card-hover: 0 2px 4px rgba(23, 36, 126, 0.04), 0 16px 32px -8px rgba(23, 36, 126, 0.16);
+$shadow-float: 0 2px 6px rgba(11, 18, 80, 0.05), 0 12px 24px -8px rgba(11, 18, 80, 0.1), 0 32px 64px -16px rgba(11, 18, 80, 0.2);
+$shadow-modal: 0 8px 16px -4px rgba(11, 18, 80, 0.12), 0 40px 80px -16px rgba(11, 18, 80, 0.38);
+$shadow-primary: 0 1px 2px rgba(23, 36, 126, 0.2), 0 6px 14px -4px rgba(36, 65, 192, 0.36);
+$shadow-primary-hover: 0 2px 4px rgba(23, 36, 126, 0.2), 0 12px 22px -6px rgba(36, 65, 192, 0.46);
+$shadow-dock: 0 -1px 0 rgba(23, 36, 126, 0.06), 0 -12px 28px -8px rgba(11, 18, 80, 0.16);
+$shadow-tile: 0 8px 14px -6px rgba(36, 65, 192, 0.5);
+$shadow-tile-free: 0 8px 14px -6px rgba(8, 128, 127, 0.5);
+$shadow-marker: 0 8px 20px -8px rgba(7, 12, 56, 0.6);
+$focus-ring: 0 0 0 3px $color-bronze-soft;
+
+// ---- Layers, bottom to top ----
+$z-bar: 10;
+$z-rail: 20;
+$z-nav: 30;
+$z-dock: 40;
+$z-popover: 100;
+$z-dialog: 500;
+$z-toast: 1000;
 
 // ---- Motion ----
+$dur-fast: 0.15s;  // colour and press
+$dur-base: 0.25s;  // something moves or opens
+$dur-slow: 0.45s;  // a star turns, a page part arrives
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 
 // ---- Layout ----
 $rail-width: 240px;
-$content-max-width: 1120px;
-$breakpoint-mobile: 760px;
+$rail-compact: 88px;
+$content-max-width: 1160px;
+$content-max-wide: 1320px;
+
+// Breakpoints: phone (tab bar, one column), tablet (compact rail, side
+// panels stack), desktop, and wide (more room, same line lengths).
+$bp-phone: 760px;
+$bp-tablet: 1080px;
+$bp-wide: 1600px;

@@ -11,8 +11,7 @@ import { ServicesEditorComponent } from '../../shared/services-editor/services-e
   imports: [ServicesEditorComponent],
   template: `
     <div class="topline">
-      <span class="eyebrow">پنل پزشک</span>
-      <h2>خدمات من</h2>
+      <h1>خدمات من</h1>
       <p class="text-muted">
         خدماتی که بیماران می‌توانند جداگانه رزرو کنند، هر کدام با مدت و هزینه خودش.
       </p>
@@ -31,14 +30,7 @@ import { ServicesEditorComponent } from '../../shared/services-editor/services-e
       @use 'mixins' as *;
 
       .topline {
-        margin-bottom: $space-6;
-        display: flex;
-        flex-direction: column;
-        gap: $space-1;
-
-        h2 {
-          font-size: $fs-2xl;
-        }
+        @include topline;
       }
 
       .card {

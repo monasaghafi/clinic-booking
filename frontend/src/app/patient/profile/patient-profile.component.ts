@@ -5,11 +5,12 @@ import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.component';
 import { Gender } from '../../models/models';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-patient-profile',
   standalone: true,
-  imports: [FormsModule, AvatarCircleComponent],
+  imports: [FormsModule, AvatarCircleComponent, IconComponent],
   templateUrl: './patient-profile.component.html',
   styleUrl: './patient-profile.component.scss'
 })

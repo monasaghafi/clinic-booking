@@ -1,11 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AppointmentsService } from '../../services/appointments.service';
 import { Appointment } from '../../models/models';
+import { AuthService } from '../../services/auth.service';
+import { FaNumberPipe, faNumber } from '../../shared/fa-format';
+import { ScheduleBoardComponent, ScheduleRow } from '../../shared/schedule-board/schedule-board.component';
 import { DoctorAppointmentRowComponent } from './doctor-appointment-row.component';
 import { PatientRecordModalComponent } from '../records/patient-record-modal.component';
 import { ToastService } from '../../shared/toast/toast.service';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 interface SelectedPatient {
   patientId: number;
@@ -26,7 +30,7 @@ function isToday(isoDateTime: string): boolean {
 @Component({
   selector: 'app-doctor-today',
   standalone: true,
-  imports: [DoctorAppointmentRowComponent, PatientRecordModalComponent],
+  imports: [ScheduleBoardComponent, FaNumberPipe, DoctorAppointmentRowComponent, PatientRecordModalComponent, EmptyStateComponent],
   templateUrl: './doctor-today.component.html',
   styleUrl: './doctor-today.component.scss'
 })
@@ -39,13 +43,34 @@ export class DoctorTodayComponent {
   readonly selectedPatient = signal<SelectedPatient | null>(null);
   readonly todaysAppointments = signal<Appointment[]>([]);
 
+  private readonly user = inject(AuthService).currentUser;
+  readonly faNumber = faNumber;
+  readonly pendingCount = computed(() => this.todaysAppointments().filter((a) => a.status === 'pending').length);
+  readonly boardRows = computed<ScheduleRow[]>(() => [
+    {
+      key: 0,
+      name: this.user()?.full_name ?? '',
+      photo: this.user()?.avatar_url,
+      appointments: this.todaysAppointments()
+    }
+  ]);
+
+  /** A tile on the strip brings its row into view. */
+  reveal(appointment: Appointment): void {
+    document.getElementById(`visit-${appointment.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   constructor() {
     this.load();
   }
 
   private load(): void {
     this.appointmentsService.doctorAppointments().subscribe((appointments) => {
-      this.todaysAppointments.set(appointments.filter((a) => isToday(a.scheduled_at)));
+      this.todaysAppointments.set(
+        appointments
+          .filter((a) => isToday(a.scheduled_at))
+          .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at))
+      );
       this.loading.set(false);
     });
   }

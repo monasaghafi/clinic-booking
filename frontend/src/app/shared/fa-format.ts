@@ -80,3 +80,11 @@ export class FaSlotPipe implements PipeTransform {
     return value ? faRelativeSlot(value) : '';
   }
 }
+
+/** Swaps digits only, for text that is not a plain number: "09:00" -> "۰۹:۰۰". */
+@Pipe({ name: 'faDigits', standalone: true })
+export class FaDigitsPipe implements PipeTransform {
+  transform(value: string | null | undefined): string {
+    return (value ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+  }
+}

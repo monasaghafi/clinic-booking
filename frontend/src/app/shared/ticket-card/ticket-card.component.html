@@ -1,34 +1,34 @@
 <div class="ticket">
   <div class="ticket-main">
-    <div class="t-label">نوبت ویزیت</div>
-    <h3>{{ doctorName() }}</h3>
+    <div class="t-label"><app-icon name="ticket" [size]="17" />نوبت ویزیت</div>
+    <h2>{{ doctorName() }}</h2>
 
     <div class="ticket-row">
-      <span>{{ detailLabel() }}</span>
+      <span><app-icon name="services" [size]="17" />{{ detailLabel() }}</span>
       <span>{{ specialtyName() }}</span>
     </div>
     @if (visitTypeName()) {
       <div class="ticket-row">
-        <span>نوع ویزیت</span>
+        <span><app-icon name="video" [size]="17" />نوع ویزیت</span>
         <span>{{ visitTypeName() }}</span>
       </div>
     }
     <div class="ticket-row">
-      <span>تاریخ</span>
+      <span><app-icon name="appointments" [size]="17" />تاریخ</span>
       <span class="text-mono">{{ scheduledAt() | faDate: 'date' }}</span>
     </div>
     <div class="ticket-row">
-      <span>ساعت</span>
+      <span><app-icon name="clock" [size]="17" />ساعت</span>
       <span class="text-mono">{{ scheduledAt() | faDate: 'time' }}</span>
     </div>
     <div class="ticket-row">
-      <span>هزینه</span>
+      <span><app-icon name="cash" [size]="17" />هزینه</span>
       <span class="text-mono">{{ price() | faNum }} تومان</span>
     </div>
   </div>
 
   <div class="ticket-stub">
-    <span class="ticket-status" [class.paid]="paid()">{{ paid() ? 'تایید شده' : 'در انتظار پرداخت در محل' }}</span>
+    <span class="ticket-status" [class.paid]="paid()"><app-icon [name]="paid() ? 'success' : 'hourglass'" [size]="15" />{{ paid() ? 'تایید شده' : 'در انتظار پرداخت در محل' }}</span>
     <span class="ticket-code text-mono">{{ code() }}</span>
   </div>
 </div>

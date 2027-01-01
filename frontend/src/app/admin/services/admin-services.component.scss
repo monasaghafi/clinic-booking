@@ -8,14 +8,13 @@
   flex-direction: column;
   gap: $space-1;
 
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
+  h1 {
+    @include page-title;
   }
 
   p {
     max-width: 52em;
-    line-height: 1.8;
+    line-height: $lh-body;
   }
 }
 
@@ -33,7 +32,7 @@
 
   label {
     color: $color-sage;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     font-size: $fs-sm;
   }
 

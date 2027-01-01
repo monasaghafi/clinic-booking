@@ -1,0 +1,36 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  @include card;
+  --tone: #{$color-pine};
+  --tone-bg: #{$color-primary-tint};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $space-9 $space-5;
+  text-align: center;
+}
+
+// Inside a card the state needs no second frame.
+:host(.plain) {
+  padding: $space-6 $space-4;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mark {
+  @include star-icon(76px);
+  margin-bottom: $space-4;
+}
+
+strong {
+  font-size: $fs-lg;
+}
+
+p {
+  margin: $space-1 0 $space-4;
+  max-width: 44ch;
+  color: $color-sage;
+}

@@ -1,13 +1,14 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 .topline {
   margin-bottom: $space-5;
 
-  h2 {
+  h1 {
     @include display-font;
-    font-size: 28px;
+    font-size: $fs-2xl;
   }
 }
 
@@ -16,12 +17,12 @@
   flex-direction: column;
   gap: $space-4;
   position: relative;
-  padding-inline-start: $space-6;
+  padding-inline-start: 56px;
 
   &::before {
     content: '';
     position: absolute;
-    inset-inline-start: 7px;
+    inset-inline-start: 19px;
     top: 8px;
     bottom: 8px;
     width: 2px;
@@ -37,25 +38,21 @@
 
 .record-dot {
   position: absolute;
-  inset-inline-start: calc(-1 * #{$space-6} + 1px);
-  top: 26px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: $color-white;
-  border: 3px solid $color-pine;
+  inset-inline-start: -56px;
+  top: 18px;
+  @include khatam(40px);
 }
 
 .record-body {
-  h4 {
-    font-weight: 700;
-    font-size: 17px;
-    margin: 0 0 2px;
+  h2 {
+    font-weight: $fw-bold;
+    font-size: $fs-lg;
+    margin: 0 0 $space-half;
   }
 
   p {
     margin-top: $space-3;
-    line-height: 1.9;
+    line-height: $lh-body;
   }
 }
 
@@ -65,10 +62,17 @@
 }
 
 .rx {
-  display: inline-block;
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
   border-radius: $radius-sm;
   background: $color-primary-tint;
   color: $color-pine-deep;
-  font-weight: 600;
+  font-weight: $fw-semibold;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

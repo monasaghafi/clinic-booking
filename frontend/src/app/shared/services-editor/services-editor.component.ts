@@ -8,6 +8,8 @@ import { AdminService } from '../../services/admin.service';
 import { DoctorsService } from '../../services/doctors.service';
 import { Service, ServicePayload } from '../../models/models';
 import { ToastService } from '../toast/toast.service';
+import { IconComponent } from '../icon/icon.component';
+import { ServiceIconComponent } from '../service-icon/service-icon.component';
 
 interface ServiceForm {
   name: string;
@@ -26,7 +28,7 @@ const EMPTY_FORM: ServiceForm = { name: '', description: '', duration: null, pri
 @Component({
   selector: 'app-services-editor',
   standalone: true,
-  imports: [FormsModule, FaNumberPipe],
+  imports: [FormsModule, FaNumberPipe, IconComponent, ServiceIconComponent],
   templateUrl: './services-editor.component.html',
   styleUrl: './services-editor.component.scss'
 })

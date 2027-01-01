@@ -14,6 +14,9 @@ import { bookingUrl } from '../shared/booking-url';
 import { SeoService, snippet } from '../seo/seo.service';
 import { doctorPath, idFromSlug, specialtyPath } from '../seo/slug';
 import { breadcrumbSchema, physicianSchema } from '../seo/structured-data';
+import { IconComponent } from '../shared/icon/icon.component';
+import { ServiceIconComponent, serviceIcon } from '../shared/service-icon/service-icon.component';
+import { WallLightComponent } from '../shared/wall-light/wall-light.component';
 
 /**
  * Public profile of one doctor: who they are, what a visit costs, their
@@ -23,11 +26,12 @@ import { breadcrumbSchema, physicianSchema } from '../seo/structured-data';
 @Component({
   selector: 'app-doctor-public',
   standalone: true,
-  imports: [RouterLink, AsyncPipe, AvatarCircleComponent, BookingPreviewComponent, FaNumberPipe, FaSlotPipe],
+  imports: [RouterLink, AsyncPipe, AvatarCircleComponent, BookingPreviewComponent, FaNumberPipe, FaSlotPipe, IconComponent, ServiceIconComponent, WallLightComponent],
   templateUrl: './doctor-public.component.html',
   styleUrl: './doctor-public.component.scss'
 })
 export class DoctorPublicComponent implements OnInit {
+  readonly icon = serviceIcon;
   private readonly doctorsService = inject(DoctorsService);
   private readonly nextSlots = inject(NextSlotService);
   private readonly router = inject(Router);

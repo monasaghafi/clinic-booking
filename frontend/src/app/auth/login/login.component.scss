@@ -1,72 +1,173 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
-// Sign-in / sign-up, after the Cal.com auth screens: logo and title
-// centred above one white card on the soft grey app background.
+// Sign-in and sign-up: the form on the reading side, the tile wall on the other.
 
 :host {
   display: block;
   min-height: 100vh;
-  @include gradient-canvas;
+  background:
+    radial-gradient(520px 360px at 100% 0, rgba(69, 218, 203, 0.18), transparent 70%),
+    radial-gradient(520px 360px at 60% 100%, rgba(255, 111, 163, 0.1), transparent 70%),
+    $color-bone;
 }
 
 .login {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: $space-10 $space-4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
 
   @include mobile {
-    padding-top: $space-8;
+    display: block;
   }
 }
 
-.login-left {
+.login-left,
+.login-right {
+  grid-column: 1;
   width: 100%;
-  max-width: 420px;
-  text-align: center;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 $space-5;
+}
+
+.login-left {
+  grid-row: 2;
 
   h1 {
-    @include display-sm;
-    margin-top: $space-6;
+    @include display-font;
+    margin-top: $space-7;
+    font-size: $fs-3xl;
+
+    @include mobile {
+      font-size: $fs-2xl;
+      margin-top: $space-6;
+    }
   }
 
   .tag {
-    margin-top: $space-2;
+    margin-top: $space-1;
     color: $color-sage;
+  }
+
+  @include mobile {
+    padding-top: $space-6;
+  }
+}
+
+.login-right {
+  grid-row: 3;
+  padding-top: $space-6;
+  padding-bottom: $space-8;
+}
+
+.wall {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: $lapis-depth;
+  --fade: 240%;
+  --mask-mobile: none;
+  --opacity-mobile: 1;
+
+  // the clinic's own star, lit from behind
+  img {
+    width: 148px;
+    height: 148px;
+    filter: drop-shadow(0 24px 40px rgba(7, 12, 56, 0.6));
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  grid-column: 2;
+  grid-row: 1 / -1;
+
+  @include mobile {
+    height: 64px;
   }
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: $fs-md;
+  gap: $space-3;
+  font-family: $font-body;
+  font-weight: $fw-bold;
+  font-size: $fs-lg;
   color: $color-ink;
   text-decoration: none;
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
 }
 
-.login-right {
-  width: 100%;
-  max-width: 420px;
-  margin-top: $space-7;
+// The time picked on a public page, carried through sign-in.
+.picked {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  background: $color-firuzeh-tint;
+  color: $color-firuzeh-deep;
+  font-size: $fs-sm;
+
+  b {
+    display: block;
+    font-size: $fs-md;
+    color: $color-ink;
+  }
+}
+
+// An icon says what goes in the box before the label is read.
+.input-icon {
+  position: relative;
+
+  > app-icon {
+    position: absolute;
+    top: 13px;
+    inset-inline-start: 13px;
+    color: $color-sage;
+    pointer-events: none;
+    transition: color $dur-fast $ease-standard;
+  }
+
+  &:focus-within > app-icon {
+    color: $color-pine;
+  }
+}
+
+.peek {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: $color-sage;
+
+  &:hover {
+    color: $color-pine;
+    background: $color-primary-tint;
+  }
 }
 
 .login-card {
   @include card;
-  padding: $space-7;
-
-  @include mobile {
-    padding: $space-6 $space-5;
-  }
+  box-shadow: $shadow-float;
 }
 
 .field {
@@ -76,16 +177,24 @@
     display: block;
     color: $color-ink;
     font-size: $fs-sm;
-    font-weight: 600;
-    margin-bottom: 6px;
+    font-weight: $fw-semibold;
+    margin-bottom: $space-2;
   }
 
   input {
     @include form-input;
+    min-height: $control;
+    padding-inline: 44px;
   }
 }
 
 .error {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  background: $color-danger-bg;
   color: $color-danger;
   font-size: $fs-sm;
   margin-bottom: $space-4;
@@ -94,6 +203,8 @@
 button.btn-primary {
   @include btn-primary;
   width: 100%;
+  min-height: $control-lg;
+  font-size: $fs-md;
 }
 
 .switch-link {
@@ -104,12 +215,12 @@ button.btn-primary {
 
   a {
     color: $color-pine;
-    font-weight: 600;
+    font-weight: $fw-semibold;
   }
 }
 
 .demo-box {
-  margin: -$space-2 0 $space-6;
+  margin: 0 0 $space-6;
   padding: $space-4;
   border-radius: $radius-md;
   background: $color-bone;

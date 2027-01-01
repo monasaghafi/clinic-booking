@@ -9,6 +9,7 @@ import { AvatarCircleComponent } from '../../shared/avatar-circle/avatar-circle.
 import { upcomingDateChips } from '../../shared/dates';
 import { FaNumberPipe, faDate, faNumber, parseLocal } from '../../shared/fa-format';
 import { doctorPath } from '../../seo/slug';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 const DAYS = 7;
 /** Below this many free times across the clinic, the board opens on the next day instead. */
@@ -35,7 +36,7 @@ interface BoardRow {
 @Component({
   selector: 'app-day-board',
   standalone: true,
-  imports: [AvatarCircleComponent, FaNumberPipe, RouterLink],
+  imports: [AvatarCircleComponent, FaNumberPipe, RouterLink, IconComponent],
   templateUrl: './day-board.component.html',
   styleUrl: './day-board.component.scss'
 })

@@ -1,0 +1,72 @@
+@use 'mixins' as *;
+@use 'variables' as *;
+@use 'kashi' as *;
+
+// --fade: where the wall has fully given way to the reading side.
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000 0%, #000 14%, transparent var(--fade, 62%));
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 14%, transparent var(--fade, 62%));
+
+  @include mobile {
+    mask-image: var(--mask-mobile, linear-gradient(to right, #000, transparent 90%));
+    -webkit-mask-image: var(--mask-mobile, linear-gradient(to right, #000, transparent 90%));
+    opacity: var(--opacity-mobile, 0.5);
+  }
+}
+
+.tiles,
+.shaft,
+.near {
+  position: absolute;
+  inset: 0;
+}
+
+.tiles {
+  background: $kashi-tile 0 0 / 256px 256px;
+}
+
+.shaft,
+.near {
+  @include kashi-lit;
+}
+
+.shaft {
+  mask-image: linear-gradient(
+    112deg,
+    transparent calc(var(--shaft) - 13%),
+    rgba(0, 0, 0, 0.85) calc(var(--shaft) - 3%),
+    rgba(0, 0, 0, 0.85) var(--shaft),
+    transparent calc(var(--shaft) + 9%)
+  );
+  -webkit-mask-image: linear-gradient(
+    112deg,
+    transparent calc(var(--shaft) - 13%),
+    rgba(0, 0, 0, 0.85) calc(var(--shaft) - 3%),
+    rgba(0, 0, 0, 0.85) var(--shaft),
+    transparent calc(var(--shaft) + 9%)
+  );
+  animation: cross 2.4s $ease-out both;
+}
+
+.near {
+  opacity: 0;
+  mask-image: radial-gradient(150px circle at var(--px, -200px) var(--py, -200px), rgba(0, 0, 0, 0.9), transparent);
+  -webkit-mask-image: radial-gradient(150px circle at var(--px, -200px) var(--py, -200px), rgba(0, 0, 0, 0.9), transparent);
+  transition: opacity $dur-slow $ease-standard;
+}
+
+:host(.on) .near {
+  opacity: 1;
+}
+
+@keyframes cross {
+  from {
+    --shaft: 95%;
+  }
+}

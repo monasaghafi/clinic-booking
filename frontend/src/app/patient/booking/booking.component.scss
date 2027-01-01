@@ -1,45 +1,178 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'typography' as *;
+@use 'kashi' as *;
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
   color: $color-sage;
   font-size: $fs-sm;
   cursor: pointer;
   margin-bottom: $space-4;
 }
 
-.booking-doc {
-  @include card;
-  display: flex;
-  align-items: center;
-  gap: $space-4;
+h1 {
+  @include page-title;
   margin-bottom: $space-6;
 }
 
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: $space-6;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.flow {
+  display: grid;
+  gap: $space-4;
+  min-width: 0;
+}
+
+.step {
+  min-width: 0;
+  padding: $space-5 $space-6 $space-6;
+  border-radius: $radius-lg;
+  background: $color-white;
+  border: 1px solid $color-line;
+  box-shadow: $shadow-card;
+
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  @include title-md;
+  margin: 0 0 $space-4;
+}
+
+.step-no {
+  @include khatam(34px);
+  font-size: $fs-base;
+}
+
+// ---- what is being booked, always in view ----
+.summary {
+  position: sticky;
+  top: 84px;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  background: $color-white;
+  border: 1px solid $color-line;
+  box-shadow: $shadow-float;
+
+  @include tablet {
+    z-index: 5;
+    top: auto;
+    bottom: $space-4;
+    box-shadow: $shadow-dock;
+
+    .booking-doc,
+    .picked > div:not(.when) {
+      display: none;
+    }
+  }
+
+  @include mobile {
+    bottom: 72px;
+  }
+}
+
+.booking-doc {
+  @include kashi-field(75%);
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-5;
+
+  app-avatar-circle {
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+  }
+}
+
 .doc-name {
-  @include title-sm;
+  font-family: $font-body;
+  font-size: $fs-lg;
+  font-weight: $fw-bold;
 }
 
 .doc-spec {
-  color: $color-sage;
+  color: $color-firuzeh-bright;
   font-size: $fs-sm;
 }
 
-h3 {
-  @include title-sm;
-  margin: $space-7 0 $space-3;
+.picked {
+  margin: 0;
+  padding: $space-3 $space-5;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+    padding: $space-2 0;
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: none;
+    color: $color-sage;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: $fw-semibold;
+    text-align: end;
+  }
+
+  .todo {
+    font-weight: $fw-regular;
+    color: $color-sage;
+  }
+
+  .price {
+    align-items: baseline;
+    margin-top: $space-1;
+    padding-top: $space-3;
+    border-top: 1px solid $color-line;
+
+    dd {
+      font-size: $fs-xl;
+      font-weight: $fw-bold;
+    }
+
+    small {
+      font-size: $fs-sm;
+      font-weight: $fw-regular;
+      color: $color-sage;
+    }
+  }
+
+  @include tablet {
+    padding-bottom: 0;
+  }
 }
 
 .reason-box {
-  margin-top: $space-5;
-
   label {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
     color: $color-sage;
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
     margin-bottom: $space-2;
   }
 
@@ -49,22 +182,28 @@ h3 {
   }
 }
 
-// Stays in view while the patient scrolls, with a one-line summary of
-// what they are about to book.
 .confirm-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-3;
-  margin-top: $space-6;
-  padding: $space-4 0;
-  background: rgba(255, 255, 255, 0.96);
-  border-top: 1px solid $color-line;
+  display: grid;
+  gap: $space-2;
+  padding: 0 $space-5 $space-5;
 
   button {
-    flex: 1;
+    width: 100%;
+  }
+
+  .btn-primary {
+    min-height: $control-lg;
+    font-size: $fs-md;
+  }
+
+  @include tablet {
+    grid-template-columns: 2fr 1fr;
+    padding-top: $space-2;
+    padding-bottom: $space-4;
+
+    button {
+      min-height: $control-lg;
+    }
   }
 }
 
@@ -76,29 +215,15 @@ h3 {
   @include btn-primary;
 }
 
-.step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-inline-end: $space-2;
-  border-radius: 50%;
-  background: $color-primary-tint;
-  color: $color-pine;
-  font-size: $fs-xs;
-  font-weight: 700;
-  vertical-align: middle;
-}
-
 .services {
-  @include card;
-  padding: 0;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
   overflow: hidden;
 }
 
 .service {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto 20px;
   align-items: center;
   gap: $space-4;
   width: 100%;
@@ -108,7 +233,7 @@ h3 {
   font-family: $font-body;
   text-align: start;
   cursor: pointer;
-  transition: background 0.15s $ease-standard;
+  transition: background $dur-fast $ease-standard;
 
   & + & {
     border-top: 1px solid $color-line;
@@ -127,7 +252,9 @@ h3 {
   }
 
   @include mobile {
-    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+    gap: $space-3;
+    padding-inline: $space-3;
 
     .service-dur {
       display: none;
@@ -141,7 +268,7 @@ h3 {
   border-radius: 50%;
   border: 1.5px solid $color-line-strong;
   background: $color-white;
-  transition: border-width 0.15s $ease-standard;
+  transition: border-width $dur-fast $ease-standard;
 }
 
 .service-text {
@@ -150,7 +277,7 @@ h3 {
 }
 
 .service-name {
-  font-weight: 600;
+  font-weight: $fw-semibold;
   color: $color-ink;
 }
 
@@ -166,7 +293,7 @@ h3 {
 }
 
 .service-price {
-  font-weight: 600;
+  font-weight: $fw-semibold;
   color: $color-ink;
   white-space: nowrap;
 }
@@ -181,22 +308,11 @@ h3 {
   }
 }
 
-.summary {
-  flex: 1 1 100%;
-  font-size: $fs-sm;
-  color: $color-body;
-
-  b {
-    color: $color-ink;
-  }
-}
-
 // ---- visit type: two option cards ----
 .visit-types {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $space-3;
-  margin-bottom: $space-6;
 
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
@@ -204,8 +320,8 @@ h3 {
 }
 
 .visit-type {
-  --tone: #1F3F8C;
-  --tone-bg: #E8EEFB;
+  --tone: #{$color-firuzeh};
+  --tone-bg: #{$color-firuzeh-tint};
   display: flex;
   align-items: center;
   gap: $space-3;
@@ -216,11 +332,11 @@ h3 {
   font: inherit;
   text-align: start;
   color: inherit;
-  transition: border-color 0.18s $ease-standard, box-shadow 0.18s $ease-standard;
+  transition: border-color $dur-fast $ease-standard, box-shadow $dur-fast $ease-standard, background $dur-fast $ease-standard;
 
   &.online {
-    --tone: #6741C9;
-    --tone-bg: #EFEAFC;
+    --tone: #{$color-violet};
+    --tone-bg: #{$color-violet-tint};
   }
 
   &:hover {
@@ -229,7 +345,8 @@ h3 {
 
   &.selected {
     border-color: var(--tone);
-    box-shadow: 0 0 0 3px var(--tone-bg);
+    box-shadow: inset 0 0 0 1px var(--tone);
+    background: var(--tone-bg);
   }
 
   &:focus-visible {
@@ -239,30 +356,22 @@ h3 {
 }
 
 .vt-icon {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: $radius-md;
-  background: var(--tone-bg);
-  color: var(--tone);
+  @include star-icon(52px);
 
-  app-icon {
-    width: 20px;
-    height: 20px;
+  .selected & {
+    background: var(--tone);
+    color: $color-white;
   }
 }
 
 .vt-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: $space-half;
 }
 
 .vt-name {
-  font-weight: 700;
+  font-weight: $fw-bold;
   color: $color-ink;
 }
 

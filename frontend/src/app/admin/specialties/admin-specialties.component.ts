@@ -4,11 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { Specialty } from '../../models/models';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { ServiceIconComponent } from '../../shared/service-icon/service-icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-admin-specialties',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, IconComponent, ServiceIconComponent, EmptyStateComponent],
   templateUrl: './admin-specialties.component.html',
   styleUrl: './admin-specialties.component.scss'
 })

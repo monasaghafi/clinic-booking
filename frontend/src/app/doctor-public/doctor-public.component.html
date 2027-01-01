@@ -1,14 +1,15 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" routerLink="/">
-      <span class="brand-mark"><img src="images/logo-mark.svg" alt="" /></span>
+      <span class="brand-mark"><img src="images/logo-mark-light.svg" alt="" /></span>
       <span>{{ clinic.clinicName() }}</span>
     </a>
     <nav class="nav-links" aria-label="مسیر">
-      <a routerLink="/" fragment="doctors">همه پزشکان</a>
+      <a routerLink="/">ساعت‌های خالی</a>
+      <a routerLink="/specialties">تخصص‌ها</a>
     </nav>
     <div class="nav-actions">
-      <a routerLink="/login" class="btn-text">ورود</a>
+      <a routerLink="/login" class="btn-text"><app-icon name="login" [size]="18" />ورود</a>
       <a routerLink="/register" class="btn-primary">ساخت حساب</a>
     </div>
   </div>
@@ -16,31 +17,38 @@
 
 <main>
   @if (doctor(); as d) {
-    <section class="profile">
-      <div class="wrap profile-inner">
-        <div class="about">
+    <section class="band" data-lit>
+      <app-wall-light />
+      <div class="wrap">
+        <div class="band-copy">
           <nav class="crumb" aria-label="مسیر صفحه">
             <a routerLink="/">پزشکان کلینیک</a>
             <span aria-hidden="true"> / </span>
             <a [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
           </nav>
           <div class="who">
-            <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="96" />
+            <app-avatar-circle [name]="d.user.full_name" [src]="d.user.avatar_url" [size]="104" />
             <div>
-              <h1 class="title">{{ d.user.full_name }}</h1>
-              <a class="badge" [routerLink]="specialtyPath(d.specialty)">{{ d.specialty.name }}</a>
+              <h1>{{ d.user.full_name }}</h1>
+              <a class="field-line" [routerLink]="specialtyPath(d.specialty)"><app-icon [name]="icon(d.specialty.name)" [size]="18" />{{ d.specialty.name }}</a>
             </div>
           </div>
-
+        </div>
+      </div>
+    </section>
+    <section class="profile">
+      <div class="wrap profile-inner">
+        <div class="about">
           @if (d.bio) {
             <p class="bio">{{ d.bio }}</p>
           }
 
           <dl class="facts">
-            <div><dt>هزینه ویزیت</dt><dd>{{ d.visit_price | faNum }} تومان</dd></div>
-            <div><dt>مدت ویزیت</dt><dd>{{ d.visit_duration_minutes | faNum }} دقیقه</dd></div>
-            <div><dt>نوع ویزیت</dt><dd>حضوری یا آنلاین</dd></div>
-            <div>
+            <div><app-icon name="cash" /><dt>هزینه ویزیت</dt><dd>{{ d.visit_price | faNum }} تومان</dd></div>
+            <div><app-icon name="clock" /><dt>مدت ویزیت</dt><dd>{{ d.visit_duration_minutes | faNum }} دقیقه</dd></div>
+            <div><app-icon name="video" /><dt>نوع ویزیت</dt><dd>حضوری یا آنلاین</dd></div>
+            <div class="soon">
+              <app-icon name="schedule" />
               <dt>نزدیک‌ترین نوبت خالی</dt>
               <dd>
                 @if (next$ | async; as next) {
@@ -57,6 +65,7 @@
             <ul class="services">
               @for (service of services(); track service.id) {
                 <li>
+                  <app-service-icon [name]="service.name" [size]="44" />
                   <div>
                     <strong>{{ service.name }}</strong>
                     @if (service.description) {
@@ -74,6 +83,8 @@
           @if (clinic.settings().address || clinic.settings().phone) {
             <h2>محل ویزیت</h2>
             <p class="place">
+              <app-icon name="pin" />
+              <span>
               {{ clinic.clinicName() }}
               @if (clinic.settings().address) {
                 <br />{{ clinic.settings().address }}
@@ -81,6 +92,7 @@
               @if (clinic.settings().phone) {
                 <br /><span dir="ltr">{{ clinic.settings().phone }}</span>
               }
+              </span>
             </p>
           }
         </div>
@@ -88,10 +100,10 @@
         <aside class="side">
           <app-booking-preview [doctors]="[d]" (book)="book({ date: $event.date, slot: $event.slot })" />
           <ul class="assure">
-            <li>ویزیت حضوری در مطب، یا آنلاین با تماس تصویری</li>
-            <li>پرداخت آنلاین با درگاه بانکی، یا پرداخت در کلینیک</li>
-            <li>لغو نوبت از حساب کاربری</li>
-            <li>یادآوری پیامکی پیش از وقت ویزیت</li>
+            <li><app-icon name="video" [size]="18" />ویزیت حضوری در مطب، یا آنلاین با تماس تصویری</li>
+            <li><app-icon name="card" [size]="18" />پرداخت آنلاین با درگاه بانکی، یا پرداخت در کلینیک</li>
+            <li><app-icon name="calendar-x" [size]="18" />لغو نوبت از حساب کاربری</li>
+            <li><app-icon name="message" [size]="18" />یادآوری پیامکی پیش از وقت ویزیت</li>
           </ul>
         </aside>
       </div>
@@ -101,7 +113,7 @@
       <div class="wrap">
         <h1 class="title">این پزشک پیدا نشد</h1>
         <p class="muted">ممکن است حساب پزشک غیرفعال شده باشد.</p>
-        <a routerLink="/" class="btn-secondary back">بازگشت به فهرست پزشکان</a>
+        <a routerLink="/" class="btn-secondary back"><app-icon name="back" [size]="18" />بازگشت به فهرست پزشکان</a>
       </div>
     </section>
   } @else {
@@ -117,5 +129,5 @@
 </main>
 
 <div class="mobile-cta">
-  <button type="button" class="btn-primary lg block" (click)="book()">گرفتن نوبت</button>
+  <button type="button" class="btn-primary lg block" (click)="book()"><app-icon name="calendar-plus" [size]="20" />گرفتن نوبت</button>
 </div>

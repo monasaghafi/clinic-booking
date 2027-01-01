@@ -23,6 +23,7 @@
     "@angular/platform-server": "^18.2.14",
     "@angular/router": "^18.2.0",
     "@angular/ssr": "^18.2.21",
+    "@fontsource-variable/vazirmatn": "^6.0.1",
     "express": "^4.22.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

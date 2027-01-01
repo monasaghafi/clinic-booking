@@ -125,7 +125,7 @@ clinic-booking/
 
 ### Logo, illustrations and doctor photos
 - All images live in `frontend/public/images/` and are served from `/images/...`:
-  - `logo-mark.svg` – the logo used in the navigation, sidebar and login pages (`frontend/public/favicon.svg` is the browser tab icon). Replace both files to use your own logo
+  - `logo-mark.svg` – the logo on white (login, register) and `logo-mark-light.svg` – the logo on lapis (navigation, sidebar, footer); `frontend/public/favicon.svg` is the browser tab icon. Replace all three to use your own logo
   - `doctors/doctor-*.svg` – illustrated sample portraits used by the demo data
   - `illustrations/clinic-room.svg` – the picture in the single-doctor "about" section
 - Service cards get a matching line icon automatically from words in the service name (heart, echo, ECG, laser, injection, hair, eye, ...)

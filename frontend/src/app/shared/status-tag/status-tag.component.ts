@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
+import { IconComponent, IconName } from '../icon/icon.component';
 import { AppointmentStatus, PaymentStatus, NotificationStatus } from '../../models/models';
 
 type AnyStatus = AppointmentStatus | PaymentStatus | NotificationStatus;
@@ -26,15 +27,28 @@ const VARIANTS: Record<AnyStatus, 'success' | 'pending' | 'neutral' | 'danger'> 
   sent: 'success'
 };
 
+const ICONS: Record<AnyStatus, IconName> = {
+  pending: 'hourglass',
+  confirmed: 'success',
+  completed: 'check',
+  cancelled: 'error',
+  paid: 'success',
+  failed: 'error',
+  refunded: 'refund',
+  sent: 'check'
+};
+
 @Component({
   selector: 'app-status-tag',
   standalone: true,
-  template: `<span class="status-tag" [class]="variant()">{{ label() }}</span>`,
+  imports: [IconComponent],
+  template: `<span class="status-tag" [class]="variant()"><app-icon [name]="icon()" [size]="14" />{{ label() }}</span>`,
   styleUrl: './status-tag.component.scss'
 })
 export class StatusTagComponent {
   readonly status = input.required<AnyStatus>();
 
   readonly label = computed(() => LABELS[this.status()]);
+  readonly icon = computed(() => ICONS[this.status()]);
   readonly variant = computed(() => VARIANTS[this.status()]);
 }

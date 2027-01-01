@@ -8,6 +8,7 @@ import { AvatarCircleComponent } from '../avatar-circle/avatar-circle.component'
 import { DateChipStripComponent } from '../date-chip-strip/date-chip-strip.component';
 import { SlotGridComponent } from '../slot-grid/slot-grid.component';
 import { upcomingDateChips } from '../dates';
+import { IconComponent } from '../icon/icon.component';
 
 /**
  * The public pages' "product card": a real, live look at a doctor's free
@@ -18,7 +19,7 @@ import { upcomingDateChips } from '../dates';
 @Component({
   selector: 'app-booking-preview',
   standalone: true,
-  imports: [AvatarCircleComponent, DateChipStripComponent, SlotGridComponent, FaNumberPipe],
+  imports: [AvatarCircleComponent, DateChipStripComponent, SlotGridComponent, FaNumberPipe, IconComponent],
   templateUrl: './booking-preview.component.html',
   styleUrl: './booking-preview.component.scss'
 })

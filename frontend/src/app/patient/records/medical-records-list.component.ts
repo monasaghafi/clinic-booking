@@ -4,11 +4,13 @@ import { Component, inject, signal } from '@angular/core';
 
 import { MedicalRecordsService } from '../../services/medical-records.service';
 import { MedicalRecord } from '../../models/models';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-medical-records-list',
   standalone: true,
-  imports: [FaDatePipe],
+  imports: [FaDatePipe, IconComponent, EmptyStateComponent],
   templateUrl: './medical-records-list.component.html',
   styleUrl: './medical-records-list.component.scss'
 })

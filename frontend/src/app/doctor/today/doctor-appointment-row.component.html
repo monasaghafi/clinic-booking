@@ -1,29 +1,44 @@
-<div class="timeline-row">
-  <div class="timeline-time text-mono">{{ appointment().scheduled_at | faDate: 'datetime' }}</div>
-  <div class="timeline-name">
-    {{ appointment().patient.full_name }}
-    <app-visit-type-tag [type]="appointment().visit_type" />
-    @if (appointment().service) {
-      <span class="timeline-service">{{ appointment().service!.name }}</span>
-    }
-    @if (appointment().reason) {
-      <div class="timeline-reason">{{ appointment().reason }}</div>
-    }
+<div class="visit-row" [class.done]="appointment().status === 'completed' || appointment().status === 'cancelled'">
+  <div class="time">
+    <b>{{ appointment().scheduled_at | faDate: 'time' }}</b>
+    <span>
+      @if (timeOnly()) {
+        {{ appointment().duration_minutes | faNum }} دقیقه
+      } @else {
+        {{ appointment().scheduled_at | faDate: 'weekday' }}
+      }
+    </span>
   </div>
-  <div class="timeline-actions">
+
+  <div class="who">
+    <strong>{{ appointment().patient.full_name }}</strong>
+    @if (appointment().reason || appointment().service) {
+      <p>
+        @if (appointment().service) {
+          {{ appointment().service!.name }}@if (appointment().reason) {، }
+        }
+        {{ appointment().reason }}
+      </p>
+    }
+    <div class="tags">
+      <app-status-tag [status]="appointment().status" />
+      <app-visit-type-tag [type]="appointment().visit_type" />
+    </div>
+  </div>
+
+  <div class="actions">
     @if (appointment().status === 'pending') {
-      <button type="button" class="btn-ghost" (click)="confirm.emit()">تایید نوبت</button>
+      <button type="button" class="btn-primary" (click)="confirm.emit()"><app-icon name="check" [size]="18" />تایید نوبت</button>
     }
     @if (appointment().status === 'confirmed') {
       @if (appointment().visit_type === 'online') {
-        <button type="button" class="btn-ghost" (click)="startCall.emit()">شروع تماس تصویری</button>
+        <button type="button" class="btn-primary" (click)="startCall.emit()"><app-icon name="video" [size]="18" />شروع تماس تصویری</button>
       }
-      <button type="button" class="btn-ghost" (click)="complete.emit()">پایان ویزیت</button>
+      <button type="button" class="btn-ghost" (click)="complete.emit()"><app-icon name="success" [size]="18" />پایان ویزیت</button>
     }
+    <button type="button" class="btn-ghost" (click)="openRecord.emit()"><app-icon name="records" [size]="18" />پرونده بیمار</button>
     @if (appointment().status === 'pending' || appointment().status === 'confirmed') {
-      <button type="button" class="btn-ghost btn-danger" (click)="cancel.emit()">لغو نوبت</button>
+      <button type="button" class="btn-text btn-danger" (click)="cancel.emit()"><app-icon name="calendar-x" [size]="18" />لغو نوبت</button>
     }
-    <button type="button" class="btn-ghost" (click)="openRecord.emit()">پرونده بیمار</button>
-    <app-status-tag [status]="appointment().status" />
   </div>
 </div>

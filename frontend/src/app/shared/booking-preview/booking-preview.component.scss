@@ -8,7 +8,7 @@
 .preview {
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $radius-xl;
+  border-radius: $radius-lg;
   box-shadow: $shadow-float;
   overflow: hidden;
 }
@@ -30,7 +30,7 @@
   strong,
   select {
     font-size: $fs-md;
-    font-weight: 600;
+    font-weight: $fw-semibold;
     color: $color-ink;
   }
 
@@ -38,7 +38,7 @@
     font-family: $font-body;
     border: 0;
     background: transparent;
-    padding: 0 0 0 4px;
+    padding: 0 0 0 $space-1;
     cursor: pointer;
     max-width: 100%;
     field-sizing: content;
@@ -53,12 +53,11 @@
 }
 
 .price {
-  font-weight: 600;
+  font-weight: $fw-semibold;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 
   small {
-    font-weight: 400;
+    font-weight: $fw-regular;
     color: $color-sage;
   }
 }
@@ -68,16 +67,22 @@
 }
 
 .label {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   font-size: $fs-sm;
-  font-weight: 600;
+  font-weight: $fw-semibold;
   color: $color-ink;
   margin: $space-3 0 $space-2;
 }
 
 .state {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   color: $color-sage;
   font-size: $fs-sm;
-  min-height: 44px;
+  min-height: $control;
 }
 
 .foot {

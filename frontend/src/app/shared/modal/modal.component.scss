@@ -5,11 +5,13 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(11, 18, 80, 0.5);
+  backdrop-filter: blur(6px);
+  animation: veil 0.2s $ease-standard both;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 500;
+  z-index: $z-dialog;
   padding: $space-4;
 }
 
@@ -17,6 +19,7 @@
   background: $color-white;
   border-radius: $radius-lg;
   box-shadow: $shadow-modal;
+  animation: rise 0.35s $ease-out both;
   max-width: 480px;
   width: 100%;
   max-height: 85vh;
@@ -30,16 +33,39 @@
   justify-content: space-between;
   margin-bottom: $space-4;
 
-  h3 {
+  h2 {
     @include display-font;
     font-size: $fs-lg;
   }
 }
 
 .close-modal {
+  display: grid;
+  place-items: center;
+  width: $control;
+  height: $control;
+  border: 0;
+  border-radius: $radius-sm;
   background: none;
-  border: none;
   color: $color-sage;
-  font-size: $fs-sm;
   cursor: pointer;
+
+  &:hover {
+    background: $color-primary-tint;
+    color: $color-pine;
+  }
+}
+
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 16px;
+  }
 }

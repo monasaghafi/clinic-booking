@@ -2,25 +2,20 @@
 @use 'mixins' as *;
 @use 'typography' as *;
 
-.topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
+// The photo column; both panels line up on the edge after it.
+$side: 224px;
 
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
-  }
+.topline {
+  @include topline;
 }
 
 .profile-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: $side minmax(0, 1fr);
   gap: $space-6;
-  flex-wrap: wrap;
 
   @include mobile {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -38,44 +33,16 @@
 }
 
 .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-3;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-  }
+  @include form-row;
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  input,
-  select,
-  textarea {
-    @include form-input;
-
-    &:disabled {
-      background: $color-neutral-bg;
-      color: $color-sage;
-    }
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .btn-primary {
   @include btn-primary;
   align-self: flex-start;
-  padding: 12px $space-6;
 }
 
 .btn-ghost {
@@ -85,12 +52,15 @@
 .schedule-card {
   @include card;
   margin-top: $space-6;
-  max-width: 640px;
+  margin-inline-start: calc(#{$side} + #{$space-6});
+
+  @include mobile {
+    margin-inline-start: 0;
+  }
 }
 
-h3 {
-  font-size: $fs-lg;
-  font-weight: 600;
+h2 {
+  @include panel-title;
   margin-bottom: $space-3;
 }
 
@@ -114,7 +84,11 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: $space-3;
+  gap: $space-2 $space-3;
+
+  @include mobile {
+    flex-wrap: wrap;
+  }
 }
 
 .schedule-form {
@@ -136,18 +110,15 @@ h3 {
 }
 
 .btn-sm {
-  padding: 6px 14px;
-  font-size: $fs-xs;
+  @include btn-sm;
   align-self: auto;
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
+  @include btn-danger;
+}
 
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+.wait {
+  display: grid;
+  gap: $space-4;
 }

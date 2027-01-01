@@ -1,5 +1,6 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'kashi' as *;
 
 :host {
   display: contents;
@@ -8,28 +9,54 @@
 .rail {
   position: sticky;
   top: 0;
+  z-index: $z-rail;
+  isolation: isolate;
   height: 100vh;
   width: $rail-width;
   flex-shrink: 0;
-  background: $color-bone;
-  border-inline-end: 1px solid $color-line;
+  background: linear-gradient(200deg, #2338AE, #{$color-lapis} 38%, #101A66);
+  color: $color-white;
   display: flex;
   flex-direction: column;
-  padding: $space-5 $space-4;
-  gap: $space-6;
+  padding: $space-5 $space-3;
+  gap: $space-7;
 
+  // the tile wall shows at the foot of the rail
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 300px;
+    background: $kashi-tile center bottom / 192px 192px;
+    mask-image: linear-gradient(to top, #000, transparent);
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  }
+
+  // On tablets it keeps the icon and a short label, and gives the width back.
+  @include tablet {
+    width: $rail-compact;
+    padding-inline: $space-2;
+    align-items: stretch;
+  }
+
+  // On phones the rail is a tab bar under the thumb.
   @include mobile {
-    position: sticky;
-    z-index: 20;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
     width: 100%;
     height: auto;
     flex-direction: row;
-    align-items: center;
-    gap: $space-2;
-    padding: $space-2 $space-3;
-    border-inline-end: none;
-    border-bottom: 1px solid $color-line;
+    gap: 0;
+    padding: $space-2 $space-2 calc(#{$space-2} + env(safe-area-inset-bottom));
     overflow-x: auto;
+    scrollbar-width: none;
+
+    &::before {
+      display: none;
+    }
   }
 }
 
@@ -39,47 +66,41 @@
   gap: $space-3;
   padding: 0 $space-2;
 
+  strong {
+    font-family: $font-body;
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    line-height: $lh-ui;
+  }
+
+  @include tablet {
+    justify-content: center;
+
+    .brand-text {
+      display: none;
+    }
+  }
+
   @include mobile {
     display: none;
   }
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: $radius-sm;
-  background: $color-pine;
-  color: $color-white;
-  display: grid;
-  place-items: center;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.4;
-
-  strong {
-    font-size: 15px;
-    font-weight: 700;
-    color: $color-ink;
-  }
-
-  span {
-    font-size: 12px;
-    color: $color-sage;
-  }
+  width: 36px;
+  height: 36px;
+  flex: none;
 }
 
 .rail-nav {
   display: flex;
   flex-direction: column;
-  gap: $space-1;
+  gap: $space-half;
   flex: 1;
 
   @include mobile {
+    flex: 1 0 auto;
     flex-direction: row;
-    flex: none;
   }
 }
 
@@ -87,56 +108,79 @@
   display: flex;
   align-items: center;
   gap: $space-3;
+  min-height: $control;
+  padding: $space-2 $space-3;
+  border: 0;
+  border-radius: $radius-sm;
   background: none;
-  border: none;
-  color: $color-body;
+  color: rgba(255, 255, 255, 0.82);
   font-family: $font-body;
   font-size: $fs-base;
-  font-weight: 500;
+  font-weight: $fw-medium;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
-  padding: 8px $space-3;
-  min-height: 40px;
-  border-radius: $radius-sm;
-  transition: color 0.18s $ease-standard, background 0.18s $ease-standard;
+  transition: color $dur-fast $ease-standard, background $dur-fast $ease-standard;
+
+  app-icon {
+    transition: scale $dur-base $ease-spring;
+  }
+
+  &:hover app-icon {
+    scale: 1.12;
+  }
 
   &:hover {
-    color: $color-ink;
-    background: rgba(17, 21, 28, 0.04);
+    color: $color-white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:focus-visible {
+    outline-color: $color-white;
+    outline-offset: -2px;
   }
 
   &.active {
-    color: $color-ink;
     background: $color-white;
-    font-weight: 600;
-    box-shadow: 0 0 0 1px $color-line, $shadow-xs;
+    color: $color-pine;
+    font-weight: $fw-bold;
+    box-shadow: $shadow-marker;
+    // on a page change the marker slides to its new place
+    view-transition-name: rail-marker;
+  }
 
-    app-icon {
-      color: $color-pine;
-    }
+  @include tablet {
+    flex-direction: column;
+    justify-content: center;
+    gap: $space-1;
+    min-height: 60px;
+    padding: $space-2 $space-1;
+    font-size: $fs-xs;
+    line-height: $lh-ui;
+    text-align: center;
   }
 
   @include mobile {
-    flex-direction: column;
-    gap: 2px;
-    font-size: 11px;
-    padding: 6px 10px;
+    flex: 1 0 68px;
+    gap: $space-half;
+    min-height: 52px;
+    padding: $space-2 $space-2;
+    font-size: $fs-xs;
     white-space: nowrap;
   }
 }
 
+// Sits on the brightest part of the tiles, so it carries its own ground.
 .rail-item.logout {
-  margin-top: auto;
   width: 100%;
-  text-align: start;
+  background: rgba(16, 26, 102, 0.92);
 
   &:hover {
-    color: $color-danger;
-    background: $color-danger-bg;
+    background: $color-pine-deep;
   }
 
   @include mobile {
-    margin-top: 0;
     width: auto;
+    background: none;
   }
 }

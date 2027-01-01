@@ -8,11 +8,13 @@ import { DoctorsService } from '../../services/doctors.service';
 import { PaymentsService } from '../../services/payments.service';
 import { Appointment, Doctor, Payment } from '../../models/models';
 import { TicketCardComponent } from '../../shared/ticket-card/ticket-card.component';
+import { IconComponent } from '../../shared/icon/icon.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-ticket',
   standalone: true,
-  imports: [TicketCardComponent],
+  imports: [TicketCardComponent, IconComponent, EmptyStateComponent],
   templateUrl: './ticket.component.html',
   styleUrl: './ticket.component.scss'
 })

@@ -2,6 +2,11 @@
 @use 'mixins' as *;
 @use 'typography' as *;
 
+h3 {
+  @include panel-title;
+  margin-bottom: $space-4;
+}
+
 .history {
   margin-bottom: $space-4;
 }
@@ -10,9 +15,10 @@
   padding: $space-3 0;
   border-bottom: 1px solid $color-line;
 
-  h4 {
+  h3 {
     @include display-font;
     font-size: $fs-base;
+    margin: 0;
   }
 
   p {
@@ -26,11 +32,16 @@
 }
 
 .rx {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   color: $color-bronze;
 }
 
 .visibility-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
   margin-top: $space-2;
   font-size: $fs-xs;
   color: $color-sage;
@@ -48,8 +59,8 @@ hr {
   label {
     display: block;
     color: $color-sage;
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
     margin-bottom: $space-2;
   }
 
@@ -63,4 +74,9 @@ hr {
 .btn-primary {
   @include btn-primary;
   width: 100%;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

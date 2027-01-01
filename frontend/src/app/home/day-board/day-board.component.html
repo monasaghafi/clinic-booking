@@ -21,7 +21,7 @@
     <div class="axis" aria-hidden="true">
       <div class="axis-label">
         @if (!loading()) {
-          {{ freeCount() | faNum }} ساعت خالی
+          <app-icon name="clock" [size]="16" />{{ freeCount() | faNum }} ساعت خالی
         }
       </div>
       <div class="axis-track">
@@ -53,6 +53,7 @@
                 class="slot"
                 [style.inset-inline-start.%]="slot.offset"
                 [style.width.%]="slot.width"
+                [style.--at]="slot.offset"
                 [attr.aria-label]="slotLabel(row, slot)"
                 [attr.data-time]="slot.label"
                 (click)="book.emit({ doctorId: row.doctor.id, date: date(), slot: slot.start })"

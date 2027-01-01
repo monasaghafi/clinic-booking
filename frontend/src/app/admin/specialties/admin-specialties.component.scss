@@ -3,24 +3,17 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
-
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
-  }
+  @include topline;
 }
 
 .admin-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
   gap: $space-6;
-  flex-wrap: wrap;
 
-  @include mobile {
-    flex-direction: column;
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -29,49 +22,26 @@
 }
 
 .form-card {
-  flex: 0 0 340px;
   display: flex;
   flex-direction: column;
   gap: $space-4;
-
-  @include mobile {
-    flex: 1 1 auto;
-  }
 }
 
 .list-card {
-  flex: 1;
-  min-width: 280px;
+  min-width: 0;
 }
 
-h3 {
-  font-size: $fs-lg;
-  font-weight: 600;
+h2 {
+  @include panel-title;
   margin-bottom: $space-2;
 }
 
 .field {
-  label {
-    display: block;
-    color: $color-sage;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  input,
-  textarea {
-    @include form-input;
-  }
-
-  textarea {
-    resize: vertical;
-  }
+  @include field;
 }
 
 .btn-primary {
   @include btn-primary;
-  padding: 12px $space-6;
 }
 
 .btn-ghost {
@@ -100,15 +70,36 @@ li {
   justify-content: space-between;
   gap: $space-3;
 
-  > div {
+  @include mobile {
+    flex-wrap: wrap;
+
+    .row-actions,
+    .confirm-actions {
+      width: 100%;
+
+      button {
+        flex: 1;
+        min-height: $control;
+      }
+    }
+  }
+
+  .row-actions {
+    flex-direction: row;
+    gap: $space-2;
+  }
+
+  .specialty-text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: $space-half;
   }
 }
 
 .specialty-name {
-  font-weight: 600;
+  font-weight: $fw-semibold;
 }
 
 .specialty-desc {
@@ -146,17 +137,14 @@ li {
 }
 
 .btn-sm {
-  padding: 6px 14px;
-  font-size: $fs-xs;
+  @include btn-sm;
 }
 
 .btn-danger {
-  color: $color-danger;
-  border-color: $color-danger-bg;
+  @include btn-danger;
+}
 
-  &:hover:not(:disabled) {
-    background: $color-danger;
-    border-color: $color-danger;
-    color: $color-white;
-  }
+.wait {
+  display: grid;
+  gap: $space-4;
 }

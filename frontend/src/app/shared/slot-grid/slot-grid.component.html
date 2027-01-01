@@ -1,11 +1,12 @@
 @if (slots().length === 0) {
-  <p class="text-muted">در این تاریخ نوبت خالی وجود ندارد.</p>
+  <p class="none"><app-icon name="calendar-x" [size]="22" />در این تاریخ نوبت خالی وجود ندارد. روز دیگری را ببینید.</p>
 } @else {
   <div class="slots">
     @for (slot of slots(); track slot.start) {
       <button
         type="button"
         class="slot text-mono"
+        [attr.aria-pressed]="slot.start === selected()?.start"
         [class.selected]="slot.start === selected()?.start"
         (click)="selectedChange.emit(slot)"
       >

@@ -6,8 +6,8 @@
 @use 'styles/variables' as *;
 @use 'styles/mixins' as *;
 @use 'styles/typography' as *;
+@use 'styles/kashi' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600&family=Reem+Kufi:wght@700&family=Vazirmatn:wght@400;500;600;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -25,7 +25,7 @@ body {
   color: $color-ink;
   font-family: $font-body;
   font-size: $fs-base;
-  line-height: 1.7;
+  line-height: $lh-body;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,7 +64,20 @@ ol {
 // Buttons otherwise take the browser's own text colour, which turns white
 // when the system or the host page is in dark mode (invisible on our light
 // buttons). The app is light-only, so say so and inherit the text colour.
+// --kashi is the star-and-cross tile wall used by styles/_kashi.scss.
+
 :root {
+  --card-pad: #{$space-6};
+
+  @include mobile {
+    --card-pad: #{$space-4};
+  }
+
+  --kashi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cdefs%3E%3Cpath id='s' d='M30.8 0.0L21.8 9.0L21.8 21.8L9.0 21.8L0.0 30.8L-9.0 21.8L-21.8 21.8L-21.8 9.0L-30.8 0.0L-21.8 -9.0L-21.8 -21.8L-9.0 -21.8L-0.0 -30.8L9.0 -21.8L21.8 -21.8L21.8 -9.0Z'/%3E%3Cpath id='i' d='M12.8 0.0L9.1 3.7L9.1 9.1L3.7 9.1L0.0 12.8L-3.7 9.1L-9.1 9.1L-9.1 3.7L-12.8 0.0L-9.1 -3.7L-9.1 -9.1L-3.7 -9.1L-0.0 -12.8L3.7 -9.1L9.1 -9.1L9.1 -3.7Z' fill='none' stroke='%23fff' stroke-opacity='.14'/%3E%3C/defs%3E%3Cuse href='%23s' x='32' y='32' fill='%232B46C8'/%3E%3Cuse href='%23i' x='32' y='32'/%3E%3Cuse href='%23s' x='96' y='32' fill='%231E329E'/%3E%3Cuse href='%23i' x='96' y='32'/%3E%3Cuse href='%23s' x='160' y='32' fill='%232439B0'/%3E%3Cuse href='%23i' x='160' y='32'/%3E%3Cuse href='%23s' x='224' y='32' fill='%231E329E'/%3E%3Cuse href='%23i' x='224' y='32'/%3E%3Cuse href='%23s' x='32' y='96' fill='%231E329E'/%3E%3Cuse href='%23i' x='32' y='96'/%3E%3Cuse href='%23s' x='96' y='96' fill='%230B7F86'/%3E%3Cuse href='%23i' x='96' y='96'/%3E%3Cuse href='%23s' x='160' y='96' fill='%231E329E'/%3E%3Cuse href='%23i' x='160' y='96'/%3E%3Cuse href='%23s' x='224' y='96' fill='%232B46C8'/%3E%3Cuse href='%23i' x='224' y='96'/%3E%3Cuse href='%23s' x='32' y='160' fill='%232439B0'/%3E%3Cuse href='%23i' x='32' y='160'/%3E%3Cuse href='%23s' x='96' y='160' fill='%231E329E'/%3E%3Cuse href='%23i' x='96' y='160'/%3E%3Cuse href='%23s' x='160' y='160' fill='%232B46C8'/%3E%3Cuse href='%23i' x='160' y='160'/%3E%3Cuse href='%23s' x='224' y='160' fill='%231E329E'/%3E%3Cuse href='%23i' x='224' y='160'/%3E%3Cuse href='%23s' x='32' y='224' fill='%231E329E'/%3E%3Cuse href='%23i' x='32' y='224'/%3E%3Cuse href='%23s' x='96' y='224' fill='%232439B0'/%3E%3Cuse href='%23i' x='96' y='224'/%3E%3Cuse href='%23s' x='160' y='224' fill='%231E329E'/%3E%3Cuse href='%23i' x='160' y='224'/%3E%3Cuse href='%23s' x='224' y='224' fill='%230B7F86'/%3E%3Cuse href='%23i' x='224' y='224'/%3E%3C/svg%3E");
+  --kashi-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cdefs%3E%3Cpath id='s' d='M30.8 0.0L21.8 9.0L21.8 21.8L9.0 21.8L0.0 30.8L-9.0 21.8L-21.8 21.8L-21.8 9.0L-30.8 0.0L-21.8 -9.0L-21.8 -21.8L-9.0 -21.8L-0.0 -30.8L9.0 -21.8L21.8 -21.8L21.8 -9.0Z'/%3E%3Cpath id='i' d='M12.8 0.0L9.1 3.7L9.1 9.1L3.7 9.1L0.0 12.8L-3.7 9.1L-9.1 9.1L-9.1 3.7L-12.8 0.0L-9.1 -3.7L-9.1 -9.1L-3.7 -9.1L-0.0 -12.8L3.7 -9.1L9.1 -9.1L9.1 -3.7Z' fill='none' stroke='%23fff' stroke-opacity='.6'/%3E%3C/defs%3E%3Cuse href='%23s' x='32' y='32' fill='%235B78FF'/%3E%3Cuse href='%23i' x='32' y='32'/%3E%3Cuse href='%23s' x='96' y='32' fill='%23FF6FA3'/%3E%3Cuse href='%23i' x='96' y='32'/%3E%3Cuse href='%23s' x='160' y='32' fill='%238FA4FF'/%3E%3Cuse href='%23i' x='160' y='32'/%3E%3Cuse href='%23s' x='224' y='32' fill='%232FD3C4'/%3E%3Cuse href='%23i' x='224' y='32'/%3E%3Cuse href='%23s' x='32' y='96' fill='%23FFC145'/%3E%3Cuse href='%23i' x='32' y='96'/%3E%3Cuse href='%23s' x='96' y='96' fill='%232FD3C4'/%3E%3Cuse href='%23i' x='96' y='96'/%3E%3Cuse href='%23s' x='160' y='96' fill='%235B78FF'/%3E%3Cuse href='%23i' x='160' y='96'/%3E%3Cuse href='%23s' x='224' y='96' fill='%23FF6FA3'/%3E%3Cuse href='%23i' x='224' y='96'/%3E%3Cuse href='%23s' x='32' y='160' fill='%238FA4FF'/%3E%3Cuse href='%23i' x='32' y='160'/%3E%3Cuse href='%23s' x='96' y='160' fill='%235B78FF'/%3E%3Cuse href='%23i' x='96' y='160'/%3E%3Cuse href='%23s' x='160' y='160' fill='%23FF6FA3'/%3E%3Cuse href='%23i' x='160' y='160'/%3E%3Cuse href='%23s' x='224' y='160' fill='%23FFC145'/%3E%3Cuse href='%23i' x='224' y='160'/%3E%3Cuse href='%23s' x='32' y='224' fill='%232FD3C4'/%3E%3Cuse href='%23i' x='32' y='224'/%3E%3Cuse href='%23s' x='96' y='224' fill='%238FA4FF'/%3E%3Cuse href='%23i' x='96' y='224'/%3E%3Cuse href='%23s' x='160' y='224' fill='%23FFC145'/%3E%3Cuse href='%23i' x='160' y='224'/%3E%3Cuse href='%23s' x='224' y='224' fill='%232FD3C4'/%3E%3Cuse href='%23i' x='224' y='224'/%3E%3C/svg%3E");
+  --kashi-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cdefs%3E%3Cpath id='s' d='M30.8 0.0L21.8 9.0L21.8 21.8L9.0 21.8L0.0 30.8L-9.0 21.8L-21.8 21.8L-21.8 9.0L-30.8 0.0L-21.8 -9.0L-21.8 -21.8L-9.0 -21.8L-0.0 -30.8L9.0 -21.8L21.8 -21.8L21.8 -9.0Z'/%3E%3Cpath id='i' d='M12.8 0.0L9.1 3.7L9.1 9.1L3.7 9.1L0.0 12.8L-3.7 9.1L-9.1 9.1L-9.1 3.7L-12.8 0.0L-9.1 -3.7L-9.1 -9.1L-3.7 -9.1L-0.0 -12.8L3.7 -9.1L9.1 -9.1L9.1 -3.7Z' fill='none' stroke='%232441C0' stroke-opacity='.0'/%3E%3C/defs%3E%3Cuse href='%23s' x='32' y='32' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='32' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='32' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='32' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='96' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='96' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='96' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='96' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='160' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='160' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='160' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='160' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='224' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='224' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='224' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='224' fill='none' stroke='%232441C0' stroke-width='1'/%3E%3C/svg%3E");
+  --kashi-line-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cdefs%3E%3Cpath id='s' d='M30.8 0.0L21.8 9.0L21.8 21.8L9.0 21.8L0.0 30.8L-9.0 21.8L-21.8 21.8L-21.8 9.0L-30.8 0.0L-21.8 -9.0L-21.8 -21.8L-9.0 -21.8L-0.0 -30.8L9.0 -21.8L21.8 -21.8L21.8 -9.0Z'/%3E%3Cpath id='i' d='M12.8 0.0L9.1 3.7L9.1 9.1L3.7 9.1L0.0 12.8L-3.7 9.1L-9.1 9.1L-9.1 3.7L-12.8 0.0L-9.1 -3.7L-9.1 -9.1L-3.7 -9.1L-0.0 -12.8L3.7 -9.1L9.1 -9.1L9.1 -3.7Z' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-opacity='.0'/%3E%3C/defs%3E%3Cuse href='%23s' x='32' y='32' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='32' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='32' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='32' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='96' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='96' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='96' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='96' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='160' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='160' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='160' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='160' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='224' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='224' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='224' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='224' fill='none' stroke='%232441C0' stroke-opacity='.14' stroke-width='1'/%3E%3C/svg%3E");
+  --kashi-line-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cdefs%3E%3Cpath id='s' d='M30.8 0.0L21.8 9.0L21.8 21.8L9.0 21.8L0.0 30.8L-9.0 21.8L-21.8 21.8L-21.8 9.0L-30.8 0.0L-21.8 -9.0L-21.8 -21.8L-9.0 -21.8L-0.0 -30.8L9.0 -21.8L21.8 -21.8L21.8 -9.0Z'/%3E%3Cpath id='i' d='M12.8 0.0L9.1 3.7L9.1 9.1L3.7 9.1L0.0 12.8L-3.7 9.1L-9.1 9.1L-9.1 3.7L-12.8 0.0L-9.1 -3.7L-9.1 -9.1L-3.7 -9.1L-0.0 -12.8L3.7 -9.1L9.1 -9.1L9.1 -3.7Z' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-opacity='.0'/%3E%3C/defs%3E%3Cuse href='%23s' x='32' y='32' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='32' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='32' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='32' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='96' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='96' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='96' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='96' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='160' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='160' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='160' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='160' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='32' y='224' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='96' y='224' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='160' y='224' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3Cuse href='%23s' x='224' y='224' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -79,7 +92,48 @@ button {
   * {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-timeline: auto !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+// ---- Tones: the seven tile colours, for icons and category marks ----
+.tone-lapis   { --tone: #{$color-pine};    --tone-bg: #{$color-primary-tint}; }
+.tone-firuzeh { --tone: #{$color-firuzeh}; --tone-bg: #{$color-firuzeh-tint}; }
+.tone-rose    { --tone: #{$color-rose};    --tone-bg: #{$color-rose-tint}; }
+.tone-saffron { --tone: #{$color-pending}; --tone-bg: #{$color-saffron-tint}; }
+.tone-pesteh  { --tone: #{$color-success}; --tone-bg: #{$color-success-bg}; }
+.tone-violet  { --tone: #{$color-violet};  --tone-bg: #{$color-violet-tint}; }
+
+// ---- Page change: the content cross-fades, the rail and its marker stay ----
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+::view-transition-group(rail-marker) {
+  animation-duration: 0.32s;
+  animation-timing-function: $ease-out;
+}
+
+// ---- Waiting: an eight-point star turning one point at a time ----
+.star-spin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  clip-path: $khatam;
+  background: currentColor;
+  animation: star-turn 0.9s $ease-spring infinite;
+}
+
+@keyframes star-turn {
+  to { rotate: 45deg; }
 }
 
 // Visible keyboard focus outline everywhere — accessibility baseline
@@ -104,8 +158,8 @@ button {
 // Skeleton placeholders shown while a list or profile loads.
 .sk {
   display: block;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #EEF0F3 0%, #F6F7F9 50%, #EEF0F3 100%);
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, #E4E7F6 0%, #F3F4FC 50%, #E4E7F6 100%);
   background-size: 200% 100%;
   animation: sk-shimmer 1.4s ease-in-out infinite;
 }
@@ -116,10 +170,10 @@ button {
 .sk-block { height: 120px; border-radius: 12px; }
 .sk-card {
   display: grid;
-  gap: 12px;
-  padding: 24px;
+  gap: $space-3;
+  padding: $space-6;
   border: 1px solid $color-line;
-  border-radius: 12px;
+  border-radius: $radius-md;
   background: $color-white;
 }
 @keyframes sk-shimmer {
@@ -147,4 +201,11 @@ button:disabled,
 select:disabled,
 input:disabled {
   cursor: not-allowed;
+}
+
+// Where the shaft of coloured light crosses the tile wall (app-wall-light).
+@property --shaft {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 22%;
 }

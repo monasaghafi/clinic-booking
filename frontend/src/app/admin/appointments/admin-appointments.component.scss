@@ -3,15 +3,7 @@
 @use 'typography' as *;
 
 .topline {
-  margin-bottom: $space-6;
-  display: flex;
-  flex-direction: column;
-  gap: $space-1;
-
-  h2 {
-    @include display-font;
-    font-size: $fs-2xl;
-  }
+  @include topline;
 }
 
 app-pill-toggle {
@@ -22,11 +14,11 @@ app-pill-toggle {
 .list {
   display: flex;
   flex-direction: column;
-  gap: $space-3;
 }
 
 .card {
   @include card;
+  padding-block: $space-1;
 }
 
 .appt-row {
@@ -34,6 +26,17 @@ app-pill-toggle {
   align-items: center;
   justify-content: space-between;
   gap: $space-4;
+  padding: $space-4 0;
+
+  & + & {
+    border-top: 1px solid $color-line;
+  }
+
+  @include mobile {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: $space-2;
+  }
 }
 
 .appt-left {
@@ -45,12 +48,20 @@ app-pill-toggle {
 .appt-date {
   color: $color-sage;
   font-size: $fs-sm;
-  line-height: 1.5;
+  line-height: $lh-ui;
+  min-width: 110px;
+
+  b {
+    display: block;
+    font-family: $font-body;
+    font-size: $fs-xl;
+    color: $color-ink;
+  }
 }
 
 .patient-name {
-  @include display-font;
   font-size: $fs-md;
+  font-weight: $fw-bold;
 }
 
 .doctor-name {
@@ -63,4 +74,9 @@ app-pill-toggle {
   align-items: center;
   gap: $space-2;
   flex-wrap: wrap;
+}
+
+.wait {
+  display: grid;
+  gap: $space-4;
 }

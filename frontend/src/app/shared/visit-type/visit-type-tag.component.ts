@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
+import { IconComponent } from '../icon/icon.component';
 import { VisitType } from '../../models/models';
 
 export const VISIT_TYPE_LABEL: Record<VisitType, string> = {
@@ -15,40 +16,26 @@ export function visitTypeLabel(type: VisitType | null | undefined): string {
 @Component({
   selector: 'app-visit-type-tag',
   standalone: true,
+  imports: [IconComponent],
   template: `<span class="vt" [class.online]="online()">
-    <span class="vt-dot" aria-hidden="true"></span>{{ label() }}
+    <app-icon [name]="online() ? 'video' : 'clinic'" [size]="15" />{{ label() }}
   </span>`,
   styles: [
     `
+      @use 'variables' as *;
+      @use 'mixins' as *;
+
       :host {
         display: inline-flex;
       }
       .vt {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 3px 10px;
-        border-radius: 999px;
-        border: 1px solid #d9dde5;
-        background: #f4f5f7;
-        color: #3a4049;
-        font-size: 12px;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-      .vt-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #6a707a;
+        @include status-tag($color-white, $color-body);
+        box-shadow: inset 0 0 0 1px $color-line-strong;
       }
       .vt.online {
-        border-color: #d9d0f6;
-        background: #efeafc;
-        color: #5532b0;
-      }
-      .vt.online .vt-dot {
-        background: #6741c9;
+        box-shadow: none;
+        background: $color-primary-tint;
+        color: $color-pine;
       }
     `
   ]

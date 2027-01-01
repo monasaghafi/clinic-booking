@@ -1,6 +1,7 @@
 import { Component, input, output, signal } from '@angular/core';
 
 import { AvatarCircleComponent } from '../avatar-circle/avatar-circle.component';
+import { IconComponent } from '../icon/icon.component';
 
 const OUTPUT_SIZE = 400; // px, square
 const MAX_INPUT_BYTES = 15 * 1024 * 1024;
@@ -13,17 +14,17 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
 @Component({
   selector: 'app-photo-picker',
   standalone: true,
-  imports: [AvatarCircleComponent],
+  imports: [AvatarCircleComponent, IconComponent],
   template: `
     <div class="picker">
       <app-avatar-circle [name]="name()" [src]="value()" [size]="size()" />
       <div class="actions">
         <label class="pick">
-          {{ value() ? 'تغییر عکس' : 'انتخاب عکس' }}
+          <app-icon name="camera" [size]="17" />{{ value() ? 'تغییر عکس' : 'انتخاب عکس' }}
           <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onFile($event)" hidden />
         </label>
         @if (value()) {
-          <button type="button" class="remove" (click)="changed.emit(null)">حذف عکس</button>
+          <button type="button" class="remove" (click)="changed.emit(null)"><app-icon name="trash" [size]="17" />حذف عکس</button>
         }
       </div>
       @if (error()) {
@@ -33,34 +34,31 @@ const MAX_INPUT_BYTES = 15 * 1024 * 1024;
   `,
   styles: [
     `
+      @use 'variables' as *;
+      @use 'mixins' as *;
+
       .picker {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: $space-3;
       }
       .actions {
         display: flex;
-        gap: 6px;
+        gap: $space-2;
       }
       .pick,
       .remove {
-        border: 1px solid #c4c5be;
-        background: #fff;
-        border-radius: 10px;
-        padding: 6px 12px;
-        font: inherit;
-        font-size: 12.5px;
-        font-weight: 600;
-        color: #1f3f8c;
-        cursor: pointer;
+        @include btn-ghost;
+        @include btn-sm;
+        color: $color-pine;
       }
       .remove {
-        color: #b0362b;
+        @include btn-danger;
       }
       .error {
-        color: #b0362b;
-        font-size: 12px;
+        color: $color-danger;
+        font-size: $fs-xs;
       }
     `
   ]

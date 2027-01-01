@@ -1,16 +1,26 @@
 <div class="topline">
-  <h2>برنامه امروز شما</h2>
+  <h1>برنامه امروز شما</h1>
+  @if (todaysAppointments().length) {
+    <p class="sub">
+      {{ todaysAppointments().length | faNum }} نوبت{{ pendingCount() ? '، ' + faNumber(pendingCount()) + ' نوبت منتظر تایید شما' : '' }}
+    </p>
+  }
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else if (todaysAppointments().length === 0) {
-  <p class="text-muted">امروز نوبتی ثبت نشده است.</p>
+  <app-empty-state icon="today" title="امروز نوبتی ثبت نشده است" text="نوبت‌های روزهای دیگر را در «همه نوبت‌ها» ببینید." />
 } @else {
+  <div class="strip">
+    <app-schedule-board [rows]="boardRows()" (picked)="reveal($event)" />
+  </div>
   <div class="timeline card">
     @for (appointment of todaysAppointments(); track appointment.id) {
       <app-doctor-appointment-row
+        [id]="'visit-' + appointment.id"
         [appointment]="appointment"
+        [timeOnly]="true"
         (confirm)="confirm(appointment)"
         (complete)="complete(appointment)"
         (cancel)="cancel(appointment)"

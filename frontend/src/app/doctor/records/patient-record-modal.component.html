@@ -1,21 +1,21 @@
 <app-modal [title]="'پرونده ' + patientName()" (closed)="closed.emit()">
   @if (loading()) {
-    <p class="text-muted">در حال بارگذاری...</p>
+    <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
   } @else if (records().length === 0) {
-    <p class="text-muted">رکوردی ثبت نشده است.</p>
+    <app-empty-state class="plain" icon="records" title="رکوردی ثبت نشده است" />
   } @else {
     <div class="history">
       @for (record of records(); track record.id) {
         <div class="record-item">
-          <h4>{{ record.diagnosis || 'یادداشت' }}</h4>
+          <h3>{{ record.diagnosis || 'یادداشت' }}</h3>
           <div class="meta text-mono">{{ record.created_at | faDate: 'date' }}</div>
           @if (record.notes) {
             <p>{{ record.notes }}</p>
           }
           @if (record.prescription) {
-            <p class="rx text-mono">℞ {{ record.prescription }}</p>
+            <p class="rx text-mono"><app-icon name="pill" [size]="18" />{{ record.prescription }}</p>
           }
-          <span class="visibility-tag">{{ record.visibility === 'staff_only' ? 'فقط پرسنل' : 'قابل مشاهده برای بیمار' }}</span>
+          <span class="visibility-tag"><app-icon [name]="record.visibility === 'staff_only' ? 'lock' : 'eye'" [size]="14" />{{ record.visibility === 'staff_only' ? 'فقط پرسنل' : 'قابل مشاهده برای بیمار' }}</span>
         </div>
       }
     </div>
@@ -23,28 +23,29 @@
 
   <hr />
 
-  <h4>افزودن رکورد جدید</h4>
+  <h3>افزودن رکورد جدید</h3>
   <div class="field">
-    <label>تشخیص</label>
-    <input type="text" [ngModel]="diagnosis()" (ngModelChange)="diagnosis.set($event)" />
+    <label for="patientrecordmodal-1">تشخیص</label>
+    <input id="patientrecordmodal-1" type="text" [ngModel]="diagnosis()" (ngModelChange)="diagnosis.set($event)" />
   </div>
   <div class="field">
-    <label>یادداشت</label>
-    <textarea rows="2" [ngModel]="notes()" (ngModelChange)="notes.set($event)"></textarea>
+    <label for="patientrecordmodal-2">یادداشت</label>
+    <textarea id="patientrecordmodal-2" rows="2" [ngModel]="notes()" (ngModelChange)="notes.set($event)"></textarea>
   </div>
   <div class="field">
-    <label>نسخه</label>
-    <input type="text" [ngModel]="prescription()" (ngModelChange)="prescription.set($event)" />
+    <label for="patientrecordmodal-3">نسخه</label>
+    <input id="patientrecordmodal-3" type="text" [ngModel]="prescription()" (ngModelChange)="prescription.set($event)" />
   </div>
   <div class="field">
-    <label>نمایش برای بیمار</label>
-    <select [ngModel]="visibility()" (ngModelChange)="visibility.set($event)">
+    <label for="patientrecordmodal-4">نمایش برای بیمار</label>
+    <select id="patientrecordmodal-4" [ngModel]="visibility()" (ngModelChange)="visibility.set($event)">
       <option value="visible_to_patient">قابل مشاهده برای بیمار</option>
       <option value="staff_only">فقط پرسنل</option>
     </select>
   </div>
 
   <button type="button" class="btn-primary" [disabled]="saving()" (click)="submit()">
-    {{ saving() ? 'در حال ثبت...' : 'ثبت رکورد' }}
+    @if (saving()) {<span class="star-spin"></span>} @else {<app-icon name="plus" [size]="18" />}
+              {{ saving() ? 'در حال ثبت…' : 'ثبت رکورد' }}
   </button>
 </app-modal>

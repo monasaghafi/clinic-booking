@@ -5,8 +5,8 @@
 .topline {
   margin-bottom: $space-6;
 
-  h2 {
-    @include display-sm;
+  h1 {
+    @include page-title;
   }
 
   .sub {
@@ -27,11 +27,12 @@
   display: flex;
   flex-direction: column;
   gap: $space-4;
-  transition: box-shadow 0.2s $ease-standard, border-color 0.2s $ease-standard;
+  transition: box-shadow $dur-base $ease-standard, border-color $dur-base $ease-standard, translate $dur-base $ease-out;
 
   &:hover {
     border-color: $color-line-strong;
     box-shadow: $shadow-card-hover;
+    translate: 0 -3px;
   }
 }
 
@@ -42,12 +43,13 @@
 }
 
 .doc-name {
-  @include title-sm;
-  margin-bottom: 4px;
+  @include display-font;
+  font-size: $fs-lg;
+  margin-bottom: $space-1;
 }
 
 .badge {
-  @include status-tag($color-surface, $color-body);
+  @include status-tag(var(--tone-bg), var(--tone));
 }
 
 .doc-bio {
@@ -64,20 +66,23 @@
   border-top: 1px solid $color-line;
 
   dt {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
     font-size: $fs-xs;
     color: $color-sage;
   }
 
   dd {
-    margin: 2px 0 0;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
+    margin: $space-half 0 0;
+    font-weight: $fw-semibold;
   }
 }
 
 .btn-book {
-  @include btn-ghost;
+  @include btn-primary;
   width: 100%;
+  min-height: $control;
 }
 
 .next {
@@ -86,21 +91,24 @@
   gap: $space-2;
   font-size: $fs-sm;
   color: $color-body;
+  padding: $space-3 $space-3;
+  border-radius: $radius-sm;
+  background: $color-firuzeh-tint;
 
-  b {
-    font-weight: 600;
-    color: $color-ink;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: $color-success;
-    flex: none;
+  app-icon {
+    color: $color-firuzeh;
 
     &.off {
-      background: $color-line-strong;
+      color: $color-sage;
     }
+  }
+
+  &:has(.off) {
+    background: $color-surface;
+  }
+
+  b {
+    font-weight: $fw-semibold;
+    color: $color-ink;
   }
 }

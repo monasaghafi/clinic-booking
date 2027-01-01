@@ -1,10 +1,11 @@
 <div class="topbar">
   <span class="crumb">{{ crumb() }}</span>
+  <time class="today">{{ today | faDate: 'weekday' }}</time>
 
   <div class="topbar-actions">
     <app-notification-bell />
-    <button type="button" class="topbar-avatar" (click)="goToProfile()">
-      <app-avatar-circle [name]="authService.currentUser()?.full_name ?? ''" [src]="authService.currentUser()?.avatar_url" [size]="38" />
+    <button type="button" class="topbar-avatar" aria-label="پروفایل" (click)="goToProfile()">
+      <app-avatar-circle [name]="authService.currentUser()?.full_name ?? ''" [src]="authService.currentUser()?.avatar_url" [size]="40" />
     </button>
   </div>
 </div>

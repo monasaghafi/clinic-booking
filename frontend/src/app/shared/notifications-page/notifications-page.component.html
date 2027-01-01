@@ -1,15 +1,16 @@
 <div class="topline">
-  <h2>تاریخچه‌ی اعلان‌ها</h2>
+  <h1>تاریخچه‌ی اعلان‌ها</h1>
 </div>
 
 @if (loading()) {
-  <p class="text-muted">در حال بارگذاری...</p>
+  <div class="wait" aria-busy="true" aria-label="در حال بارگذاری"><span class="sk sk-block"></span><span class="sk sk-block"></span></div>
 } @else if (notifications().length === 0) {
-  <p class="text-muted">هنوز اعلانی برای شما ثبت نشده است.</p>
+  <app-empty-state icon="bell" title="اعلانی ندارید" text="تایید نوبت، لغو و یادآوری‌ها این‌جا می‌آیند." />
 } @else {
   <div class="list card">
     @for (n of notifications(); track n.id) {
       <div class="notif-row">
+        <span class="n-icon"><app-icon name="bell" [size]="19" /></span>
         <div class="notif-message">{{ n.message }}</div>
         <div class="notif-meta">
           <span class="notif-time text-mono">{{ n.created_at | faDate: 'datetime' }}</span>

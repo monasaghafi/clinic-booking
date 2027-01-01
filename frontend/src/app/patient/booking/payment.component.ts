@@ -10,11 +10,12 @@ import { Doctor, Payment } from '../../models/models';
 import { BookingFlowService, PayMethod } from './booking-flow.service';
 import { ToastService } from '../../shared/toast/toast.service';
 import { visitTypeLabel } from '../../shared/visit-type/visit-type-tag.component';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [FaNumberPipe, FaDatePipe],
+  imports: [FaNumberPipe, FaDatePipe, IconComponent],
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.scss'
 })
